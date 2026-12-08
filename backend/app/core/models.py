@@ -16,20 +16,20 @@ from pydantic import BaseModel, Field
 class Claim(BaseModel):
     """A single factual claim extracted from text"""
     text: str
+    source_sentence: str = Field(
+        default="",
+        description="The full original sentence this claim comes from, copied exactly from the text.",
+    )
     worthiness_score: float = Field(
         ge=0.0,
         le=1.0,
         default=0.8,
         description=(
-            "Priority score (0.0-1.0) for verification based on: "
-            "1) SPECIFICITY: concrete facts/numbers/dates > vague statements; "
-            "2) VERIFIABILITY: requires external sources > common knowledge; "
-            "3) IMPACT: potential harm if false > low-stakes information. "
-            "Scoring guide: "
-            "0.8-1.0 = High priority (specific statistics, recent events, controversial claims, health/safety info); "
-            "0.5-0.7 = Medium priority (verifiable but lower stakes, historical facts, attributable quotes); "
-            "0.0-0.4 = Low priority (well-known facts, definitions, subjective opinions, trivial details). "
-            "Consider: Would this claim mislead readers if unchecked? Does it contain checkable details?"
+            "Verification priority (0.0-1.0). It decides which claims are pre-selected when only some "
+            "can be verified; it never decides whether a claim is extracted. "
+            "0.8-1.0: health or safety claims, causal claims, statistics, recent or disputed claims. "
+            "0.5-0.7: historical facts, attributed statements, comparisons. "
+            "0.3-0.4: well-known facts."
         ),
     )
 

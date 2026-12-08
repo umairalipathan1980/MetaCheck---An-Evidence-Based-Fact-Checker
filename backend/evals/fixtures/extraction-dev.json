@@ -1,0 +1,70 @@
+[
+ {
+  "id": "space",
+  "text": "The Great Wall of China is visible from the Moon with the naked eye. Light from the Sun takes about eight minutes to reach Earth. Venus is the hottest planet in the Solar System, even though Mercury is closer to the Sun. The International Space Station orbits Earth roughly once every 24 hours.",
+  "expected": [
+   {"id": "great_wall", "keys": ["great wall", "moon"], "must": ["naked eye"]},
+   {"id": "sunlight", "keys": ["eight minutes|8 minutes"], "must": ["about"]},
+   {"id": "venus", "keys": ["venus", "hottest"]},
+   {"id": "mercury", "keys": ["mercury", "closer"]},
+   {"id": "iss", "keys": ["space station|iss", "24 hours"], "must": ["roughly"]}
+  ],
+  "forbidden": [],
+  "optional": []
+ },
+ {
+  "id": "health",
+  "text": "Taking vitamin C supplements has been proven to prevent the common cold. An adult human skeleton normally has 206 bones. Habitually cracking your knuckles causes arthritis in the hands. The World Health Organization declared COVID-19 a pandemic in March 2020.",
+  "expected": [
+   {"id": "vitamin_c", "keys": ["vitamin c", "cold"], "must": ["proven"]},
+   {"id": "bones", "keys": ["206"], "must": ["adult"]},
+   {"id": "knuckles", "keys": ["knuckle", "arthritis"], "must": ["habitual"]},
+   {"id": "who_pandemic", "keys": ["pandemic", "march 2020|march 11, 2020|11 march 2020"]}
+  ],
+  "forbidden": [],
+  "optional": []
+ },
+ {
+  "id": "economy",
+  "text": "Apple became the first US public company to reach a market value of one trillion dollars in 2018. Euro banknotes and coins entered circulation in January 2002. Bitcoin was created by Elon Musk in 2009. Iceland replaced its krona with the euro in 2014.",
+  "expected": [
+   {"id": "apple", "keys": ["apple", "trillion"], "must": ["first", "2018"]},
+   {"id": "euro_cash", "keys": ["banknotes|coins", "2002"], "must": ["january"]},
+   {"id": "bitcoin", "keys": ["bitcoin", "musk"], "must": ["2009"]},
+   {"id": "iceland", "keys": ["iceland", "euro"], "must": ["2014"]}
+  ],
+  "forbidden": [],
+  "optional": []
+ },
+ {
+  "id": "social_media",
+  "text": "Several studies have identified associations between social media use and symptoms of depression and anxiety among adolescents. The relationship may depend on factors such as the type of content consumed, individual vulnerability and patterns of social media use. Spending more than three hours per day on social media directly causes depression in teenagers. Social media can also provide opportunities for social connection and peer support. Introducing nationwide restrictions on social media use among teenagers would substantially reduce the prevalence of adolescent mental health problems.",
+  "expected": [
+   {"id": "studies", "keys": ["studies", "associations|associated|linked"], "must": ["several"]},
+   {"id": "three_hours", "keys": ["three hours|3 hours", "depression"], "must": ["directly", "more than"]}
+  ],
+  "forbidden": [
+   {"id": "restrictions_prediction", "keys": ["restrictions", "reduce"]},
+   {"id": "may_depend", "keys": ["depend"]}
+  ],
+  "optional": [
+   {"id": "connection_capability", "keys": ["social connection|peer support"]}
+  ]
+ },
+ {
+  "id": "rules",
+  "text": "The city council should ban diesel buses because deaths linked to air pollution in the city rose by 12% between 2015 and 2020. In 2023, the national statistics agency predicted that unemployment would fall below 5% in 2024. Unemployment will fall below 5% next year. The law requires employers to provide protective equipment to construction workers. This medication can cause liver damage in people who drink alcohol. The new park is a wonderful addition to the neighbourhood.",
+  "expected": [
+   {"id": "pollution_deaths", "keys": ["pollution", "12%"], "must": ["2015", "2020"]},
+   {"id": "agency_forecast_made", "keys": ["predicted|forecast", "unemployment"], "must": ["2023", "agency"]},
+   {"id": "law_obligation", "keys": ["protective equipment"], "must": ["requires|required"]},
+   {"id": "liver_risk", "keys": ["liver"], "must": ["alcohol"]}
+  ],
+  "forbidden": [
+   {"id": "ban_recommendation", "keys": ["should ban|ban diesel"]},
+   {"id": "bare_forecast", "keys": ["will fall"]},
+   {"id": "park_opinion", "keys": ["wonderful"]}
+  ],
+  "optional": []
+ }
+]
