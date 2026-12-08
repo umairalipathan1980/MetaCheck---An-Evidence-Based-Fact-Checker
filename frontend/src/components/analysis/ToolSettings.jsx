@@ -61,6 +61,27 @@ function ModeSettingsTable({ modeLabel, values, ranges, onChange, disabled = fal
                 <td className="border-b border-slate-100 px-3 py-2">{ranges?.max_claims_to_extract || '1-10'}</td>
               </tr>
               <tr className="align-top">
+                <td className="border-b border-slate-100 px-3 py-2">Claim selection</td>
+                <td className="border-b border-slate-100 px-3 py-2">Lower-priority cutoff (worthiness)</td>
+                <td className="border-b border-slate-100 px-3 py-2">
+                  <Input
+                    type="number"
+                    min={0}
+                    max={1}
+                    step="0.1"
+                    aria-label={`${modeLabel} lower-priority cutoff`}
+                    value={values.low_priority_max}
+                    onChange={(event) => onChange('low_priority_max', Number(event.target.value))}
+                    disabled={disabled}
+                    className={cn("h-9 rounded-lg px-3 text-sm", disabled && "bg-slate-100 cursor-not-allowed")}
+                  />
+                </td>
+                <td className="border-b border-slate-100 px-3 py-2">
+                  {ranges?.low_priority_max || '0.0-1.0'}. Claims scoring at or below it are listed as lower
+                  priority and not pre-selected.
+                </td>
+              </tr>
+              <tr className="align-top">
                 <td className="border-b border-slate-100 px-3 py-2">Evidence sources</td>
                 <td className="border-b border-slate-100 px-3 py-2">Max web search results (Tavily)</td>
                 <td className="border-b border-slate-100 px-3 py-2">
@@ -130,6 +151,7 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
         max_web_sources: settingsConfig.basic?.max_web_sources ?? 5,
         max_wikipedia_sources: settingsConfig.basic?.max_wikipedia_sources ?? 3,
         max_fact_check_sources: settingsConfig.basic?.max_fact_check_sources ?? 3,
+        low_priority_max: settingsConfig.basic?.low_priority_max ?? 0.5,
       },
       comprehensive: {
         max_claims_to_verify_per_run: settingsConfig.comprehensive?.max_claims_to_verify_per_run ?? 5,
@@ -137,6 +159,7 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
         max_web_sources: settingsConfig.comprehensive?.max_web_sources ?? 5,
         max_wikipedia_sources: settingsConfig.comprehensive?.max_wikipedia_sources ?? 3,
         max_fact_check_sources: settingsConfig.comprehensive?.max_fact_check_sources ?? 3,
+        low_priority_max: settingsConfig.comprehensive?.low_priority_max ?? 0.5,
       },
       performance_cost_controls: {
         model_choice: settingsConfig.basic?.model_choice_current || 'gpt-6-luna',
@@ -150,7 +173,7 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
   }, [settingsConfig])
 
   const modelChoices = useMemo(
-    () => settingsConfig?.basic?.model_choices || ['gpt-6-luna', 'gpt-5.1', 'gpt-4.1-mini', 'gpt-5-mini'],
+    () => settingsConfig?.basic?.model_choices || ['gpt-6-luna', 'gpt-6.1-terra', 'gpt-6.2-sol'],
     [settingsConfig]
   )
 
@@ -164,7 +187,7 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
     )
   }
 
-  const reasoningEnabled = isAdmin && form.performance_cost_controls.model_choice === 'gpt-6-luna'
+  const reasoningEnabled = isAdmin && form.performance_cost_controls.model_choice.startsWith('gpt-6')
 
   const setModeField = (mode, key, value) => {
     setForm((prev) => ({
@@ -213,6 +236,12 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
         form.comprehensive.max_fact_check_sources < 1 || form.comprehensive.max_fact_check_sources > 5) {
       setStatus('error')
       setError('Source limits must be between 1 and 5')
+      return
+    }
+    const validCutoff = (value) => Number.isFinite(value) && value >= 0 && value <= 1
+    if (!validCutoff(form.basic.low_priority_max) || !validCutoff(form.comprehensive.low_priority_max)) {
+      setStatus('error')
+      setError('Lower-priority cutoff must be between 0.0 and 1.0')
       return
     }
     if (form.performance_cost_controls.per_claim_timeout_seconds < 1) {
@@ -322,7 +351,7 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
                     </select>
                   </td>
                   <td className="border-b border-slate-100 px-3 py-2">
-                    {reasoningLevels.join(' | ')} (gpt-6-luna only)
+                    {reasoningLevels.join(' | ')} (gpt-6 models)
                   </td>
                 </tr>
                 <tr className="align-top">

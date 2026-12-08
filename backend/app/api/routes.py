@@ -10,7 +10,13 @@ from pydantic import BaseModel, Field
 
 from app.core.settings import HealthStatus, get_settings
 from app.core.auth import require_admin
-from app.services.metacheck_service import CONFIG_PATH, FinalAssessment, run_verification, run_claim_extraction
+from app.services.metacheck_service import (
+    CONFIG_PATH,
+    LOW_PRIORITY_MAX,
+    FinalAssessment,
+    run_claim_extraction,
+    run_verification,
+)
 from app.services.comparison_service import run_comparison_analysis
 from app.core.constants import MAX_TEXT_LENGTH
 from app.core.tool_settings import REASONING_LEVELS, load_tool_settings, save_tool_settings
@@ -62,6 +68,7 @@ class ModeSettingsPayload(BaseModel):
     max_web_sources: int = Field(..., ge=1, le=5)
     max_wikipedia_sources: int = Field(..., ge=1, le=5)
     max_fact_check_sources: int = Field(..., ge=1, le=5)
+    low_priority_max: float = Field(0.5, ge=0.0, le=1.0)
 
 
 class PerformanceSettingsPayload(BaseModel):
@@ -100,7 +107,7 @@ async def get_tool_settings_config(settings=Depends(get_settings)) -> dict[str, 
     """Expose tool settings for the frontend Settings tab."""
     file_settings = load_tool_settings()
     perf = file_settings.get("performance_cost_controls", {})
-    allowed_models = perf.get("allowed_models", ["gpt-6-luna", "gpt-5.1", "gpt-4.1-mini", "gpt-5-mini"])
+    allowed_models = perf.get("allowed_models", ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"])
     basic = file_settings.get("verification_scope", {}).get("basic", {})
     comprehensive = file_settings.get("verification_scope", {}).get("comprehensive", {})
     timeout_seconds = perf.get("per_claim_timeout_seconds", 90)
@@ -113,6 +120,7 @@ async def get_tool_settings_config(settings=Depends(get_settings)) -> dict[str, 
             "max_claims_to_verify_per_run": "1-5",
             "max_claims_to_extract": "1-10",
             "max_sources": "1-5",
+            "low_priority_max": "0.0-1.0",
             "tavily_search_depth_options": ["basic", "advanced"],
         },
         "basic": {
@@ -121,6 +129,7 @@ async def get_tool_settings_config(settings=Depends(get_settings)) -> dict[str, 
             "max_web_sources": int(basic.get("max_web_sources", 5)),
             "max_wikipedia_sources": int(basic.get("max_wikipedia_sources", 3)),
             "max_fact_check_sources": int(basic.get("max_fact_check_sources", 3)),
+            "low_priority_max": float(basic.get("low_priority_max", LOW_PRIORITY_MAX)),
             "model_choice_current": model_choice,
             "model_choices": allowed_models,
             "reasoning_level_current": reasoning_level,
@@ -134,6 +143,7 @@ async def get_tool_settings_config(settings=Depends(get_settings)) -> dict[str, 
             "max_web_sources": int(comprehensive.get("max_web_sources", 5)),
             "max_wikipedia_sources": int(comprehensive.get("max_wikipedia_sources", 3)),
             "max_fact_check_sources": int(comprehensive.get("max_fact_check_sources", 3)),
+            "low_priority_max": float(comprehensive.get("low_priority_max", LOW_PRIORITY_MAX)),
             "model_choice_current": model_choice,
             "model_choices": allowed_models,
             "reasoning_level_current": reasoning_level,
@@ -161,7 +171,7 @@ async def update_tool_settings_config(
     current = load_tool_settings()
     allowed_models = current.get("performance_cost_controls", {}).get(
         "allowed_models",
-        ["gpt-6-luna", "gpt-5.1", "gpt-4.1-mini", "gpt-5-mini"],
+        ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"],
     )
     if request.performance_cost_controls.model_choice not in allowed_models:
         raise HTTPException(
@@ -284,14 +294,15 @@ async def extract_claims_api(
         claim_list = await run_claim_extraction(text, mode=request.mode)
 
         file_settings = load_tool_settings()
-        max_claims = int(
-            file_settings["verification_scope"][request.mode]["max_claims_to_verify_per_run"]
-        )
+        mode_settings = file_settings["verification_scope"][request.mode]
+        max_claims = int(mode_settings["max_claims_to_verify_per_run"])
+        low_priority_max = float(mode_settings.get("low_priority_max", LOW_PRIORITY_MAX))
 
         return {
             "claims": [{"text": c.text, "worthiness_score": c.worthiness_score} for c in claim_list.claims],
             "total_extracted": len(claim_list.claims),
             "max_verifiable": max_claims,
+            "low_priority_max": low_priority_max,
             "mode": request.mode,
         }
     except HTTPException:

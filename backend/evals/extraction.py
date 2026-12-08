@@ -107,13 +107,16 @@ def score_run(item: dict, claims: List[dict]) -> dict:
 
 
 def default_selection(claims: List[dict], limit: int, rule: str) -> List[int]:
-    """Indices pre-selected for verification: the first N, or the N with the
-    highest worthiness score (ties keep text order). Returned in text order."""
+    """Indices pre-selected for verification: the first N, or the app's rule:
+    the N highest-scoring claims above the lower-priority cutoff (ties keep text order).
+    Returned in text order."""
     if rule == "first":
         return list(range(min(limit, len(claims))))
+    from app.core.tool_settings import load_tool_settings
     from app.services.metacheck_service import priority_selection  # the app's own rule
 
-    return priority_selection([c.get("worthiness_score", 0) for c in claims], limit)
+    cutoff = load_tool_settings()["verification_scope"]["basic"]["low_priority_max"]  # extraction runs in basic mode
+    return priority_selection([c.get("worthiness_score", 0) for c in claims], limit, min_score=cutoff)
 
 
 def summarize(item: dict, runs: List[dict], limit: int, rule: str) -> dict:

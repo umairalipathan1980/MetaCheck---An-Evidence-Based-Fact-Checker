@@ -16,7 +16,7 @@ os.environ.setdefault("METACHECK_CONFIG_PATH", str(CONFIG_PATH))
 try:
     from app.core.MetaCheck import FinalAssessment, verify_claims, ClaimList  # type: ignore
     from app.core.agents import claim_extractor
-    from app.core.tool_settings import load_tool_settings
+    from app.core.tool_settings import DEFAULT_LOW_PRIORITY_MAX, load_tool_settings
 
     # Ensure forward references are resolved for FastAPI schema generation
     FinalAssessment.model_rebuild()
@@ -24,10 +24,16 @@ except Exception as exc:  # pragma: no cover - import-time failure surfaced to A
     raise ImportError(f"Failed to import MetaCheck core: {exc}") from exc
 
 
-def priority_selection(scores: list[float], limit: int) -> list[int]:
+# Default lower-priority cutoff; the value in use comes from each mode's settings.
+LOW_PRIORITY_MAX = DEFAULT_LOW_PRIORITY_MAX
+
+
+def priority_selection(scores: list[float], limit: int, min_score: Optional[float] = None) -> list[int]:
     """Indices of the `limit` highest-priority claims, returned in text order.
-    Equal scores keep text order. The frontend pre-selects claims the same way."""
-    ranked = sorted(range(len(scores)), key=lambda i: (-scores[i], i))
+    Equal scores keep text order. With `min_score`, only claims scoring above it
+    qualify. The frontend pre-selects claims the same way."""
+    eligible = [i for i in range(len(scores)) if min_score is None or scores[i] > min_score]
+    ranked = sorted(eligible, key=lambda i: (-scores[i], i))
     return sorted(ranked[:limit])
 
 

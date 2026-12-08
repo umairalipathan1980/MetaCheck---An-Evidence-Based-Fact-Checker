@@ -1,33 +1,41 @@
 import { useState, useEffect } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
 
 export function ClaimPreview({ extractedData, onVerifySelected, mode, disabled = false }) {
   const [selectedIndices, setSelectedIndices] = useState([])
   const [currentPage, setCurrentPage] = useState(0)
+  const [showLowPriority, setShowLowPriority] = useState(false)
 
   const claims = extractedData?.claims || []
   const maxVerifiable = extractedData?.max_verifiable || 10
   const CLAIMS_PER_PAGE = 5
 
-  // Calculate pagination
-  const totalPages = Math.ceil(claims.length / CLAIMS_PER_PAGE)
-  const startIndex = currentPage * CLAIMS_PER_PAGE
-  const endIndex = Math.min(startIndex + CLAIMS_PER_PAGE, claims.length)
-  const currentPageClaims = claims.slice(startIndex, endIndex)
+  // Claims scoring at or below this are listed separately and not pre-selected.
+  const lowPriorityMax = extractedData?.low_priority_max ?? 0.5
+  const isLowPriority = (index) => (claims[index]?.worthiness_score ?? 0) <= lowPriorityMax
+  const allIndices = claims.map((_, index) => index)
+  const mainIndices = allIndices.filter((index) => !isLowPriority(index))
+  const lowIndices = allIndices.filter(isLowPriority)
 
-  // Pre-select the highest-priority claims (worthiness score), shown in text
-  // order; equal scores keep text order. Same rule as the backend.
-  const prioritySelection = () =>
-    claims
-      .map((_, index) => index)
+  // Pagination applies to the main list
+  const totalPages = Math.ceil(mainIndices.length / CLAIMS_PER_PAGE)
+  const startIndex = currentPage * CLAIMS_PER_PAGE
+  const currentPageIndices = mainIndices.slice(startIndex, startIndex + CLAIMS_PER_PAGE)
+
+  // The highest-priority claims (worthiness score), shown in text order; equal
+  // scores keep text order. Same rule as the backend's priority_selection.
+  const prioritySelection = (indices) =>
+    [...indices]
       .sort((a, b) => (claims[b].worthiness_score ?? 0) - (claims[a].worthiness_score ?? 0) || a - b)
       .slice(0, maxVerifiable)
       .sort((a, b) => a - b)
 
-  // Auto-select up to max_verifiable claims on initial load
+  // On load, pre-select only claims above the low-priority threshold. If there
+  // are none, open the lower-priority list so the user can choose.
   useEffect(() => {
     if (claims.length > 0 && selectedIndices.length === 0) {
-      setSelectedIndices(prioritySelection())
+      setSelectedIndices(prioritySelection(mainIndices))
+      setShowLowPriority(mainIndices.length === 0)
     }
   }, [claims.length, maxVerifiable])
 
@@ -49,8 +57,11 @@ export function ClaimPreview({ extractedData, onVerifySelected, mode, disabled =
     })
   }
 
+  // Fill up to the limit by priority, including lower-priority claims if needed
   const selectAll = () => {
-    setSelectedIndices(prioritySelection())
+    const selection = prioritySelection(allIndices)
+    setSelectedIndices(selection)
+    if (selection.some(isLowPriority)) setShowLowPriority(true)
   }
 
   const deselectAll = () => {
@@ -68,6 +79,52 @@ export function ClaimPreview({ extractedData, onVerifySelected, mode, disabled =
 
   if (!extractedData || claims.length === 0) {
     return null
+  }
+
+  const renderClaim = (index) => {
+    const claim = claims[index]
+    const isSelected = selectedIndices.includes(index)
+    const isDisabled = !isSelected && selectedIndices.length >= maxVerifiable
+
+    return (
+      <div
+        key={index}
+        className={`p-4 rounded border-2 transition-all ${
+          isSelected
+            ? 'border-blue-500 bg-blue-50'
+            : isDisabled
+            ? 'border-gray-200 bg-gray-50 opacity-50'
+            : 'border-gray-200 bg-white hover:border-blue-300'
+        }`}
+      >
+        <div className="flex items-start gap-3">
+          <input
+            type="checkbox"
+            checked={isSelected}
+            onChange={() => toggleClaim(index)}
+            disabled={disabled || isDisabled}
+            className="mt-1 w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+          />
+          <div className="flex-1">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-gray-800 font-medium">{claim.text}</p>
+              <span
+                className={`px-2 py-1 text-xs rounded-full whitespace-nowrap ${
+                  claim.worthiness_score >= 0.8
+                    ? 'bg-green-100 text-green-800'
+                    : claim.worthiness_score >= 0.6
+                    ? 'bg-yellow-100 text-yellow-800'
+                    : 'bg-gray-100 text-gray-800'
+                }`}
+              >
+                Worthiness: {(claim.worthiness_score * 100).toFixed(0)}%
+              </span>
+            </div>
+            <p className="text-xs text-gray-500 mt-1">Claim #{index + 1}</p>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -101,57 +158,44 @@ export function ClaimPreview({ extractedData, onVerifySelected, mode, disabled =
       </div>
 
       <div className="space-y-3 mb-4">
-        {currentPageClaims.map((claim, pageIndex) => {
-          const index = startIndex + pageIndex
-          const isSelected = selectedIndices.includes(index)
-          const isDisabled = !isSelected && selectedIndices.length >= maxVerifiable
-
-          return (
-            <div
-              key={index}
-              className={`p-4 rounded border-2 transition-all ${
-                isSelected
-                  ? 'border-blue-500 bg-blue-50'
-                  : isDisabled
-                  ? 'border-gray-200 bg-gray-50 opacity-50'
-                  : 'border-gray-200 bg-white hover:border-blue-300'
-              }`}
-            >
-              <div className="flex items-start gap-3">
-                <input
-                  type="checkbox"
-                  checked={isSelected}
-                  onChange={() => toggleClaim(index)}
-                  disabled={disabled || isDisabled}
-                  className="mt-1 w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
-                />
-                <div className="flex-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="text-gray-800 font-medium">{claim.text}</p>
-                    <span
-                      className={`px-2 py-1 text-xs rounded-full whitespace-nowrap ${
-                        claim.worthiness_score >= 0.8
-                          ? 'bg-green-100 text-green-800'
-                          : claim.worthiness_score >= 0.6
-                          ? 'bg-yellow-100 text-yellow-800'
-                          : 'bg-gray-100 text-gray-800'
-                      }`}
-                    >
-                      Worthiness: {(claim.worthiness_score * 100).toFixed(0)}%
-                    </span>
-                  </div>
-                  <p className="text-xs text-gray-500 mt-1">Claim #{index + 1}</p>
-                </div>
-              </div>
-            </div>
-          )
-        })}
+        {mainIndices.length === 0 ? (
+          <p className="text-sm text-gray-600">
+            All extracted claims have a lower verification priority. Choose the ones you want to verify below.
+          </p>
+        ) : (
+          currentPageIndices.map(renderClaim)
+        )}
       </div>
+
+      {lowIndices.length > 0 && (
+        <div className="mb-4 border border-gray-200 rounded">
+          <button
+            type="button"
+            onClick={() => setShowLowPriority((prev) => !prev)}
+            aria-expanded={showLowPriority}
+            className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-gray-50"
+          >
+            <span className="text-sm font-medium text-gray-700">
+              Lower-priority claims ({lowIndices.length})
+            </span>
+            {showLowPriority ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          </button>
+          {showLowPriority && (
+            <div className="px-4 pb-4 space-y-3">
+              <p className="text-xs text-gray-500">
+                Worthiness {Math.round(lowPriorityMax * 100)}% or below, often well-known facts. They are not
+                pre-selected; tick any you want verified.
+              </p>
+              {lowIndices.map(renderClaim)}
+            </div>
+          )}
+        </div>
+      )}
 
       {claims.length > maxVerifiable && (
         <div className="bg-yellow-50 border border-yellow-200 rounded p-3 mb-4">
           <p className="text-sm text-yellow-800">
-            <strong>Note:</strong> Only {maxVerifiable} claims can be verified in {mode} mode.
+            <strong>Note:</strong> Only {maxVerifiable} claims can be verified in {mode} mode.{' '}
             {extractedData.total_extracted - maxVerifiable} claim{extractedData.total_extracted - maxVerifiable !== 1 ? 's' : ''} cannot be selected.
           </p>
         </div>
