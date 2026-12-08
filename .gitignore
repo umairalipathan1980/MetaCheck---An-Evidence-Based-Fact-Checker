@@ -16,3 +16,7 @@ node_modules/
 dist/
 build/
 /.cache/
+
+# Local test artifacts
+.playwright-mcp/
+backend/evals/results/
