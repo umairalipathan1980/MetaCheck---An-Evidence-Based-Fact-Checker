@@ -147,25 +147,56 @@ async def comprehensive_evidence_tool(
     max_fact = int(mode_settings.get("max_fact_check_sources", 2 if mode == "basic" else 3))
     tavily_depth = perf_settings.get("tavily_search_depth", "basic")
 
-    # Create parallel tasks
-    tavily_task = tavily_client.search_async(claim, max_results=max_web, search_depth=tavily_depth)
-    wiki_task = wikipedia_client.search_for_claim_async(claim, max_results=max_wiki)
-    fact_task = google_fact_check_client.search_fact_checks_async(claim, max_results=max_fact)
-
-    # Execute in parallel
-    (web_evidence, web_status), (wiki_evidence, wiki_status), (fact_evidence, fact_status) = await asyncio.gather(
-        tavily_task, wiki_task, fact_task
-    )
-
-    # Create status summary
-    status_summary = SearchStatusSummary(
-        web_search=web_status,
-        wikipedia=wiki_status,
-        google_fact_check=fact_status,
-    )
-
-    # Record everything in the claim's run context; it, not the model, owns the evidence
+    # The claim's run context, not the model, owns the evidence
     record = ctx.context if isinstance(ctx.context, ClaimRunContext) else ClaimRunContext(claim=claim)
-    combined = record.add_results(web_evidence, wiki_evidence, fact_evidence, status_summary)
 
+    # Each provider runs on its own: an error in one becomes that provider's
+    # "error" status and never discards another provider's results.
+    tasks = [
+        asyncio.ensure_future(_isolated("web_search", tavily_client.search_async(
+            claim, max_results=max_web, search_depth=tavily_depth))),
+        asyncio.ensure_future(_isolated("wikipedia", wikipedia_client.search_for_claim_async(
+            claim, max_results=max_wiki))),
+        asyncio.ensure_future(_isolated("google_fact_check", google_fact_check_client.search_fact_checks_async(
+            claim, max_results=max_fact))),
+    ]
+    try:
+        results = await asyncio.gather(*tasks)
+    except asyncio.CancelledError:
+        # The claim timed out mid-search: keep what the finished providers found.
+        _record(record, [task.result() if task.done() and not task.cancelled() else None for task in tasks])
+        raise
+
+    combined, status_summary = _record(record, results)
     return EvidenceBundle(evidence=combined, search_status=status_summary)
+
+
+_PROVIDERS = ("web_search", "wikipedia", "google_fact_check")
+
+
+async def _isolated(tool: str, search):
+    """Run one provider search; any exception becomes an error status."""
+    try:
+        return await search
+    except asyncio.CancelledError:
+        raise
+    except Exception as exc:  # parsing errors, unexpected responses, etc.
+        return [], SearchStatus(tool=tool, status="error", results_count=0,
+                                error_message=f"{type(exc).__name__}: {exc}")
+
+
+def _record(record: ClaimRunContext, results):
+    """Add provider results (None = did not finish) to the record, in fixed order."""
+    statuses = {}
+    evidence = {}
+    for tool, result in zip(_PROVIDERS, results):
+        if result is None:
+            statuses[tool] = SearchStatus(tool=tool, status="error", results_count=0,
+                                          error_message="Search did not finish before the claim timed out")
+            evidence[tool] = []
+        else:
+            evidence[tool], statuses[tool] = result
+    summary = SearchStatusSummary(**statuses)
+    combined = record.add_results(evidence["web_search"], evidence["wikipedia"],
+                                  evidence["google_fact_check"], summary)
+    return combined, summary

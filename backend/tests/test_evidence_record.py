@@ -297,6 +297,81 @@ def test_contained_excerpt_merge_keeps_longer_text():
         ("S1", "fact_check", longer)]
 
 
+def test_returned_sources_match_final_record_once_per_id():
+    url = "https://en.wikipedia.org/wiki/Smallpox"
+    intro = "Smallpox was an infectious disease caused by variola virus, eradicated in 1980 by WHO."
+    longer = intro + " The last natural case was diagnosed in October 1977 in Somalia."
+    web = Evidence(source_name="Wikipedia: Smallpox", source_type="wikipedia", url=url, snippet=longer,
+                   credibility_score=0.8)
+
+    ctx = ClaimRunContext(claim="c")
+    returned = ctx.add_results([web, ev("https://b.org/1")], [wiki(url, intro)], [])
+
+    assert [(e.source_id, e.snippet) for e in returned] == [(e.source_id, e.snippet) for e in ctx.inventory]
+    assert [e.source_id for e in returned] == ["S1", "S2"] and returned[0].snippet == longer
+
+
+# --- provider failures during retrieval ----------------------------------------
+
+def _invoke_tool(ctx):
+    args = '{"claim": "c"}'
+    return tools.comprehensive_evidence_tool.on_invoke_tool(
+        ToolContext(context=ctx, tool_name="comprehensive_evidence_tool", tool_call_id="1", tool_arguments=args),
+        args,
+    )
+
+
+@pytest.fixture
+def providers(monkeypatch):
+    def install(web=None, wiki=None, fact=None):
+        async def found(*_, **__):
+            return [ev("https://a.org/1")], status("web_search", "success", 1)
+
+        async def empty_wiki(*_, **__):
+            return [], status("wikipedia", "no_results")
+
+        async def empty_fact(*_, **__):
+            return [], status("google_fact_check", "no_results")
+
+        monkeypatch.setattr(tools.tavily_client, "search_async", web or found)
+        monkeypatch.setattr(tools.wikipedia_client, "search_for_claim_async", wiki or empty_wiki)
+        monkeypatch.setattr(tools.google_fact_check_client, "search_fact_checks_async", fact or empty_fact)
+    return install
+
+
+def test_provider_exception_keeps_other_results(providers):
+    async def broken(*_, **__):
+        raise ValueError("bad JSON from fact-check API")
+
+    providers(fact=broken)
+    ctx = ClaimRunContext(claim="c")
+    output = asyncio.run(_invoke_tool(ctx))
+
+    assert [e.url for e in ctx.inventory] == ["https://a.org/1"]
+    assert "https://a.org/1" in str(output)
+    summary = combined_status(ctx)
+    assert summary.web_search.status == "success"
+    assert summary.google_fact_check.status == "error"
+    assert "bad JSON" in summary.google_fact_check.error_message
+
+
+def test_timeout_keeps_finished_providers(providers):
+    async def slow(*_, **__):
+        await asyncio.sleep(5)
+        return [], status("wikipedia", "no_results")
+
+    providers(wiki=slow)
+    ctx = ClaimRunContext(claim="c")
+
+    async def run():
+        with pytest.raises(asyncio.TimeoutError):
+            await asyncio.wait_for(_invoke_tool(ctx), timeout=0.3)
+
+    asyncio.run(run())
+    assert [e.url for e in ctx.inventory] == ["https://a.org/1"]
+    assert combined_status(ctx).web_search.status == "success"
+
+
 def test_page_key():
     from app.core.evidence import page_key
 

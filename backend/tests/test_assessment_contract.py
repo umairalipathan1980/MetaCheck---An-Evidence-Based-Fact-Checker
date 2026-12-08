@@ -92,12 +92,54 @@ def test_unknown_and_repeated_ids():
     assert set(judged) == {"S1"} and judged["S1"].stance == "refutes"
 
 
-def test_fact_check_stance_not_overridable():
+@pytest.mark.parametrize("model_stance,counted", [
+    ("refutes", "refutes"),    # the model confirms the rating applies this way round
+    ("neutral", "unclear"),    # non-committal: the rating is not transferred
+    ("unclear", "unclear"),
+    ("supports", "unclear"),   # opposite: the fact-check rated the opposite assertion
+])
+def test_fact_check_counts_only_when_model_agrees(model_stance, counted):
     ctx = record(ev("https://snopes.com/1", "fact_check", 0.95, stance="refutes"))
-    judged = attach_judgments(ctx.inventory, [judge("S1", stance="neutral")])
+    judged = attach_judgments(ctx.inventory, [judge("S1", stance=model_stance)])
     evidence, *_ = build_public_sources(ctx.inventory, judged, "basic")
 
-    assert judged["S1"].stance == "refutes" and evidence[0].stance == "refutes"
+    assert judged["S1"].stance == counted and evidence[0].stance == counted
+
+
+SMALLPOX = "WHO declared smallpox eradicated in 1980"
+SMALLPOX_FACT_CHECK = ev("https://www.factcheck.example.org/smallpox", "fact_check", 0.95, stance="refutes",
+                         snippet="Smallpox was never eradicated, vaccines did nothing.... Rating: False")
+SMALLPOX_SUPPORT = [
+    ev("https://www.who.int/1", snippet="In 1980 the World Health Assembly declared smallpox eradicated."),
+    ev("https://en.wikipedia.org/wiki/Smallpox", "wikipedia", 0.8,
+       snippet="Smallpox was an infectious disease; WHO certified its global eradication in 1980."),
+]
+
+
+@pytest.mark.parametrize("model_stance", ["neutral", "unclear", "supports"])
+def test_smallpox_fact_check_of_opposite_assertion(run_with, model_stance):
+    # The review rated "smallpox was never eradicated" False. That rating must not
+    # count against "WHO declared smallpox eradicated in 1980".
+    result, _ = run_with(
+        [*SMALLPOX_SUPPORT, SMALLPOX_FACT_CHECK],
+        [judge("S1", stance=model_stance), judge("S2", stance="supports"), judge("S3", stance="supports")],
+        claim=SMALLPOX,
+    )
+    assert result.verdict == "SUPPORTED"
+    assert result.metacognitive_detail is None or not result.metacognitive_detail.contradiction_detection.detected
+
+
+def test_lone_opposite_fact_check_decides_nothing(run_with):
+    result, _ = run_with([SMALLPOX_FACT_CHECK], [judge("S1", stance="neutral")], claim=SMALLPOX)
+    assert result.verdict == "INSUFFICIENT_INFORMATION"
+
+
+def test_assessor_told_to_check_reviewed_assertion():
+    from app.core.agents import orchestrator
+
+    text = " ".join(orchestrator.instructions.split())
+    assert "the statement the fact-checker reviewed" in text
+    assert "opposite" in text
 
 
 def test_quotes_must_appear_in_snippet():
@@ -121,7 +163,7 @@ def test_missing_credible_ignores_weak_sources():
 
 @pytest.fixture
 def run_with(monkeypatch):
-    def run(inventory, judgments, mode="basic"):
+    def run(inventory, judgments, mode="basic", claim="claim"):
         calls = []
 
         async def fake_run(agent, prompt, context=None, **_):
@@ -135,7 +177,7 @@ def run_with(monkeypatch):
             return Run()
 
         monkeypatch.setattr(workflow.Runner, "run", fake_run)
-        result = asyncio.run(workflow.verify_claims("x", mode=mode, selected_claim_texts=["claim"]))
+        result = asyncio.run(workflow.verify_claims("x", mode=mode, selected_claim_texts=[claim]))
         return result.claim_results[0], calls
 
     return run
@@ -186,5 +228,6 @@ def test_applicability_instruction_is_direction_neutral():
     from app.core.agents import orchestrator
 
     text = orchestrator.instructions
-    assert "same direction" not in text and "opposite" not in text
-    assert "whether it confirms or contradicts the claim" in text
+    applies_line = next(line for line in text.splitlines() if "applies_to_claim:" in line)
+    assert "same direction" not in applies_line and "opposite" not in applies_line
+    assert "whether it confirms or contradicts the claim" in applies_line

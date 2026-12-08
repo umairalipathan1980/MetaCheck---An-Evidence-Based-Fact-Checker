@@ -80,6 +80,7 @@ orchestrator = Agent(
    - applies_to_claim: true when the source addresses the same factual question as the claim (same entities, and the same period and population where the claim names them), whether it confirms or contradicts the claim; false when it is about a different question, event, study or period (explain in reject_reason)
    - stance: judged separately: "supports", "refutes", "neutral" or "unclear" toward the claim as given, based only on the source's snippet
    - Example: for "a 2019 study found X", a source saying "the 2019 study found no X" applies and refutes; a source about a different study does not apply.
+   - Fact-checks ("... Rating: ..."): the rating is about the statement the fact-checker reviewed, which may say the opposite of the claim. First compare that statement with the claim, then give the stance toward the claim. Example: for "smallpox was eradicated", a review of "smallpox was never eradicated" rated False supports the claim. If the reviewed statement is a different question, applies_to_claim is false.
    - relevance_score (0-1) and short reasoning
    - key_quotes: copy text exactly from the snippet, or leave empty
 3. Do not write URLs, a verdict or a confidence score. The verdict is computed from your judgments.

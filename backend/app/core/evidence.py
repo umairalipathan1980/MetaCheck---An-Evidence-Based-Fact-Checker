@@ -85,7 +85,7 @@ class ClaimRunContext:
     ) -> List[Evidence]:
         """Record one tool call's results and return them with their IDs."""
         self.statuses.append(status or SearchStatusSummary())
-        returned: List[Evidence] = []
+        touched: List[str] = []  # IDs this call added or merged into, in first-seen order
 
         incoming = sorted([*(fact or []), *(wiki or []), *(web or [])],
                           key=lambda e: TOOL_PRIORITY.get(e.source_type, 9))
@@ -108,9 +108,12 @@ class ClaimRunContext:
                 if merged != existing:
                     self.inventory[self.inventory.index(existing)] = merged
                 item = merged
-            if item not in returned:
-                returned.append(item)
-        return returned
+            if item.source_id not in touched:
+                touched.append(item.source_id)
+        # Built from the final record, so a later merge in the same call can
+        # never leave the model with two versions of one ID.
+        final = {e.source_id: e for e in self.inventory}
+        return [final[sid] for sid in touched]
 
 
 def combined_status(ctx: ClaimRunContext) -> SearchStatusSummary:
@@ -164,9 +167,10 @@ def attach_judgments(
     """Key the model's judgments by source ID.
 
     Unknown IDs are dropped and the first judgment per ID wins. A fact-check's
-    stance comes from the publisher's rating, so the model cannot change it. If
-    the model's stance points the other way, the fact-check most likely rated
-    the opposite claim, so it is set to "unclear" and does not count.
+    rating describes the assertion the fact-checker reviewed, which may be the
+    opposite of the claim. It counts only when the model's own stance toward
+    the claim agrees with the rating; otherwise (opposite, neutral or unclear)
+    the fact-check is "unclear" and does not count.
     """
     by_id = {e.source_id: e for e in inventory if e.source_id}
     judged: Dict[str, SourceJudgment] = {}
@@ -176,8 +180,8 @@ def attach_judgments(
             continue
         if source.source_type == "fact_check":
             rating = source.stance or "unclear"
-            opposite = {judgment.stance, rating} == {"supports", "refutes"}
-            judgment = judgment.model_copy(update={"stance": "unclear" if opposite else rating})
+            agrees = rating in ("supports", "refutes") and judgment.stance == rating
+            judgment = judgment.model_copy(update={"stance": rating if agrees else "unclear"})
         judged[judgment.source_id] = judgment
     return judged
 
