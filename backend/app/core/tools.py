@@ -142,9 +142,9 @@ async def comprehensive_evidence_tool(
     mode_settings = tool_settings["verification_scope"][mode]
     perf_settings = tool_settings["performance_cost_controls"]
 
-    max_web = int(mode_settings.get("max_web_sources", 3 if mode == "basic" else 5))
-    max_wiki = int(mode_settings.get("max_wikipedia_sources", 2 if mode == "basic" else 3))
-    max_fact = int(mode_settings.get("max_fact_check_sources", 2 if mode == "basic" else 3))
+    max_web = int(mode_settings.get("max_web_sources", 5))
+    max_wiki = int(mode_settings.get("max_wikipedia_sources", 3))
+    max_fact = int(mode_settings.get("max_fact_check_sources", 3))
     tavily_depth = perf_settings.get("tavily_search_depth", "basic")
 
     # The claim's run context, not the model, owns the evidence

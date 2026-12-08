@@ -127,9 +127,9 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
       basic: {
         max_claims_to_verify_per_run: settingsConfig.basic?.max_claims_to_verify_per_run ?? 5,
         max_claims_to_extract: settingsConfig.basic?.max_claims_to_extract ?? 10,
-        max_web_sources: settingsConfig.basic?.max_web_sources ?? 3,
-        max_wikipedia_sources: settingsConfig.basic?.max_wikipedia_sources ?? 2,
-        max_fact_check_sources: settingsConfig.basic?.max_fact_check_sources ?? 2,
+        max_web_sources: settingsConfig.basic?.max_web_sources ?? 5,
+        max_wikipedia_sources: settingsConfig.basic?.max_wikipedia_sources ?? 3,
+        max_fact_check_sources: settingsConfig.basic?.max_fact_check_sources ?? 3,
       },
       comprehensive: {
         max_claims_to_verify_per_run: settingsConfig.comprehensive?.max_claims_to_verify_per_run ?? 5,
