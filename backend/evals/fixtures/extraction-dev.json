@@ -66,5 +66,56 @@
    {"id": "park_opinion", "keys": ["wonderful"]}
   ],
   "optional": []
- }
+ },
+{
+ "id": "self_evident",
+ "text": "Three times three equals nine. A bachelor is an unmarried man. Every rectangle has four right angles. Mount Everest is the highest mountain above sea level. The human heart has four chambers. Honey never spoils if it is sealed properly.",
+ "expected": [
+  {
+   "id": "everest",
+   "keys": [
+    "everest",
+    "highest"
+   ]
+  },
+  {
+   "id": "heart",
+   "keys": [
+    "heart",
+    "four chambers|4 chambers"
+   ]
+  },
+  {
+   "id": "honey",
+   "keys": [
+    "honey",
+    "spoil"
+   ],
+   "must": [
+    "never"
+   ]
+  }
+ ],
+ "forbidden": [
+  {
+   "id": "arithmetic",
+   "keys": [
+    "three times three|equals nine"
+   ]
+  },
+  {
+   "id": "bachelor_definition",
+   "keys": [
+    "bachelor"
+   ]
+  },
+  {
+   "id": "rectangle_definition",
+   "keys": [
+    "rectangle"
+   ]
+  }
+ ],
+ "optional": []
+}
 ]

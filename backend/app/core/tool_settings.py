@@ -4,8 +4,12 @@ from pathlib import Path
 from typing import Any
 
 
-# Reasoning effort options; only applied when the model is gpt-6-luna.
+# Reasoning effort options; applied to the gpt-6 models.
 REASONING_LEVELS = ["low", "medium", "high"]
+
+# Claims scoring at or below this worthiness are listed as lower priority and
+# not pre-selected for verification. Editable per mode on the Settings page.
+DEFAULT_LOW_PRIORITY_MAX = 0.5
 
 DEFAULT_TOOL_SETTINGS = {
     "verification_scope": {
@@ -15,6 +19,7 @@ DEFAULT_TOOL_SETTINGS = {
             "max_web_sources": 5,
             "max_wikipedia_sources": 3,
             "max_fact_check_sources": 3,
+            "low_priority_max": DEFAULT_LOW_PRIORITY_MAX,
         },
         "comprehensive": {
             "max_claims_to_verify_per_run": 5,
@@ -22,12 +27,13 @@ DEFAULT_TOOL_SETTINGS = {
             "max_web_sources": 5,
             "max_wikipedia_sources": 3,
             "max_fact_check_sources": 3,
+            "low_priority_max": DEFAULT_LOW_PRIORITY_MAX,
         },
     },
     "performance_cost_controls": {
         "model_choice": "gpt-6-luna",
         "reasoning_level": "medium",
-        "allowed_models": ["gpt-6-luna", "gpt-5.1", "gpt-4.1-mini", "gpt-5-mini"],
+        "allowed_models": ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"],
         "per_claim_timeout_seconds": 90,
         "tavily_search_depth": "basic",
     },
@@ -105,6 +111,18 @@ def _validate_tool_settings(settings: dict[str, Any]) -> dict[str, Any]:
     if not 1 <= comp_extract <= 10:
         raise ValueError("comprehensive.max_claims_to_extract must be between 1 and 10")
 
+    def _as_cutoff(value: Any, key: str) -> float:
+        try:
+            cutoff = float(value)
+        except Exception as exc:
+            raise ValueError(f"{key} must be a number") from exc
+        if not 0.0 <= cutoff <= 1.0:
+            raise ValueError(f"{key} must be between 0.0 and 1.0")
+        return cutoff
+
+    basic_low = _as_cutoff(basic.get("low_priority_max"), "basic.low_priority_max")
+    comp_low = _as_cutoff(comprehensive.get("low_priority_max"), "comprehensive.low_priority_max")
+
     # Validate source limits (1-5 for each)
     if not 1 <= basic_web <= 5:
         raise ValueError("basic.max_web_sources must be between 1 and 5")
@@ -149,6 +167,7 @@ def _validate_tool_settings(settings: dict[str, Any]) -> dict[str, Any]:
                 "max_web_sources": basic_web,
                 "max_wikipedia_sources": basic_wiki,
                 "max_fact_check_sources": basic_fact,
+                "low_priority_max": basic_low,
             },
             "comprehensive": {
                 "max_claims_to_verify_per_run": comp_verify,
@@ -156,6 +175,7 @@ def _validate_tool_settings(settings: dict[str, Any]) -> dict[str, Any]:
                 "max_web_sources": comp_web,
                 "max_wikipedia_sources": comp_wiki,
                 "max_fact_check_sources": comp_fact,
+                "low_priority_max": comp_low,
             },
         },
         "performance_cost_controls": {

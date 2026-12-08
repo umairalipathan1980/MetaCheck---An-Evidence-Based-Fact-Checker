@@ -98,6 +98,8 @@ def test_extraction_prompt_states_meaning_rules():
     assert "Classify each assertion by what it states, not by the words it uses" in flat
     assert "not a complete list of claim types" in flat
     assert "the fact that a forecast was made is a past fact" in flat
+    assert "pure arithmetic, a logical tautology, or something true by definition" in flat
+    assert "needs evidence about the real world, not how obvious it seems" in flat
     assert "Would a fact-checking organization" not in flat
     assert "OUTPUT FORMAT" not in flat
 
@@ -143,6 +145,16 @@ def test_priority_selection_shared_with_app():
     assert priority_selection([0.4, 0.4], 5) == [0, 1]
 
 
+def test_low_priority_claims_are_not_preselected():
+    from app.services.metacheck_service import LOW_PRIORITY_MAX, priority_selection
+
+    assert LOW_PRIORITY_MAX == 0.5
+    scores = [0.4, 0.9, 0.5, 0.6, 0.3]
+    assert priority_selection(scores, 3, min_score=LOW_PRIORITY_MAX) == [1, 3]  # 0.5 and below stay unselected
+    assert priority_selection([0.4, 0.5], 3, min_score=LOW_PRIORITY_MAX) == []
+    assert priority_selection(scores, 3) == [1, 2, 3]  # without a minimum (extraction trim) nothing is excluded
+
+
 def test_extraction_trim_keeps_highest_priority_in_text_order(monkeypatch):
     import asyncio
 
@@ -167,7 +179,8 @@ def test_default_selection_rules():
     claims = [claim("a", 0.5), claim("b", 0.9), claim("c", 0.5), claim("d", 0.7)]
     assert default_selection(claims, 2, "first") == [0, 1]
     assert default_selection(claims, 2, "priority") == [1, 3]
-    assert default_selection(claims, 3, "priority") == [0, 1, 3]  # ties keep text order
+    assert default_selection(claims, 3, "priority") == [1, 3]  # 0.5 and below are not pre-selected
+    assert default_selection(claims, 3, "first") == [0, 1, 2]
 
 
 def test_summary_counts_stability():

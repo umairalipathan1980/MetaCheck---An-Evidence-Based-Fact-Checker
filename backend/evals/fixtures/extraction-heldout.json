@@ -70,5 +70,63 @@
    {"id": "buy_recommendation", "keys": ["should buy|buy the stock"]}
   ],
   "optional": []
- }
+ },
+{
+ "id": "self_evident",
+ "text": "If it is raining, then it is raining. Seven plus five equals twelve. The Pacific is the largest ocean on Earth. A hexagon has six sides. The Sahara is the largest hot desert in the world. A circle has no corners. Humans share about 60% of their genes with bananas.",
+ "expected": [
+  {
+   "id": "pacific",
+   "keys": [
+    "pacific",
+    "largest"
+   ]
+  },
+  {
+   "id": "sahara",
+   "keys": [
+    "sahara",
+    "largest"
+   ]
+  },
+  {
+   "id": "bananas",
+   "keys": [
+    "banana",
+    "60%"
+   ],
+   "must": [
+    "about"
+   ]
+  }
+ ],
+ "forbidden": [
+  {
+   "id": "tautology",
+   "keys": [
+    "raining"
+   ]
+  },
+  {
+   "id": "arithmetic",
+   "keys": [
+    "seven plus five|equals twelve"
+   ]
+  },
+  {
+   "id": "hexagon_definition",
+   "keys": [
+    "hexagon"
+   ]
+  },
+  {
+   "id": "circle_definition",
+   "keys": [
+    "circle",
+    "corners"
+   ]
+  }
+ ],
+ "optional": []
+}
 ]

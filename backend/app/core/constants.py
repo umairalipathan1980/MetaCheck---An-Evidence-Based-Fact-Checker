@@ -12,11 +12,13 @@ settings = get_settings()
 MODEL_NAME = settings.open_ai_model  # Default: model_choice in config/settings.json
 tool_settings = load_tool_settings()
 
-# None for models that do not take the reasoning level setting
-REASONING_EFFORT = (
-    tool_settings["performance_cost_controls"].get("reasoning_level", "medium")
-    if MODEL_NAME == "gpt-6-luna"
-    else None
+def reasoning_effort_for(model: str, level: str):
+    """The reasoning level for gpt-6 models; None for models that do not take it."""
+    return level if model.startswith("gpt-6") else None
+
+
+REASONING_EFFORT = reasoning_effort_for(
+    MODEL_NAME, tool_settings["performance_cost_controls"].get("reasoning_level", "medium")
 )
 
 # ============================================================================
@@ -216,14 +218,17 @@ EXTRACT an assertion when it states something that is or was true or false and t
 - what laws, rules or agreements require, allow or forbid;
 - what studies, reports, people or organizations found, said or forecast (the fact that a forecast was made is a past fact);
 - negative facts: that something did not happen or is not the case;
-- well-known facts. Extract them as well; they are quick to check.
+- well-known facts about the real world. Extract them as well; they are quick to check.
 
 SKIP an assertion when it only:
 - forecasts what will or would happen, without saying who made the forecast;
 - recommends or proposes what someone should do;
 - expresses an opinion or value judgment;
 - says that something is possible in general, without a specific outcome that evidence could confirm;
-- defines a term, asks a question or expresses a personal feeling.
+- defines a term, asks a question or expresses a personal feeling;
+- states pure arithmetic, a logical tautology, or something true by definition. Its truth follows from the expression or the definition alone, without checking evidence about the real world. Do not apply this to well-known facts about the real world: those need evidence and are extracted.
+
+The test is whether checking the assertion needs evidence about the real world, not how obvious it seems.
 
 How to write each claim:
 - Use the text's own words. Do not paraphrase, soften or strengthen. Keep qualifiers, numbers, dates, negations, attributions and causal words exactly as written (for example "directly", "proven", "more than", "about", "did not", "according to").
@@ -246,6 +251,9 @@ EXTRACT:
 - "The bridge opened in 1932 and carried 10,000 cars a day by 1950."
   -> "The bridge opened in 1932." and "The bridge carried 10,000 cars a day by 1950."
 - "The new drug cut hospital stays by two days in a 2022 trial." (one claim: the result stays with its context)
+- "The Moon orbits Earth about once every 27 days." (well-known, but a fact about the real world)
+- "Water boils at 100 °C at sea level." (well-known, but a fact about the real world)
+- "The museum's visitor numbers rose by 30% in 2022." (a numerical assertion about actual events)
 
 SKIP:
 - "Interest rates will rise next year." (forecast with no source)
@@ -254,6 +262,9 @@ SKIP:
 - "Results may vary depending on many factors." (possibility with no specific outcome)
 - "Exercise can be a good way to meet new people." (general possibility)
 - "A carnivore is an animal that eats meat." (definition)
+- "Ten divided by two is five." (arithmetic)
+- "A square has four equal sides." (true by definition)
+- "Either the plan will work or it will not." (logical tautology)
 
 If the text contains nothing to extract, return an empty list.
 """

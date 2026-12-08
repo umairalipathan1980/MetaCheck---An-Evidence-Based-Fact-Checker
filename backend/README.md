@@ -75,10 +75,11 @@ Settings are stored in `app/config/settings.json` and can be modified via the Se
 - `max_web_sources`: Maximum Tavily web search results per claim (1-5)
 - `max_wikipedia_sources`: Maximum Wikipedia results per claim (1-5)
 - `max_fact_check_sources`: Maximum Google Fact Check results per claim (1-5)
+- `low_priority_max`: Lower-priority cutoff (0.0-1.0, default 0.5). Claims whose worthiness score is at or below it are listed as lower priority and not pre-selected for verification
 
 **Performance/Cost Controls:**
-- `model_choice`: AI model (gpt-6-luna, gpt-5.1, gpt-4.1-mini, gpt-5-mini)
-- `reasoning_level`: low, medium (default) or high; applies to gpt-6-luna only
+- `model_choice`: AI model (gpt-6-luna (default), gpt-6.1-terra, gpt-6.2-sol)
+- `reasoning_level`: low, medium (default) or high; applies to all gpt-6 models
 - `per_claim_timeout_seconds`: Timeout for each claim verification
 - `tavily_search_depth`: Tavily API mode ("basic" or "advanced")
 
@@ -160,7 +161,7 @@ INPUT TEXT → claim_extractor agent → ClaimList
 **Process:**
 1. Receives raw input text
 2. Identifies verifiable, falsifiable claims
-3. Filters out opinions, common knowledge, vague statements
+3. Skips opinions, recommendations, unattributed forecasts, general possibilities, definitions, pure arithmetic and logical tautologies. Well-known facts about the real world are still extracted, with a low verification priority
 4. **Splits compound claims** (e.g., "Tower is 330m tall and attracts 7M visitors" → 2 claims)
 5. Returns `ClaimList` with extracted claims
 

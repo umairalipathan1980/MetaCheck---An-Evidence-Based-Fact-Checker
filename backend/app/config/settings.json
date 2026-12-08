@@ -5,14 +5,16 @@
       "max_claims_to_extract": 10,
       "max_web_sources": 5,
       "max_wikipedia_sources": 3,
-      "max_fact_check_sources": 3
+      "max_fact_check_sources": 3,
+      "low_priority_max": 0.51
     },
     "comprehensive": {
       "max_claims_to_verify_per_run": 3,
       "max_claims_to_extract": 10,
       "max_web_sources": 5,
       "max_wikipedia_sources": 3,
-      "max_fact_check_sources": 3
+      "max_fact_check_sources": 3,
+      "low_priority_max": 0.51
     }
   },
   "performance_cost_controls": {
@@ -20,9 +22,8 @@
     "reasoning_level": "low",
     "allowed_models": [
       "gpt-6-luna",
-      "gpt-5.1",
-      "gpt-4.1-mini",
-      "gpt-5-mini"
+      "gpt-6.1-terra",
+      "gpt-6.2-sol"
     ],
     "per_claim_timeout_seconds": 90.0,
     "tavily_search_depth": "basic"
