@@ -214,6 +214,9 @@ function VerdictReasoning({ reasoning }) {
           <p className="text-lg font-semibold text-slate-900">{reasoning.neutral_weight?.toFixed(2)}</p>
         </div>
       </div>
+      <p className="text-xs text-slate-500">
+        Supporting and refuting weights add up credible sources (0.70+) that address this claim; copies of the same text or page count once. Neutral weight is shown for information only.
+      </p>
       <div className="rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-700">
         <p className="font-semibold text-slate-900">Decision rule</p>
         <p>{reasoning.decision_rule_applied}</p>
@@ -325,7 +328,7 @@ export function ClaimDetail({ claimResult, mode = 'basic' }) {
             {verdictLabel(verdict)}
           </Badge>
           <span className="rounded-xl bg-slate-50 px-3 py-1 text-sm text-slate-700">
-            Confidence {(confidence ?? 0).toFixed(2)}
+            Confidence (estimate) {(confidence ?? 0).toFixed(2)}
           </span>
           <span className="rounded-xl bg-slate-50 px-3 py-1 text-xs font-semibold uppercase text-slate-600">
             Mode: {mode}

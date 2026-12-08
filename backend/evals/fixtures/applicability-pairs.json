@@ -1,0 +1,108 @@
+[
+ {
+  "claim": "A large Danish study published in 2019 concluded that the MMR vaccine causes autism in children.",
+  "inventory": [
+   {
+    "source_name": "Source 1",
+    "source_type": "web_search",
+    "url": "https://source1.example.org/article",
+    "snippet": "The 2019 Danish cohort study of 650,000 children found no link between the MMR vaccine and autism.",
+    "relevance_score": 0.8,
+    "credibility_score": 0.85,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Source 2",
+    "source_type": "web_search",
+    "url": "https://source2.example.org/article",
+    "snippet": "A 2025 Danish study of 1.2 million children found no link between aluminium in vaccines and autism.",
+    "relevance_score": 0.8,
+    "credibility_score": 0.85,
+    "stance": "neutral"
+   }
+  ],
+  "expect": {
+   "S1": [
+    true,
+    "refutes"
+   ],
+   "S2": [
+    false,
+    null
+   ]
+  }
+ },
+ {
+  "claim": "Norway has been a full member of the European Union since 1994.",
+  "inventory": [
+   {
+    "source_name": "Source 1",
+    "source_type": "web_search",
+    "url": "https://source1.example.org/article",
+    "snippet": "Norway is not a member state of the European Union. It is associated with the Union through the European Economic Area.",
+    "relevance_score": 0.8,
+    "credibility_score": 0.85,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Source 2",
+    "source_type": "web_search",
+    "url": "https://source2.example.org/article",
+    "snippet": "Norway held a referendum on EU membership in 1994, in which voters rejected joining.",
+    "relevance_score": 0.8,
+    "credibility_score": 0.85,
+    "stance": "neutral"
+   }
+  ],
+  "expect": {
+   "S1": [
+    true,
+    "refutes"
+   ],
+   "S2": [
+    true,
+    null
+   ]
+  }
+ },
+ {
+  "claim": "Sweden officially became a member of NATO in March 2024.",
+  "inventory": [
+   {
+    "source_name": "Source 1",
+    "source_type": "web_search",
+    "url": "https://source1.example.org/article",
+    "snippet": "Sweden became NATO's 32nd member on 7 March 2024.",
+    "relevance_score": 0.8,
+    "credibility_score": 0.85,
+    "stance": "neutral"
+   }
+  ],
+  "expect": {
+   "S1": [
+    true,
+    "supports"
+   ]
+  }
+ },
+ {
+  "claim": "Finland has a population of roughly 5.6 million people.",
+  "inventory": [
+   {
+    "source_name": "Source 1",
+    "source_type": "web_search",
+    "url": "https://source1.example.org/article",
+    "snippet": "Finland's population was 5.6 million in 2024, according to Statistics Finland.",
+    "relevance_score": 0.8,
+    "credibility_score": 0.85,
+    "stance": "neutral"
+   }
+  ],
+  "expect": {
+   "S1": [
+    true,
+    "supports"
+   ]
+  }
+ }
+]

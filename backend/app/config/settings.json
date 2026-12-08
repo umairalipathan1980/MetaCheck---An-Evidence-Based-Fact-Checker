@@ -16,8 +16,10 @@
     }
   },
   "performance_cost_controls": {
-    "model_choice": "gpt-5.1",
+    "model_choice": "gpt-6-luna",
+    "reasoning_level": "low",
     "allowed_models": [
+      "gpt-6-luna",
       "gpt-5.1",
       "gpt-4.1-mini",
       "gpt-5-mini"

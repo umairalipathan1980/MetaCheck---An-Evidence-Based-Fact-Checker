@@ -51,6 +51,7 @@ class Evidence(BaseModel):
     relevance_score: float = Field(ge=0.0, le=1.0, default=0.7)
     credibility_score: float = Field(ge=0.0, le=1.0, default=0.7)
     stance: Optional[Literal["supports", "refutes", "neutral", "unclear"]] = None
+    source_id: Optional[str] = None  # Unique within one claim's run (S1, S2, ...)
 
 
 class MetacognitiveStep(BaseModel):
@@ -146,6 +147,7 @@ class DomainClassification(BaseModel):
 
 class SourceAssessment(BaseModel):
     """Detailed assessment of a single source for educational transparency"""
+    source_id: Optional[str] = None
     source_name: str
     source_type: Literal["fact_check", "wikipedia", "web_search"]
     url: str
@@ -215,6 +217,7 @@ class VerdictReasoning(BaseModel):
 
 class RejectedSource(BaseModel):
     """A source that was found but rejected from analysis"""
+    source_id: Optional[str] = None
     url: str
     reason: str
 
@@ -282,6 +285,42 @@ class OrchestratorOutput(BaseModel):
     """Structured output from the orchestrator with all verified claims"""
     claim_results: List[VerificationResult]
     summary: str = ""
+
+
+# ============================================================================
+# MODEL-FACING OUTPUT (what the orchestrator returns)
+# ============================================================================
+# These carry no links, snippets, scores, verdict or confidence. The model
+# judges sources by ID; the code builds the public objects above from the
+# claim's evidence record.
+
+class SourceJudgment(BaseModel):
+    """The model's judgment of one source, referenced by its source_id"""
+    source_id: str
+    stance: Literal["supports", "refutes", "neutral", "unclear"]
+    applies_to_claim: bool  # Same assertion, date, place and population as the claim
+    applicability_note: str = ""
+    relevance_score: float = Field(ge=0.0, le=1.0, default=0.5)
+    relevance_reasoning: str = ""
+    stance_reasoning: str = ""
+    key_quotes: List[str] = []  # Exact quotes from the source's snippet
+    reject_reason: str = ""  # Why it does not address the claim, if it doesn't
+
+
+class ReasoningStep(BaseModel):
+    """One step of the model's process, in its own words"""
+    action: str
+    reasoning: str
+
+
+class ClaimAssessment(BaseModel):
+    """Orchestrator output: one judgment per source plus stated limitations"""
+    judgments: List[SourceJudgment]
+    search_strategy_summary: str = ""
+    ai_uncertainties: List[str] = []
+    assumptions_made: List[str] = []
+    potential_weaknesses: List[str] = []
+    reasoning_steps: List[ReasoningStep] = []
 
 
 class ComparisonAnalysis(BaseModel):

@@ -9,7 +9,7 @@ import os
 from openai import AsyncOpenAI
 
 from app.core.models import ComparisonAnalysis
-from app.core.constants import MODEL_NAME
+from app.core.constants import MODEL_NAME, REASONING_EFFORT
 
 
 async def run_comparison_analysis(student_claims: list, ai_result) -> ComparisonAnalysis:
@@ -107,14 +107,17 @@ Provide your analysis following the format specified."""
                 {"role": "user", "content": user_prompt}
             ],
             "response_format": ComparisonAnalysis,
-            "temperature": 0.3,
         }
 
         # Use correct token parameter based on model family
-        if MODEL_NAME.startswith("gpt-5"):
+        if MODEL_NAME.startswith(("gpt-5", "gpt-6")):
             api_params["max_completion_tokens"] = 2048
         else:
             api_params["max_tokens"] = 2048
+            api_params["temperature"] = 0.3
+
+        if REASONING_EFFORT:
+            api_params["reasoning_effort"] = REASONING_EFFORT
 
         # Make direct API call with structured output
         response = await client.beta.chat.completions.parse(**api_params)

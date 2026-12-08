@@ -9,8 +9,15 @@ from app.core.tool_settings import load_tool_settings
 
 # Load settings and model name
 settings = get_settings()
-MODEL_NAME = settings.open_ai_model  # Default: gpt-4.1 (configured in settings.py)
+MODEL_NAME = settings.open_ai_model  # Default: model_choice in config/settings.json
 tool_settings = load_tool_settings()
+
+# None for models that do not take the reasoning level setting
+REASONING_EFFORT = (
+    tool_settings["performance_cost_controls"].get("reasoning_level", "medium")
+    if MODEL_NAME == "gpt-6-luna"
+    else None
+)
 
 # ============================================================================
 # TEXT AND CLAIM LIMITS
@@ -45,55 +52,37 @@ PER_CLAIM_TIMEOUT_SECONDS = float(
 # VERDICT CRITERIA
 # ============================================================================
 
+# The verdict rule, applied by code (app/core/verdict.py), not by the model.
+# Each line is also shown as the "decision rule" in comprehensive results.
+VERDICT_RULES = {
+    "no_eligible": "No credible source (0.70+) that addresses this claim supports or refutes it, so the result is INSUFFICIENT_INFORMATION.",
+    "one_side": "Two or more credible sources (0.70+) that address this claim agree and none disagree, so their side decides the verdict.",
+    "fact_check": "A professional fact-check of this same claim decides the verdict, as no credible source disagrees.",
+    "single_source": "Only one credible source (0.70+) addresses this claim and it is not a fact-check of the same claim; at least two are needed, so the result is INSUFFICIENT_INFORMATION.",
+    "both_sides": "Credible sources (0.70+) that address this claim disagree, so the result is CONFLICTING_EVIDENCE.",
+    "not_complete": "The assessment did not complete, so the result is INSUFFICIENT_INFORMATION.",
+}
+
 VERDICT_CRITERIA = """
-Verdict criteria:
+How the verdict is decided:
 
-SUPPORTED - Use when:
-- Multiple credible sources (>=0.7) confirm the claim
-- Evidence directly addresses the core assertion
-- No credible contradictory evidence
-- Sources are authoritative and credible
-- Evidence is current/recent enough for time-sensitive claims
+A source counts toward the verdict only if the AI judged it, it addresses this
+specific claim, its credibility score is 0.70 or higher, and it supports or
+refutes the claim. A fact-check counts only if it checks this same claim.
 
-REFUTED - Use when:
-- Credible sources (>=0.7) explicitly contradict the claim
-- Evidence provides clear counter-factual information
-- Contradiction is direct and unambiguous
-- IMPORTANT: Use REFUTED when high-credibility sources (>0.8) refute the claim, even if low-credibility sources (<0.7) support it
+1. No counting source -> INSUFFICIENT_INFORMATION.
+2. Counting sources on one side only:
+   - two or more -> SUPPORTED or REFUTED;
+   - exactly one -> INSUFFICIENT_INFORMATION, unless it is a fact-check of this same claim.
+3. Counting sources on both sides -> CONFLICTING_EVIDENCE.
+4. If the search or assessment did not complete -> INSUFFICIENT_INFORMATION.
 
-INSUFFICIENT_INFORMATION - Use when:
-- Very limited evidence (fewer than 2 sources total)
-- ALL available sources lack credibility (<0.7)
-- Evidence is indirect, vague, or incomplete on ALL sides
-- Key information missing for verification
-- Evidence is outdated for time-sensitive claims
-- IMPORTANT: Do NOT use INSUFFICIENT_INFORMATION when credible evidence (>=0.7) clearly refutes or supports the claim, even if some low-credibility sources disagree
-
-CONFLICTING_EVIDENCE - Use when:
-- Multiple CREDIBLE sources (>=0.7) present opposing views on BOTH sides
-- Both supporting and refuting sides have credible evidence
-- No clear resolution from available evidence
-- Credibility and quantity roughly balanced between both sides
-- IMPORTANT: Requires genuine conflict between credible sources, not low-credibility vs credible sources
-
-Evidence Weighting Rules:
-1. Credibility score thresholds:
-   - High-credibility sources: > 0.8 (e.g., fact-checkers at 0.95)
-   - Credible sources: >= 0.7 (e.g., Wikipedia at 0.8, web sources 0.70-0.85 from domain classification)
-   - Low-credibility sources: < 0.7 (e.g., general web 0.60, user-generated 0.50 from domain classification)
-
-2. Weight evidence by credibility score:
-   - High-credibility sources (>0.8) have strongest weight
-   - Credible sources (>=0.7) should dominate verdict over low-credibility sources
-   - Compare total credibility weight: sum of credibility scores on each side
-
-3. Decision priority:
-   - If credible sources (>=0.7) clearly support or refute, use SUPPORTED/REFUTED
-   - If credible sources conflict, use CONFLICTING_EVIDENCE
-   - Only use INSUFFICIENT_INFORMATION when no credible sources exist or all are unclear
-   - Example: 1 high-cred refuting (0.95) outweighs multiple low-cred supporting (0.6, 0.5)
-
-Decision rule: Weight evidence by credibility. Credible sources (>=0.7) dominate verdict decisions.
+Supporting and refuting weights add up the counting sources' credibility
+scores. Neutral weight adds up credible neutral sources and is informational.
+Confidence is an estimate: 0.60 for SUPPORTED/REFUTED plus 0.10 per extra
+agreeing source (at most 0.90), 0.40 for CONFLICTING_EVIDENCE, 0.30 for
+INSUFFICIENT_INFORMATION with a counting source and 0.20 without, and 0.00 when
+the assessment did not complete.
 """
 
 

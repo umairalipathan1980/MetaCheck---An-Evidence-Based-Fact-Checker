@@ -5,12 +5,12 @@ Agent definitions for claim extraction and orchestration.
 """
 
 from agents import Agent, ModelSettings
+from openai.types.shared import Reasoning
 
-from app.core.models import ClaimList, OrchestratorOutput, ComparisonAnalysis
+from app.core.models import ClaimAssessment, ClaimList, ComparisonAnalysis
 from app.core.constants import (
     MODEL_NAME,
-    VERDICT_CRITERIA,
-    METACOGNITIVE_INSTRUCTIONS,
+    REASONING_EFFORT,
     EXTRACTION_INSTRUCTIONS,
 )
 from app.core.tools import comprehensive_evidence_tool  # Parallel Tavily + Wikipedia + Fact Check
@@ -21,12 +21,16 @@ from app.core.tools import comprehensive_evidence_tool  # Parallel Tavily + Wiki
 # from app.core.tools import wiki_fact_evidence_tool
 
 
+def _reasoning() -> Reasoning | None:
+    return Reasoning(effort=REASONING_EFFORT) if REASONING_EFFORT else None
+
+
 def _model_settings(max_completion_tokens: int, temperature: float) -> ModelSettings:
-    """Build model settings and omit temperature for gpt-5* models."""
+    """Build model settings and omit temperature for gpt-5* and gpt-6* models."""
     settings_kwargs = {"max_completion_tokens": max_completion_tokens}
-    if not MODEL_NAME.lower().startswith("gpt-5"):
+    if not MODEL_NAME.lower().startswith(("gpt-5", "gpt-6")):
         settings_kwargs["temperature"] = temperature
-    return ModelSettings(**settings_kwargs)
+    return ModelSettings(reasoning=_reasoning(), **settings_kwargs)
 
 
 # ============================================================================
@@ -37,6 +41,7 @@ claim_extractor = Agent(
     name="claim_extractor",
     instructions=EXTRACTION_INSTRUCTIONS,
     model=MODEL_NAME,
+    model_settings=ModelSettings(reasoning=_reasoning()),
     output_type=ClaimList,
 )
 
@@ -69,20 +74,15 @@ orchestrator = Agent(
         max_completion_tokens=2048,  # Optimized for cost efficiency (was 16384)
         temperature=0.1,  # Lower temperature for more consistent, deterministic factual outputs
     ),
-    instructions=f"""Fact-check orchestrator. For each claim:
-1. Use comprehensive_evidence_tool to gather ALL evidence (Tavily web search + Wikipedia + Google Fact Check) in parallel
-2. comprehensive_evidence_tool returns EvidenceBundle with structured Evidence objects from all three sources
-3. For each Evidence object, analyze the snippet content to determine stance:
-   - Web search & Wikipedia: Read snippet, set stance to "supports"/"refutes"/"neutral"/"unclear" based on content
-   - Fact check: Stance already set correctly by rating interpretation
-4. Apply verdict criteria:
-   - SUPPORTED: Multiple credible sources (≥0.7) confirm, no contradictions
-   - REFUTED: Credible sources (≥0.7) explicitly contradict
-   - INSUFFICIENT_INFORMATION: <2 sources OR all <0.7 credibility
-   - CONFLICTING_EVIDENCE: Credible sources disagree
-5. Return VerificationResult with claim, verdict, confidence (0-1), justification (1-2 sentences), key_sources (format: "Name [url]"), evidence_list with updated stances
-
-CRITICAL: Include actual URLs in key_sources. Evidence is already limited by mode (basic=3+2+2, comprehensive=5+3+3).
+    instructions="""Fact-check source assessor. For the claim you are given:
+1. Call comprehensive_evidence_tool once. It searches the web, Wikipedia and fact-check databases in parallel and returns sources, each with a source_id (S1, S2, ...).
+2. Return exactly one judgment for every source_id you received, referring to each source only by its source_id:
+   - applies_to_claim: true when the source addresses the same factual question as the claim (same entities, and the same period and population where the claim names them), whether it confirms or contradicts the claim; false when it is about a different question, event, study or period (explain in reject_reason)
+   - stance: judged separately: "supports", "refutes", "neutral" or "unclear" toward the claim as given, based only on the source's snippet
+   - Example: for "a 2019 study found X", a source saying "the 2019 study found no X" applies and refutes; a source about a different study does not apply.
+   - relevance_score (0-1) and short reasoning
+   - key_quotes: copy text exactly from the snippet, or leave empty
+3. Do not write URLs, a verdict or a confidence score. The verdict is computed from your judgments.
 """,
     tools=[
         comprehensive_evidence_tool,  # Parallel Tavily + Wikipedia + Fact Check (all-in-one)
@@ -92,7 +92,7 @@ CRITICAL: Include actual URLs in key_sources. Evidence is already limited by mod
         # WebSearchTool(),
         # wiki_fact_evidence_tool,
     ],
-    output_type=OrchestratorOutput,
+    output_type=ClaimAssessment,
 )
 
 

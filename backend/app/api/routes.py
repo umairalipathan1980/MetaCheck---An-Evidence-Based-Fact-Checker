@@ -13,7 +13,7 @@ from app.core.auth import require_admin
 from app.services.metacheck_service import CONFIG_PATH, FinalAssessment, run_verification, run_claim_extraction
 from app.services.comparison_service import run_comparison_analysis
 from app.core.constants import MAX_TEXT_LENGTH
-from app.core.tool_settings import load_tool_settings, save_tool_settings
+from app.core.tool_settings import REASONING_LEVELS, load_tool_settings, save_tool_settings
 
 router = APIRouter(prefix="/api", tags=["metacheck"])
 
@@ -66,6 +66,7 @@ class ModeSettingsPayload(BaseModel):
 
 class PerformanceSettingsPayload(BaseModel):
     model_choice: str
+    reasoning_level: Literal["low", "medium", "high"] = "medium"
     per_claim_timeout_seconds: float = Field(..., gt=0)
     tavily_search_depth: str = Field(..., pattern="^(basic|advanced)$")
 
@@ -99,12 +100,13 @@ async def get_tool_settings_config(settings=Depends(get_settings)) -> dict[str, 
     """Expose tool settings for the frontend Settings tab."""
     file_settings = load_tool_settings()
     perf = file_settings.get("performance_cost_controls", {})
-    allowed_models = perf.get("allowed_models", ["gpt-5.1", "gpt-4.1-mini", "gpt-5-mini"])
+    allowed_models = perf.get("allowed_models", ["gpt-6-luna", "gpt-5.1", "gpt-4.1-mini", "gpt-5-mini"])
     basic = file_settings.get("verification_scope", {}).get("basic", {})
     comprehensive = file_settings.get("verification_scope", {}).get("comprehensive", {})
     timeout_seconds = perf.get("per_claim_timeout_seconds", 90)
     model_choice = perf.get("model_choice", settings.open_ai_model)
     tavily_search_depth = perf.get("tavily_search_depth", "basic")
+    reasoning_level = perf.get("reasoning_level", "medium")
 
     return {
         "ranges": {
@@ -121,6 +123,8 @@ async def get_tool_settings_config(settings=Depends(get_settings)) -> dict[str, 
             "max_fact_check_sources": int(basic.get("max_fact_check_sources", 2)),
             "model_choice_current": model_choice,
             "model_choices": allowed_models,
+            "reasoning_level_current": reasoning_level,
+            "reasoning_levels": REASONING_LEVELS,
             "per_claim_timeout_seconds": timeout_seconds,
             "tavily_search_depth": tavily_search_depth,
         },
@@ -132,6 +136,8 @@ async def get_tool_settings_config(settings=Depends(get_settings)) -> dict[str, 
             "max_fact_check_sources": int(comprehensive.get("max_fact_check_sources", 3)),
             "model_choice_current": model_choice,
             "model_choices": allowed_models,
+            "reasoning_level_current": reasoning_level,
+            "reasoning_levels": REASONING_LEVELS,
             "per_claim_timeout_seconds": timeout_seconds,
             "tavily_search_depth": tavily_search_depth,
         },
@@ -155,7 +161,7 @@ async def update_tool_settings_config(
     current = load_tool_settings()
     allowed_models = current.get("performance_cost_controls", {}).get(
         "allowed_models",
-        ["gpt-5.1", "gpt-4.1-mini", "gpt-5-mini"],
+        ["gpt-6-luna", "gpt-5.1", "gpt-4.1-mini", "gpt-5-mini"],
     )
     if request.performance_cost_controls.model_choice not in allowed_models:
         raise HTTPException(
@@ -170,6 +176,7 @@ async def update_tool_settings_config(
         },
         "performance_cost_controls": {
             "model_choice": request.performance_cost_controls.model_choice,
+            "reasoning_level": request.performance_cost_controls.reasoning_level,
             "allowed_models": allowed_models,
             "per_claim_timeout_seconds": request.performance_cost_controls.per_claim_timeout_seconds,
             "tavily_search_depth": request.performance_cost_controls.tavily_search_depth,

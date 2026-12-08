@@ -374,7 +374,8 @@ See side-by-side differences between your assessment and the AI's analysis:
 - **Settings Panel**: Configure verification behavior without code changes
   - Adjust claim limits per mode (basic/comprehensive)
   - Set maximum sources per evidence type (Tavily, Wikipedia, Google Fact Check)
-  - Choose AI model (GPT-5.1, GPT-4.1-mini, GPT-5-mini)
+  - Choose AI model (GPT-6-Luna, GPT-5.1, GPT-4.1-mini, GPT-5-mini)
+  - Choose reasoning level for GPT-6-Luna (low, medium by default, high)
   - Set per-claim timeout and Tavily search depth (basic/advanced)
   - Changes apply immediately via automatic backend reload
 

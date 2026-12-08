@@ -6,136 +6,104 @@ Main verification workflow function.
 
 import asyncio
 import os
-from typing import Literal
+from typing import List, Literal, Optional
 
 from agents import Runner
 
-import re
-from typing import List, Optional
-
 from app.core.models import (
+    ClaimAssessment,
     FinalAssessment,
-    OrchestratorOutput,
+    MetacognitiveDetail,
+    MetacognitiveStep,
     SearchStatus,
     SearchStatusSummary,
-    Evidence,
     VerificationResult,
 )
-from app.core.analysis import MetacognitiveTracker
 from app.core.agents import claim_extractor, orchestrator
-from app.core.domain import classify_web_source
-from app.core.tool_settings import load_tool_settings
-from app.core.tools import (
-    get_last_wikipedia_status,
-    get_last_google_fact_check_status,
-    get_last_tavily_status,
-    reset_search_statuses,
+from app.core.evidence import (
+    ClaimRunContext,
+    attach_judgments,
+    build_public_sources,
+    combined_status,
+    missing_credible,
+    outcome_for,
 )
+from app.core.tool_settings import load_tool_settings
+from app.core.verdict import FAILURE_TEXT, apply_verdict_policy, tally_evidence
 
 
 # ============================================================================
 # HELPER FUNCTIONS
 # ============================================================================
 
-def merge_evidence(
-    result: VerificationResult,
-    wiki_evidence: List[Evidence],
-    fact_evidence: List[Evidence]
-) -> None:
-    """Merge Wikipedia and Fact Check evidence into result, avoiding duplicates."""
-    existing_urls = {e.url for e in result.evidence_list if e.url}
-
-    for evidence in (wiki_evidence or []) + (fact_evidence or []):
-        if evidence.url and evidence.url not in existing_urls:
-            result.evidence_list.append(evidence)
-            existing_urls.add(evidence.url)
-
-
-def normalize_key_sources(result: VerificationResult) -> None:
-    """Normalize key_sources to 'Label [url]' format and include all evidence URLs."""
-    url_pattern = re.compile(r"(https?://[^\s\]]+)")
-
-    def normalize_entry(entry: str) -> str:
-        match = url_pattern.search(entry)
-        if not match:
-            return entry.strip()
-        url = match.group(1)
-        label = entry.replace(url, "").replace("[]", "").strip(" :|-")
-        if not label:
-            label = url
-        return f"{label} [{url}]"
-
-    existing_urls = set()
-    normalized_sources = []
-
-    # Start with existing key_sources
-    for src in result.key_sources:
-        norm = normalize_entry(src)
-        match = url_pattern.search(norm)
-        if match:
-            url = match.group(1)
-            if url in existing_urls:
-                continue
-            existing_urls.add(url)
-        normalized_sources.append(norm)
-
-    # Add any missing evidence URLs
-    for ev in result.evidence_list:
-        if ev.url and ev.url not in existing_urls:
-            label = ev.source_name or ev.url
-            normalized_sources.append(f"{label} [{ev.url}]")
-            existing_urls.add(ev.url)
-
-    result.key_sources = normalized_sources
-
-
-def synthesize_verdict(
-    claim_text: str,
-    agent_output: Optional[OrchestratorOutput],
-    wiki_evidence: List[Evidence],
-    fact_evidence: List[Evidence],
-    mode: str
+def evidence_failure_result(
+    claim: str, ctx: ClaimRunContext, outcome: str, timeout_seconds: float = 0.0, mode: str = "basic"
 ) -> VerificationResult:
+    """Result for a claim that could not be assessed.
+
+    Keeps whatever the searches retrieved. Those sources were not assessed, so
+    only fact-checks keep a stance (it comes from the publisher's rating).
     """
-    Synthesize verdict from all evidence sources.
-
-    Priority:
-    1. If agent produced valid output, use it and merge wiki/fact evidence
-    2. If agent failed but we have wiki/fact evidence, create INSUFFICIENT_INFORMATION verdict
-    3. If all sources failed, return error result
-    """
-    # Case 1: Agent produced valid output - use it as base
-    if agent_output and agent_output.claim_results:
-        result = agent_output.claim_results[0]
-        merge_evidence(result, wiki_evidence, fact_evidence)
-        normalize_key_sources(result)
-        return result
-
-    # Case 2: Agent failed, but we have wiki/fact evidence
-    all_evidence = (wiki_evidence or []) + (fact_evidence or [])
-    if all_evidence:
-        return VerificationResult(
-            claim=claim_text,
-            verdict="INSUFFICIENT_INFORMATION",
-            confidence=0.3,
-            justification="Web search agent failed. Evidence from Wikipedia and fact-check databases is shown below, but automated verdict synthesis was not possible.",
-            key_sources=[f"{e.source_name} [{e.url}]" for e in all_evidence[:5] if e.url],
-            evidence_list=all_evidence,
-            metacognitive_steps=[],
-            metacognitive_detail=None
-        )
-
-    # Case 3: All sources failed
-    return VerificationResult(
-        claim=claim_text,
+    evidence = [
+        e if e.source_type == "fact_check" else e.model_copy(update={"stance": "unclear"})
+        for e in ctx.inventory
+    ]
+    justification = FAILURE_TEXT[outcome].format(seconds=timeout_seconds)
+    if outcome == "assessment_failed" and not evidence:
+        justification = "The AI's assessment failed before any sources were found, so no verdict was reached."
+    if outcome == "timeout" and evidence:
+        justification += " The sources found before then are listed but were not assessed."
+    result = VerificationResult(
+        claim=claim,
         verdict="INSUFFICIENT_INFORMATION",
         confidence=0.0,
-        justification="All evidence sources failed. Unable to verify this claim.",
+        justification=justification,
         key_sources=[],
-        evidence_list=[],
-        metacognitive_steps=[],
-        metacognitive_detail=None
+        evidence_list=evidence,
     )
+    apply_verdict_policy(result, tally_evidence(evidence, {}), mode, outcome)
+    return result
+
+
+def build_claim_result(
+    claim: str, ctx: ClaimRunContext, assessment: ClaimAssessment, mode: str
+) -> VerificationResult:
+    """Build a claim's result from its evidence record and the model's judgments.
+
+    Every link, snippet and score comes from the record, and the verdict policy
+    decides the verdict. If a source that could count toward the verdict was
+    left unjudged, the outcome is "assessment_incomplete" and no verdict is reached.
+    """
+    judged = attach_judgments(ctx.inventory, assessment.judgments)
+    if missing_credible(ctx.inventory, judged):
+        ctx.outcome = "assessment_incomplete"
+    evidence, assessed, rejected, _unassessed = build_public_sources(ctx.inventory, judged, mode)
+
+    result = VerificationResult(
+        claim=claim,
+        verdict="INSUFFICIENT_INFORMATION",
+        confidence=0.0,
+        justification="",
+        key_sources=[],
+        evidence_list=evidence,
+    )
+    if mode == "comprehensive":
+        result.metacognitive_steps = [
+            MetacognitiveStep(agent="metacognitive_orchestrator", action=s.action, reasoning=s.reasoning)
+            for s in assessment.reasoning_steps
+        ]
+        result.metacognitive_detail = MetacognitiveDetail(
+            claim=claim,
+            search_strategy_summary=assessment.search_strategy_summary,
+            sources_found=len(ctx.inventory),
+            sources_assessed=assessed,
+            sources_rejected=rejected,
+            ai_uncertainties=assessment.ai_uncertainties,
+            assumptions_made=assessment.assumptions_made,
+            potential_weaknesses=assessment.potential_weaknesses,
+        )
+    apply_verdict_policy(result, tally_evidence(evidence, judged), mode, ctx.outcome)
+    return result
 
 
 # ============================================================================
@@ -166,7 +134,6 @@ async def verify_claims(
     if selected_mode not in {"basic", "comprehensive"}:
         raise ValueError(f"Invalid mode '{mode}'. Expected 'basic' or 'comprehensive'.")
 
-    tracker = MetacognitiveTracker()
     tool_settings = load_tool_settings()
     per_claim_timeout_seconds = float(
         tool_settings.get("performance_cost_controls", {}).get("per_claim_timeout_seconds", 90)
@@ -216,158 +183,68 @@ async def verify_claims(
     # Step 2: Analyze each claim in parallel via orchestrator agents
     # Each claim gets its own orchestrator agent with:
     # - comprehensive_evidence_tool (Tavily + Wikipedia + Fact Check all in parallel)
-    # Domain credibility scoring is handled via direct config lookup after evidence gathering.
-    # The orchestrator sees ALL evidence before making a verdict decision.
+    # Sources are scored when retrieved; the model judges them by ID and the
+    # code builds the result.
     # All claims run in parallel (bounded by semaphore)
     # ----------------------------------------------------------------------
     semaphore = asyncio.Semaphore(int(os.getenv("METACHECK_MAX_CONCURRENCY", "5")))
 
-    async def analyze_claim(claim_text: str):
+    async def analyze_claim(claim_text: str, ctx: ClaimRunContext):
         """
         Analyze a single claim using the orchestrator agent.
 
-        The orchestrator has access to:
-        - comprehensive_evidence_tool (Tavily + Wikipedia + Fact Check in parallel - returns structured EvidenceBundle)
-
-        Domain credibility classification is applied via direct config lookup after evidence gathering.
-        This ensures the agent sees ALL evidence before making a verdict decision.
+        The orchestrator gathers evidence with comprehensive_evidence_tool, which
+        records every source in ctx, and returns judgments by source ID.
         """
         async with semaphore:
-            # Reset search statuses for this claim
-            reset_search_statuses()
-
-            # Build mode-specific instructions
             if selected_mode == "basic":
                 mode_instruction = (
-                    "MODE: BASIC - Concise output.\n"
-                    "- justification: ONE sentence explaining verdict\n"
-                    "- metacognitive_steps: []\n"
-                    "- metacognitive_detail: null\n"
-                    "- Process top 3 web results, 2 Wikipedia, 2 fact-check\n"
+                    "MODE: BASIC. Call comprehensive_evidence_tool with mode=\"basic\".\n"
+                    "Keep each reasoning field to one short sentence; key_quotes and reasoning_steps may be empty.\n"
                 )
-            else:  # comprehensive
+            else:
                 mode_instruction = (
-                    "MODE: COMPREHENSIVE - Full analysis.\n"
-                    "- Populate metacognitive_steps with reasoning\n"
-                    "- Populate metacognitive_detail with: search_queries, sources_assessed, verdict_reasoning, ai_uncertainties, assumptions_made, potential_weaknesses, metacognitive_summary\n"
-                    "- Process top 5 web results, 3 Wikipedia, 3 fact-check\n"
+                    "MODE: COMPREHENSIVE. Call comprehensive_evidence_tool with mode=\"comprehensive\".\n"
+                    "Fill each judgment's relevance_reasoning, stance_reasoning and key_quotes, and fill "
+                    "search_strategy_summary, reasoning_steps, ai_uncertainties, assumptions_made and potential_weaknesses.\n"
                 )
 
-            # Run orchestrator - it has comprehensive_evidence_tool to gather all evidence
             agent_result = await Runner.run(
                 orchestrator,
-                (
-                    f"{mode_instruction}\n"
-                    "Use comprehensive_evidence_tool to gather ALL evidence in one parallel call.\n"
-                    "It runs Tavily web search + Wikipedia + Google Fact Check simultaneously.\n"
-                    "Extract Evidence objects from the returned EvidenceBundle.\n"
-                    "Synthesize ALL evidence from all sources before determining your verdict.\n\n"
-                    f"Claim to verify: {claim_text}"
-                ),
+                f"{mode_instruction}\nClaim to verify: {claim_text}",
+                context=ctx,
                 max_turns=5,  # Optimized for cost efficiency (was 15)
-                # REVERT: Change tools in agents.py and update prompt above to use WebSearchTool + wiki_fact_evidence_tool
             )
 
-            # Extract agent output (may be None if agent failed)
-            agent_output: OrchestratorOutput = agent_result.final_output if agent_result else None
+            assessment: Optional[ClaimAssessment] = agent_result.final_output if agent_result else None
+            claim_search_status = combined_status(ctx)
+            outcome = outcome_for(ctx, None, False)
+            if outcome == "complete" and not isinstance(assessment, ClaimAssessment):
+                outcome = "assessment_failed"
+            if outcome != "complete":
+                ctx.outcome = outcome
+                return evidence_failure_result(claim_text, ctx, outcome, mode=selected_mode), claim_search_status
 
-            # Get search statuses from tools (updated by orchestrator's tool calls)
-            web_status = get_last_tavily_status()
-            wiki_status = get_last_wikipedia_status()
-            fact_status = get_last_google_fact_check_status()
-
-            # Default statuses if tools weren't called
-            if web_status is None:
-                web_status = SearchStatus(tool="web_search", status="no_results", results_count=0)
-            if wiki_status is None:
-                wiki_status = SearchStatus(tool="wikipedia", status="no_results", results_count=0)
-            if fact_status is None:
-                fact_status = SearchStatus(tool="google_fact_check", status="no_results", results_count=0)
-
-            # Synthesize verdict (uses agent output, with fallback if agent failed)
-            claim_result = synthesize_verdict(
-                claim_text=claim_text,
-                agent_output=agent_output,
-                wiki_evidence=[],  # Already included by orchestrator
-                fact_evidence=[],  # Already included by orchestrator
-                mode=selected_mode
-            )
-
-            # Apply domain-based credibility classification to web search evidence
-            # This replaces the agent's domain_classification_tool with direct config lookup
-            # Also limit web results processed (top 3 for basic, top 5 for comprehensive)
-            max_web_results = 3 if selected_mode == "basic" else 5
-            web_evidence_count = 0
-            filtered_evidence = []
-
-            for evidence in claim_result.evidence_list:
-                # Limit web search results for efficiency
-                if evidence.source_type == "web_search":
-                    if web_evidence_count >= max_web_results:
-                        continue  # Skip extra web results
-                    web_evidence_count += 1
-                    if evidence.url:
-                        classification = classify_web_source(evidence.url)
-                        evidence.credibility_score = classification["credibility_score"]
-
-                filtered_evidence.append(evidence)
-
-            claim_result.evidence_list = filtered_evidence
-
-            normalize_key_sources(claim_result)
-
-            # web_status is now tracked directly by comprehensive_evidence_tool
-            # No need to infer from evidence list
-
-            # Create per-claim search status summary
-            claim_search_status = SearchStatusSummary(
-                web_search=web_status,
-                wikipedia=wiki_status,
-                google_fact_check=fact_status
-            )
-
-            return claim_result, claim_search_status
+            return build_claim_result(claim_text, ctx, assessment, selected_mode), claim_search_status
 
     async def analyze_claim_with_timeout(claim_text: str):
+        """Run one claim; any failure stays with that claim."""
+        ctx = ClaimRunContext(claim=claim_text)
         try:
             return await asyncio.wait_for(
-                analyze_claim(claim_text),
+                analyze_claim(claim_text, ctx),
                 timeout=per_claim_timeout_seconds,
             )
         except asyncio.TimeoutError:
-            timed_out_result = VerificationResult(
-                claim=claim_text,
-                verdict="INSUFFICIENT_INFORMATION",
-                confidence=0.0,
-                justification=(
-                    f"Claim verification timed out after {per_claim_timeout_seconds:.0f} seconds."
-                ),
-                key_sources=[],
-                evidence_list=[],
-                metacognitive_steps=[],
-                metacognitive_detail=None,
-            )
-            timed_out_status = SearchStatusSummary(
-                web_search=SearchStatus(
-                    tool="web_search",
-                    status="error",
-                    results_count=0,
-                    error_message="claim timeout",
-                ),
-                wikipedia=SearchStatus(
-                    tool="wikipedia",
-                    status="error",
-                    results_count=0,
-                    error_message="claim timeout",
-                ),
-                google_fact_check=SearchStatus(
-                    tool="google_fact_check",
-                    status="error",
-                    results_count=0,
-                    error_message="claim timeout",
-                ),
-            )
-            return timed_out_result, timed_out_status
+            outcome = outcome_for(ctx, None, True)
+        except Exception as exc:  # model, parsing or processing error
+            print(f"[VERIFY] Claim assessment failed for {claim_text[:60]!r}: {exc!r}")
+            outcome = outcome_for(ctx, exc, False)
+        ctx.outcome = outcome
+        return (
+            evidence_failure_result(claim_text, ctx, outcome, per_claim_timeout_seconds, selected_mode),
+            combined_status(ctx),
+        )
 
     # Run all claim analyses in parallel (bounded by semaphore)
     claim_tasks = [analyze_claim_with_timeout(claim_text) for claim_text in claim_texts]
@@ -377,26 +254,11 @@ async def verify_claims(
     claim_results = [cr for cr, _ in claim_task_results if cr]
     claim_statuses = [status for _, status in claim_task_results if status]
 
-    if selected_mode == "comprehensive":
-        for cr in claim_results:
-            if cr.metacognitive_detail:
-                cr.metacognitive_detail.contradiction_detection = tracker.detect_contradictions(
-                    cr.evidence_list
-                )
-
     # Trim results for basic mode to avoid returning extra reasoning fields
     if selected_mode == "basic":
         for cr in claim_results:
             cr.metacognitive_steps = []
             cr.metacognitive_detail = None
-
-    # Validate comprehensive mode results
-    if selected_mode == "comprehensive":
-        for i, cr in enumerate(claim_results):
-            if cr.metacognitive_detail is None:
-                print(f"WARNING: Claim {i+1} missing metacognitive_detail in comprehensive mode")
-                print(f"  Claim: {cr.claim[:80]}...")
-                # This indicates the agent didn't follow instructions properly
 
     # Aggregate search statuses from all claims
     # For each search type, aggregate results (total counts, worst status wins for errors)

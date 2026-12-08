@@ -2,43 +2,15 @@
 MetaCheck Function Tools
 
 Function tools for agent use (Wikipedia search, Google Fact Check).
-Includes status tracking for search success/failure visibility.
+Evidence bundles carry the success/failure status of each search.
 """
 
 import asyncio
-from agents import function_tool
+from agents import RunContextWrapper, function_tool
 
 from app.core.clients import google_fact_check_client, wikipedia_client, tavily_client
+from app.core.evidence import ClaimRunContext
 from app.core.models import SearchStatus, EvidenceBundle, SearchStatusSummary
-
-
-# Global status tracking (updated by tools, read by workflow)
-_last_wikipedia_status: SearchStatus = None
-_last_google_fact_check_status: SearchStatus = None
-_last_tavily_status: SearchStatus = None
-
-
-def get_last_wikipedia_status() -> SearchStatus:
-    """Get the status of the last Wikipedia search"""
-    return _last_wikipedia_status
-
-
-def get_last_google_fact_check_status() -> SearchStatus:
-    """Get the status of the last Google Fact Check search"""
-    return _last_google_fact_check_status
-
-
-def get_last_tavily_status() -> SearchStatus:
-    """Get the status of the last Tavily search"""
-    return _last_tavily_status
-
-
-def reset_search_statuses():
-    """Reset search statuses for a new verification run"""
-    global _last_wikipedia_status, _last_google_fact_check_status, _last_tavily_status
-    _last_wikipedia_status = None
-    _last_google_fact_check_status = None
-    _last_tavily_status = None
 
 
 # ============================================================================
@@ -56,10 +28,7 @@ async def wikipedia_search_tool(claim: str) -> str:
     Returns:
         Formatted string with Wikipedia evidence and status
     """
-    global _last_wikipedia_status
-
     evidence, status = await wikipedia_client.search_for_claim_async(claim, max_results=2)
-    _last_wikipedia_status = status
 
     # Include status in response so it's visible
     status_prefix = ""
@@ -98,10 +67,7 @@ async def google_fact_check_tool(claim: str) -> str:
     Returns:
         Formatted string with fact-check results and status
     """
-    global _last_google_fact_check_status
-
     evidence, status = await google_fact_check_client.search_fact_checks_async(claim, max_results=5)
-    _last_google_fact_check_status = status
 
     # Include status in response so it's visible
     if status.status == "no_api_key":
@@ -131,18 +97,12 @@ async def wiki_fact_evidence_tool(claim: str) -> EvidenceBundle:
     """
     Run Wikipedia and Google Fact Check in parallel for a claim and return structured evidence.
     """
-    reset_search_statuses()
-
     wiki_task = wikipedia_client.search_for_claim_async(claim, max_results=2)
     fact_task = google_fact_check_client.search_fact_checks_async(claim, max_results=5)
 
     (wiki_evidence, wiki_status), (fact_evidence, fact_status) = await asyncio.gather(
         wiki_task, fact_task
     )
-
-    global _last_wikipedia_status, _last_google_fact_check_status
-    _last_wikipedia_status = wiki_status
-    _last_google_fact_check_status = fact_status
 
     status_summary = SearchStatusSummary(
         wikipedia=wiki_status,
@@ -162,7 +122,9 @@ async def wiki_fact_evidence_tool(claim: str) -> EvidenceBundle:
 # ============================================================================
 
 @function_tool
-async def comprehensive_evidence_tool(claim: str, mode: str = "basic") -> EvidenceBundle:
+async def comprehensive_evidence_tool(
+    ctx: RunContextWrapper[ClaimRunContext], claim: str, mode: str = "basic"
+) -> EvidenceBundle:
     """
     Run Tavily, Wikipedia, and Google Fact Check in parallel for comprehensive evidence gathering.
 
@@ -171,10 +133,9 @@ async def comprehensive_evidence_tool(claim: str, mode: str = "basic") -> Eviden
         mode: "basic" or "comprehensive" - affects result limits
 
     Returns:
-        EvidenceBundle with all evidence and search status summary
+        EvidenceBundle with all evidence and search status summary. Every source
+        carries a source_id that is unique within this claim's run.
     """
-    reset_search_statuses()
-
     # Load source limits from settings
     from app.core.tool_settings import load_tool_settings
     tool_settings = load_tool_settings()
@@ -196,12 +157,6 @@ async def comprehensive_evidence_tool(claim: str, mode: str = "basic") -> Eviden
         tavily_task, wiki_task, fact_task
     )
 
-    # Update global status tracking
-    global _last_tavily_status, _last_wikipedia_status, _last_google_fact_check_status
-    _last_tavily_status = web_status
-    _last_wikipedia_status = wiki_status
-    _last_google_fact_check_status = fact_status
-
     # Create status summary
     status_summary = SearchStatusSummary(
         web_search=web_status,
@@ -209,10 +164,8 @@ async def comprehensive_evidence_tool(claim: str, mode: str = "basic") -> Eviden
         google_fact_check=fact_status,
     )
 
-    # Combine evidence from all sources
-    combined = []
-    combined.extend(web_evidence or [])
-    combined.extend(wiki_evidence or [])
-    combined.extend(fact_evidence or [])
+    # Record everything in the claim's run context; it, not the model, owns the evidence
+    record = ctx.context if isinstance(ctx.context, ClaimRunContext) else ClaimRunContext(claim=claim)
+    combined = record.add_results(web_evidence, wiki_evidence, fact_evidence, status_summary)
 
     return EvidenceBundle(evidence=combined, search_status=status_summary)

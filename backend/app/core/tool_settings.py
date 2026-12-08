@@ -4,6 +4,9 @@ from pathlib import Path
 from typing import Any
 
 
+# Reasoning effort options; only applied when the model is gpt-6-luna.
+REASONING_LEVELS = ["low", "medium", "high"]
+
 DEFAULT_TOOL_SETTINGS = {
     "verification_scope": {
         "basic": {
@@ -22,8 +25,9 @@ DEFAULT_TOOL_SETTINGS = {
         },
     },
     "performance_cost_controls": {
-        "model_choice": "gpt-5.1",
-        "allowed_models": ["gpt-5.1", "gpt-4.1-mini", "gpt-5-mini"],
+        "model_choice": "gpt-6-luna",
+        "reasoning_level": "medium",
+        "allowed_models": ["gpt-6-luna", "gpt-5.1", "gpt-4.1-mini", "gpt-5-mini"],
         "per_claim_timeout_seconds": 90,
         "tavily_search_depth": "basic",
     },
@@ -122,6 +126,10 @@ def _validate_tool_settings(settings: dict[str, Any]) -> dict[str, Any]:
     if model_choice not in allowed_models:
         raise ValueError("performance_cost_controls.model_choice must be one of allowed_models")
 
+    reasoning_level = perf.get("reasoning_level", "medium")
+    if reasoning_level not in REASONING_LEVELS:
+        raise ValueError("performance_cost_controls.reasoning_level must be 'low', 'medium' or 'high'")
+
     try:
         per_claim_timeout = float(perf.get("per_claim_timeout_seconds"))
     except Exception as exc:
@@ -152,6 +160,7 @@ def _validate_tool_settings(settings: dict[str, Any]) -> dict[str, Any]:
         },
         "performance_cost_controls": {
             "model_choice": model_choice,
+            "reasoning_level": reasoning_level,
             "allowed_models": allowed_models,
             "per_claim_timeout_seconds": per_claim_timeout,
             "tavily_search_depth": tavily_search_depth,
