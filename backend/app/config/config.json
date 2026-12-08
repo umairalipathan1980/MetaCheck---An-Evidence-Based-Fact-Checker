@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "description": "Domain-based credibility classification for web search sources. Wikipedia (0.80) and fact-checkers (0.95) use fixed scores and are NOT classified by this config.",
+  "description": "Domain-based credibility classification for web search sources. Wikipedia (0.80) and fact-check API results (0.95) use fixed scores and are NOT classified by this config.",
   "default_score": 0.6,
   "categories": {
     "government_public": {
@@ -35,7 +35,13 @@
         "ilo.org",
         "fao.org",
         "wto.org",
-        "ihrb.org"
+        "ihrb.org",
+        "stat.fi",
+        "thl.fi",
+        "valtioneuvosto.fi",
+        "suomi.fi",
+        "eduskunta.fi",
+        "kela.fi"
       ],
       "subdomain_suffixes": []
     },
@@ -76,9 +82,7 @@
         "mdpi.com",
         "hindawi.com",
         "pubmed.ncbi.nlm.nih.gov",
-        "arxiv.org",
-        "biorxiv.org",
-        "medrxiv.org"
+        "eurosurveillance.org"
       ],
       "subdomain_suffixes": []
     },
@@ -103,9 +107,12 @@
         "ieee.org",
         "acm.org",
         "researchgate.net",
-        "ssrn.com",
         "zenodo.org",
-        "figshare.com"
+        "figshare.com",
+        "helsinki.fi",
+        "aalto.fi",
+        "tuni.fi",
+        "utu.fi"
       ],
       "subdomain_suffixes": []
     },
@@ -172,7 +179,11 @@
         "chicagotribune.com",
         "thetimes.co.uk",
         "telegraph.co.uk",
-        "independent.co.uk"
+        "independent.co.uk",
+        "yle.fi",
+        "hs.fi",
+        "cnbc.com",
+        "whyy.org"
       ],
       "subdomain_suffixes": []
     },
@@ -237,7 +248,9 @@
         "indianexpress.com",
         "folha.uol.com.br",
         "g1.globo.com",
-        "clarin.com"
+        "clarin.com",
+        "euronews.com",
+        "euractiv.com"
       ],
       "subdomain_suffixes": []
     },
@@ -343,10 +356,47 @@
         "linktr.ee"
       ],
       "subdomain_suffixes": []
+    },
+    "fact_checkers": {
+      "description": "Fact-checking organization (found by web search)",
+      "score": 0.90,
+      "note": "provisional score",
+      "justification": "Organizations whose work is checking claims, with published methods and corrections",
+      "limitations": "A web result may be any page on the site, not necessarily a fact-check of this claim; structured fact-check API results are scored separately (0.95)",
+      "tld_patterns": [],
+      "subdomain_suffixes": [],
+      "domain_whitelist": [
+        "snopes.com",
+        "politifact.com",
+        "factcheck.org",
+        "fullfact.org",
+        "leadstories.com",
+        "faktabaari.fi",
+        "factcheck.afp.com"
+      ]
+    },
+    "preprints": {
+      "description": "Preprint server (not peer reviewed)",
+      "score": 0.65,
+      "note": "provisional score",
+      "justification": "Research shared publicly before or without peer review",
+      "limitations": "Not peer reviewed; findings may change or be withdrawn",
+      "tld_patterns": [],
+      "subdomain_suffixes": [],
+      "domain_whitelist": [
+        "arxiv.org",
+        "biorxiv.org",
+        "medrxiv.org",
+        "ssrn.com",
+        "researchsquare.com",
+        "preprints.org"
+      ]
     }
   },
   "resolution_order": [
     "low_trust_infrastructure",
+    "fact_checkers",
+    "preprints",
     "scientific_journals",
     "government_public",
     "academic_research",

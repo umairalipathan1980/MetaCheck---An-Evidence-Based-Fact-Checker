@@ -1,0 +1,411 @@
+[
+ {
+  "claim": "A large Danish study published in 2019 concluded that the MMR vaccine causes autism in children.",
+  "inventory": [
+   {
+    "source_name": "Wikipedia: MMR vaccine and autism",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/MMR_vaccine_and_autism",
+    "snippet": "Claims of a link between the measles, mumps, and rubella (MMR) vaccine and autism have been extensively investigated and have been found to be false. The link was first suggested in the early 1990s and came to public notice largely as a result of the 1998 Lancet MMR autism fraud, characterised as \"p",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Wikipedia: Vaccines and autism",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Vaccines_and_autism",
+    "snippet": "Extensive investigation into vaccines and vaccine ingredients have shown that they do not cause autism spectrum disorder. Some evidence even points to certain vaccines being preventative in some cases.",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Do vaccines cause autism? | Autism Speaks",
+    "source_type": "web_search",
+    "url": "https://www.autismspeaks.org/do-vaccines-cause-autism",
+    "snippet": "Measles, mumps, rubella vaccination and autism: A nationwide cohort study (Annals of Internal Medicine, 2019) \n\n- Analyzing data from over 650,000 children in Denmark, this large-scale study found no link between MMR vaccines and autism.\n- The risk of autism was not higher in vaccinated children com",
+    "relevance_score": 0.8106289,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Eurosurveillance | Danish study finds no causal relationship between MMR vaccine and autism",
+    "source_type": "web_search",
+    "url": "https://www.eurosurveillance.org/content/10.2807/esw.06.48.01975-en?crawler=",
+    "snippet": "Danish researchers from the Danish Epidemiology Science Centre at the University of Aarhus and the Statens Serum Institute in Copenhagen found no increased risk of autism among children who had been given measles, mumps, and rubella vaccine (MMR) compared to children who were not vaccinated (1). The",
+    "relevance_score": 0.7970834,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "A large Danish study confirms childhood vaccines do not cause autism. Why is the myth so persistent? | Euronews",
+    "source_type": "web_search",
+    "url": "https://www.euronews.com/2025/07/16/a-large-danish-study-confirms-childhood-vaccines-do-not-cause-autism-why-is-the-myth-so-pe",
+    "snippet": "But his ideas were compelling to parents who noticed that their children received the MMR vaccine around the same time they began showing signs of autism.\n\nLater studies went on to show that this was effectively a coincidence. While all vaccines come with some risk of side effects, routine childhood",
+    "relevance_score": 0.77662295,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   }
+  ]
+ },
+ {
+  "claim": "Norway has been a full member of the European Union since 1994.",
+  "inventory": [
+   {
+    "source_name": "Wikipedia: Norway–European Union relations",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Norway%E2%80%93European_Union_relations",
+    "snippet": "Norway is not a member state of the European Union (EU). It is associated with the Union through its membership in the European Economic Area (EEA), signed in 1992 and established in 1994. Norway was a founding member of the European Free Trade Association (EFTA) in 1960, which was originally set up",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Wikipedia: Referendums related to the European Union",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Referendums_related_to_the_European_Union",
+    "snippet": "This is a list of referendums related to the European Union, or referendums related to the European Communities, which were predecessors of the European Union. Since 1972, a total of 49 referendums have been held by EU member states, candidate states, and their territories, with several additional r",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Norway–European Union relations - Wikipedia",
+    "source_type": "web_search",
+    "url": "https://en.wikipedia.org/wiki/Accession_of_Norway_to_the_European_Union",
+    "snippet": "Norway is not a member state of the European Union (EU). It is associated with the Union through its membership in the European Economic Area (EEA), signed in 1992 and established in 1994. Norway was a founding member of the European Free Trade Association (EFTA) in 1960, which was originally set up",
+    "relevance_score": 0.798344,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Is Norway in the European Union?",
+    "source_type": "web_search",
+    "url": "https://www.worldatlas.com/articles/is-norway-part-of-the-eu.html",
+    "snippet": "# Is Norway in the European Union?\n\nAlthough a European country, Norway is not part of the European Union. \n\nAlthough a European country, Norway is not part of the European Union.\n\nNorway is a Scandinavian country in Northern Europe. It has a population of just over 5 million people and its capital ",
+    "relevance_score": 0.78082967,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   }
+  ]
+ },
+ {
+  "claim": "Finland joined the European Union in 1995.",
+  "inventory": [
+   {
+    "source_name": "Wikipedia: History of Finland",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/History_of_Finland",
+    "snippet": "The history of Finland began around 9000 BC during the end of the last glacial period. Stone Age cultures were Kunda, Comb Ceramic, Corded Ware, Kiukainen, and Pöljä cultures. The Finnish Bronze Age started in approximately 1500 BC and the Iron Age started in 500 BC and lasted until 1300 AD. Finnish",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Wikipedia: 1995 enlargement of the European Union",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/1995_enlargement_of_the_European_Union",
+    "snippet": "The 1995 enlargement of the European Union saw Austria, Finland, and Sweden accede to the European Union (EU). This was the EU's fourth enlargement and came into effect on 1 January of that year. It is also known as the EFTA Enlargement round. All these states were previous members of the European F",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Finland and the European Union | KansalaisuusKoe.org",
+    "source_type": "web_search",
+    "url": "https://kansalaisuuskoe.org/articles/finland-european-union",
+    "snippet": "Finland joined the European Union in 1995 following a national referendum. Membership marked a significant step in Finland’s post-Cold War foreign policy and integration with Western Europe.\n\nAs a member state, Finland takes part in EU institutions and contributes to common policies and decisions.\n\n",
+    "relevance_score": 0.86083776,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Finland in the European Union - Finnish Government",
+    "source_type": "web_search",
+    "url": "https://valtioneuvosto.fi/en/finlands-eu-policy/finland-in-the-european-union",
+    "snippet": "In October 1994, Finland held an advisory referendum in which 56.9 per cent of voters supported Finland’s EU membership. The voter turnout was 74 per cent.\n\nFinland joined the European Union on 1 January 1995. At that time, the EU’s Economic and Monetary Union (EMU) was in its second phase. This pha",
+    "relevance_score": 0.8565725,
+    "credibility_score": 0.85,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Austria, Finland, and Sweden join the EU: 1995 enlargement",
+    "source_type": "web_search",
+    "url": "https://peterschulte.org/good-news/eu-enlargement-1995-austria-finland-sweden",
+    "snippet": "- EU enlargement 1995: Austria, Finland, and Sweden acceded on January 1, 1995 C.E., raising EU membership from 12 to 15 states and adding roughly 23 million people to the bloc.\n- Accession referendums: All three countries held public votes in 1994 C.E. — Austria approved membership by 66%, Finland ",
+    "relevance_score": 0.8372211,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   }
+  ]
+ },
+ {
+  "claim": "Finland has a population of roughly 5.6 million people.",
+  "inventory": [
+   {
+    "source_name": "Wikipedia: Demographics of Finland",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Demographics_of_Finland",
+    "snippet": "The demographics of Finland is monitored by the Statistics Finland. Finland has a population of almost 5.7 million people, ranking it 19th out of 27 within the European Union. The average population density in Finland is 19 inhabitants per square kilometre (49/sq mi), making it the third most sparse",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Wikipedia: Demographics of the United States",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Demographics_of_the_United_States",
+    "snippet": "With about 4% of the world's population, the United States is the third most populous country, and the most populous in the Americas and the Western Hemisphere. Its estimated population was 341,784,857 on July 1, 2025, according to the U.S. Census Bureau. Between 2024 and 2025, the country's populat",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Finland Population 2026 | Live Population Clock of 5.6 Million People",
+    "source_type": "web_search",
+    "url": "https://worldpopulationclock.net/finland-population",
+    "snippet": "Finland’s total population stands at 5.6 million as of 2026. Annual change stays very limited, with natural growth often negative and offset by net migration inflows. Density remains one of the lowest in Europe at roughly 18 people per square kilometer, reflecting vast forested and northern landscap",
+    "relevance_score": 0.86153823,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Finland Population Overview | Ithy",
+    "source_type": "web_search",
+    "url": "https://ithy.com/article/finland-population-analysis-a1mlwiqp",
+    "snippet": "Finland, a Nordic country known for its high standard of living and expansive natural landscapes, is home to a population that hovers around 5.6 million people as of March 2025. Despite slight variations in estimates from different sources, the consensus among multiple platforms suggests that the po",
+    "relevance_score": 0.8614217,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Finland Population 2024: Key Stats, Trends & Demographics · asmr.education",
+    "source_type": "web_search",
+    "url": "https://asmr.education/faq/finland/finland-population-approximate-stats-trends",
+    "snippet": "As of 2024, Finland's population sits at roughly 5.6 million. That figure has been climbing slowly for decades, but the pace of growth has been modest compared to most Western European peers. For context, the entire population of Finland is smaller than that of many single metropolitan areas around ",
+    "relevance_score": 0.8614217,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   }
+  ]
+ },
+ {
+  "claim": "Sweden officially became a member of NATO in March 2024.",
+  "inventory": [
+   {
+    "source_name": "Unknown Fact-Checker",
+    "source_type": "fact_check",
+    "url": "https://www.misbar.com/en/factcheck/2024/02/28/this-video-does-not-depict-the-celebrations-of-the-swedish-army-after-joining-nato",
+    "snippet": "Sweden is preparing to transition to NATO membership. Sweden joined NATO. Heres their Army celebrating!... Rating: misleading",
+    "relevance_score": 0.9,
+    "credibility_score": 0.95,
+    "stance": "unclear"
+   },
+   {
+    "source_name": "Wikipedia: Enlargement of NATO",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Enlargement_of_NATO",
+    "snippet": "NATO is a military alliance of thirty-two European and North American countries that constitutes a system of collective defense. The process of joining the alliance is governed by Article 10 of the North Atlantic Treaty, which allows for the invitation of \"other European States\" only. Countries wish",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Wikipedia: Member states of NATO",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Member_states_of_NATO",
+    "snippet": "The North Atlantic Treaty Organization (NATO) is an international military alliance consisting of 32 member states from Europe and North America. It was established at the signing of the North Atlantic Treaty on 4 April 1949. Of the 32 member countries, 30 are in Europe and 2 are in North America. B",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "NATO member countries",
+    "source_type": "web_search",
+    "url": "https://www.nato.int/en/about-us/organization/nato-member-countries",
+    "snippet": "Over the following months, all NATO Allies ratified Sweden’s Accession Protocol according to their national procedures. Sweden deposited its Instrument of Accession to the North Atlantic Treaty on 7 March 2024, becoming NATO's 32nd member country.\n\n## Related content\n\n1/ 2\n\nPrev slide Next slide\n\nVi",
+    "relevance_score": 0.81888163,
+    "credibility_score": 0.85,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Sweden–NATO relations",
+    "source_type": "web_search",
+    "url": "https://en.wikipedia.org/wiki/Sweden%E2%80%93NATO_relations",
+    "snippet": "Swedish actions in NATO accession\n\nNotes\n\nPrime Minister Ulf Kristersson handing the formal accession instrument to US Secretary of State Antony Blinken to make Swedish membership in NATO official\n\nOn 7 March 2024, Sweden deposited its instrument of accession, formally becoming a member of NATO. Sho",
+    "relevance_score": 0.8597815,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Sweden officially joins NATO | NATO News",
+    "source_type": "web_search",
+    "url": "https://www.nato.int/cps/en/natohq/news_223446.htm",
+    "snippet": "Sweden became NATO’s newest member on Thursday (7 March 2024), upon depositing its instrument of accession to the North Atlantic Treaty with the Government of the United States in Washington DC. With Sweden’s accession, NATO now counts 32 countries among its members.",
+    "relevance_score": 0.8597815,
+    "credibility_score": 0.85,
+    "stance": "neutral"
+   }
+  ]
+ },
+ {
+  "claim": "Sweden's NATO membership ended decades of military non-alignment.",
+  "inventory": [
+   {
+    "source_name": "Wikipedia: Sweden–NATO relations",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sweden%E2%80%93NATO_relations",
+    "snippet": "Sweden has been a member of the North Atlantic Treaty Organization (NATO) since 7 March 2024.",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Wikipedia: Enlargement of NATO",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Enlargement_of_NATO",
+    "snippet": "NATO is a military alliance of thirty-two European and North American countries that constitutes a system of collective defense. The process of joining the alliance is governed by Article 10 of the North Atlantic Treaty, which allows for the invitation of \"other European States\" only. Countries wish",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Sweden formally joins NATO military alliance, ending centuries of neutrality",
+    "source_type": "web_search",
+    "url": "https://www.cnbc.com/2024/03/07/sweden-formally-joins-nato-military-alliance-ending-decades-of-neutrality.html?msockid=063b7bccdaa569b62b016d18db27684d",
+    "snippet": "Swedish Prime Minister Ulf Kristersson traveled to Washington, D.C., this week to hand over the final documents. The country first applied to join NATO in May 2022, not long after Russia's war on Ukraine began. This marked a significant change in Sweden's previous policy of military nonalignment whi",
+    "relevance_score": 0.840259,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Sweden Becomes 32nd NATO Member, Ends 200 Years of Military Non-Alignment",
+    "source_type": "web_search",
+    "url": "https://thedefensepost.com/2024/03/08/sweden-nato-member",
+    "snippet": "Sweden on Thursday became the 32nd member of NATO in the shadow of Russia’s invasion of Ukraine, turning the page on two centuries of non-alignment and capping two years of tortuous diplomacy.\n\nDays after Hungary followed key holdout Turkey and became the last NATO member to sign off, Sweden ceremon",
+    "relevance_score": 0.83867973,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Sweden officially joins NATO, ends 200 years of military non-alignment | Euractiv",
+    "source_type": "web_search",
+    "url": "https://www.euractiv.com/section/defence/news/sweden-officially-joins-nato-ends-200-years-of-military-non-alignment",
+    "snippet": "“Sweden is leaving behind 200 years of neutrality and military non-alignment. This is a huge step, but at the same time a very natural step”, he said at the handover of Sweden’s instrument of accession.\n\nNATO Secretary General Jens Stoltenberg welcomed the new member of the alliance, saying that Swe",
+    "relevance_score": 0.83748704,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   }
+  ]
+ },
+ {
+  "claim": "Goldfish have a memory span of only three seconds.",
+  "inventory": [
+   {
+    "source_name": "Wikipedia: Goldfish",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Goldfish",
+    "snippet": "The goldfish is a freshwater fish in the family Cyprinidae of the order Cypriniformes. It is commonly kept as a pet in indoor aquariums, and is one of the most popular aquarium fish. Goldfish released into the wild have become an invasive pest in parts of North America and Australia.",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Wikipedia: List of common misconceptions about science, technology, and mathematics",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science%2C_technology%2C_and_mathematics",
+    "snippet": "\nEach entry on this list of common misconceptions is worded as a correction; the misconceptions themselves are implied rather than stated. These entries are concise summaries; the main subject articles can be consulted for more detail.",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Goldfish Memory Span - 3 Second Memory Myth Busted",
+    "source_type": "web_search",
+    "url": "https://www.aquariumcircle.com/goldfish-memory",
+    "snippet": "In fact, research has shown that goldfish actually can remember and recognize complex spatial patterns longer than 3 seconds, even up to a year, and can even learn and remember behaviors such as pressing the lever to receive food for several months. Goldfish can also remember the timing of feeding a",
+    "relevance_score": 0.86748546,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "The Common Belief About Goldfish Memory That Science Has Fully Debunked - NewsBreak",
+    "source_type": "web_search",
+    "url": "https://www.newsbreak.com/nerdy-digest-325136183/4843295136503-the-common-belief-about-goldfish-memory-that-science-has-fully-debunked",
+    "snippet": "Goldfish memory lasts for at least five to six months, entirely debunking the pervasive myth that these aquatic pets only have a three-second memory span. Scientific studies prove that goldfish (Carassius auratus) possess sophisticated cognitive abilities, including long-term spatial memory, social ",
+    "relevance_score": 0.86293024,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "How Long Is the Memory of a Goldfish? [Myth Debunked] - ScienceScout.blog",
+    "source_type": "web_search",
+    "url": "https://sciencescout.blog/goldfish-memory-span-myth-debunked",
+    "snippet": "Goldfish memory lasts for at least five to six months, entirely debunking the pervasive myth that these aquatic pets only have a three-second memory span. Scientific studies prove that goldfish (Carassius auratus) possess sophisticated cognitive abilities, including long-term spatial memory, social ",
+    "relevance_score": 0.86165464,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   }
+  ]
+ },
+ {
+  "claim": "Albert Einstein failed mathematics when he was at school.",
+  "inventory": [
+   {
+    "source_name": "Snopes",
+    "source_type": "fact_check",
+    "url": "https://www.snopes.com/fact-check/einstein-math-rumor/",
+    "snippet": "Physicist Albert Einstein once failed math during his schooling years.... Rating: False",
+    "relevance_score": 0.9,
+    "credibility_score": 0.95,
+    "stance": "refutes"
+   },
+   {
+    "source_name": "Wikipedia: Albert Einstein",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+    "snippet": "Albert Einstein was a German-born theoretical physicist best known for developing the theory of relativity. Einstein also made important contributions to quantum theory. His mass–energy equivalence formula E = mc2, which arises from special relativity, has been called \"the world's most famous equati",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Wikipedia: Mileva Marić",
+    "source_type": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mileva_Mari%C4%87",
+    "snippet": "Mileva Marić, sometimes called Mileva Marić-Einstein, was a Serbian student and the first wife of Albert Einstein from 1903 to 1919. She was the only woman among Einstein's fellow students at Zurich Polytechnic. Marić and Einstein were study colleagues and lovers, and had a daughter Lieserl in 1902,",
+    "relevance_score": 0.7,
+    "credibility_score": 0.8,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Einstein: “School Failed Me, I Failed the School” · Abakcus",
+    "source_type": "web_search",
+    "url": "https://abakcus.com/quotes/albert-einstein-school-failed-me-and-i-failed-the-school",
+    "snippet": "None of this means he was a bad pupil. Einstein left his Munich gymnasium at fifteen without a diploma, failed the general part of the Zurich Polytechnic's entrance exam at sixteen while scoring top marks in mathematics and physics, and finished school in Aarau, in Switzerland, where the teaching wa",
+    "relevance_score": 0.87147486,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Einstein Never Failed Maths",
+    "source_type": "web_search",
+    "url": "https://www.youtube.com/watch?v=hppvnksjH9U",
+    "snippet": "In 1935, in Princeton, a rabbi showed Einstein a Ripley's Believe It or Not clipping headlined \"Greatest living mathematician failed in mathematics\". Einstein laughed: \"I never failed in mathematics. Before I was fifteen I had mastered differential and integral calculus.\" That's the scene as his bio",
+    "relevance_score": 0.8645393,
+    "credibility_score": 0.5,
+    "stance": "neutral"
+   },
+   {
+    "source_name": "Einstein failed math in school",
+    "source_type": "web_search",
+    "url": "https://debunked.info/terms/einstein-failed-math",
+    "snippet": "Albert Einstein did not fail mathematics in school. Historical records show he excelled at both mathematics and physics from an early age. The myth may have originated from a reversal of the Swiss grading scale used during part of his schooling, where the number '6' briefly went from representing th",
+    "relevance_score": 0.8601343,
+    "credibility_score": 0.6,
+    "stance": "neutral"
+   }
+  ]
+ }
+]

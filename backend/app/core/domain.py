@@ -56,6 +56,12 @@ def load_domain_config() -> Dict:
 # DOMAIN CLASSIFICATION
 # ============================================================================
 
+def is_wikipedia_url(url: str) -> bool:
+    """True for any Wikipedia edition or mobile host, e.g. fi.wikipedia.org, en.m.wikipedia.org."""
+    host = (urlparse(url).hostname or "").lower()
+    return host == "wikipedia.org" or host.endswith(".wikipedia.org")
+
+
 def classify_web_source(url: str, title: str = "", snippet: str = "") -> Dict:
     """
     Fast domain-based credibility assessment using config.json.
@@ -79,11 +85,10 @@ def classify_web_source(url: str, title: str = "", snippet: str = "") -> Dict:
 
     # Parse URL
     try:
-        parsed = urlparse(url)
-        domain = parsed.netloc.lower()
-        # Remove www. prefix
-        if domain.startswith('www.'):
-            domain = domain[4:]
+        # hostname drops any port and user info ("user@who.int:443" -> "who.int")
+        domain = (urlparse(url).hostname or "").lower().removeprefix("www.")
+        if not domain:
+            raise ValueError("no hostname")
     except Exception:
         # Invalid URL, return default
         return {
@@ -99,23 +104,25 @@ def classify_web_source(url: str, title: str = "", snippet: str = "") -> Dict:
     categories = config.get('categories', {})
     resolution_order = config.get('resolution_order', [])
 
-    for category_key in resolution_order:
-        if category_key not in categories:
-            continue
+    ordered = [(key, categories[key]) for key in resolution_order if key in categories]
 
-        category = categories[category_key]
+    # Whitelists match the host or a parent made of whole labels
+    # (data.who.int -> who.int, never notwho.int). The most specific level wins.
+    labels = domain.split('.')
+    for level in range(len(labels) - 1):
+        candidate = '.'.join(labels[level:])
+        for category_key, category in ordered:
+            if candidate in category.get('domain_whitelist', []):
+                return {
+                    'credibility_score': category['score'],
+                    'category': category_key,
+                    'description': category['description'],
+                    'reasoning': f"Domain '{domain}' identified as {category['description']}",
+                    'justification': category.get('justification', 'Source matches known credible domain'),
+                    'limitations': category.get('limitations', 'Assessment based on domain reputation only')
+                }
 
-        # Check domain whitelist (exact match)
-        if domain in category.get('domain_whitelist', []):
-            return {
-                'credibility_score': category['score'],
-                'category': category_key,
-                'description': category['description'],
-                'reasoning': f"Domain '{domain}' identified as {category['description']}",
-                'justification': category.get('justification', 'Source matches known credible domain'),
-                'limitations': category.get('limitations', 'Assessment based on domain reputation only')
-            }
-
+    for category_key, category in ordered:
         # Check subdomain suffixes (e.g., .github.io, .wordpress.com)
         subdomain_suffixes = category.get('subdomain_suffixes', [])
         for suffix in subdomain_suffixes:

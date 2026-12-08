@@ -5,11 +5,33 @@ External API client classes for fact-checking and Wikipedia.
 """
 
 import os
+import re
 from typing import List, Optional, Literal, Tuple
 import requests
 import httpx
 
+from app.core.domain import classify_web_source, is_wikipedia_url
 from app.core.models import Evidence, SearchStatus
+
+# Longest excerpt passed to the model per source. Long enough to hold the
+# sentence that decides a claim, which a 300-character cut often lost.
+EXCERPT_MAX_CHARS = 700
+
+_HEADING_LINE = re.compile(r"^[ \t]{0,3}#{1,6}[ \t].*$", re.MULTILINE)
+_CITATION = re.compile(r"\[\\?\[[^\]\\]*\\?\]\]\([^)]*\)|\[\d+\]|\[edit\]|\(\)")
+_LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
+
+
+def clean_excerpt(text: str, limit: int = EXCERPT_MAX_CHARS) -> str:
+    """Excerpt text without markdown headings, edit marks, citations or link
+    targets, cut at a word boundary to at most `limit` characters (plus "…")."""
+    text = _HEADING_LINE.sub(" ", text or "")
+    text = _CITATION.sub("", text)
+    text = _LINK.sub(r"\1", text)
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip() + "…"
 
 
 # ============================================================================
@@ -69,7 +91,7 @@ class GoogleFactCheckClient:
                     snippet=f"{claim.get('text', '')[:200]}... Rating: {review.get('textualRating', 'N/A')}",
                     relevance_score=0.9,  # Fact-checks are highly relevant
                     credibility_score=0.95,  # Professional fact-checkers are highly credible
-                    stance=self._interpret_rating(review.get("textualRating", ""))
+                    stance=self._interpret_rating(review.get("textualRating", ""), publisher.get("site", ""))
                 )
                 evidence_list.append(evidence)
 
@@ -144,7 +166,7 @@ class GoogleFactCheckClient:
                     snippet=f"{claim.get('text', '')[:200]}... Rating: {review.get('textualRating', 'N/A')}",
                     relevance_score=0.9,
                     credibility_score=0.95,
-                    stance=self._interpret_rating(review.get("textualRating", ""))
+                    stance=self._interpret_rating(review.get("textualRating", ""), publisher.get("site", ""))
                 )
                 evidence_list.append(evidence)
 
@@ -174,17 +196,79 @@ class GoogleFactCheckClient:
             )
             return [], status
 
-    def _interpret_rating(self, rating: str) -> Literal["supports", "refutes", "neutral", "unclear"]:
-        """Interpret fact-checker rating"""
-        rating_lower = rating.lower()
-        if any(word in rating_lower for word in ["false", "incorrect", "misleading", "pants on fire"]):
-            return "refutes"
-        elif any(word in rating_lower for word in ["true", "correct", "accurate"]):
-            return "supports"
-        elif any(word in rating_lower for word in ["mixture", "mixed", "partly"]):
-            return "neutral"
-        else:
-            return "unclear"
+    def _interpret_rating(self, rating: str, publisher_site: str = "") -> Literal["supports", "refutes", "neutral", "unclear"]:
+        """Interpret fact-checker rating (see interpret_rating)."""
+        return interpret_rating(rating, publisher_site)
+
+
+# Known rating labels. Matching is exact (after normalizing); anything else is
+# "unclear", so a partial, negated or unfamiliar rating never picks a side.
+RATING_LABELS = {
+    **dict.fromkeys(
+        ["false", "not true", "incorrect", "untrue", "inaccurate", "not accurate", "not correct",
+         "mostly false", "pants on fire", "fake", "fabricated", "wrong",
+         "four pinocchios", "three pinocchios", "baseless", "debunked"],
+        "refutes",
+    ),
+    **dict.fromkeys(
+        ["true", "accurate", "correct", "mostly true", "correct attribution", "confirmed", "mostly accurate"],
+        "supports",
+    ),
+    **dict.fromkeys(
+        ["misleading", "half true", "partly true", "partly false", "partially true", "partially false", "mixture",
+         "mixed", "missing context", "lacks context", "needs context", "out of context", "exaggerated",
+         "unproven", "unsupported", "no evidence", "unverified", "satire", "two pinocchios",
+         "one pinocchio", "outdated", "miscaptioned", "misattributed"],
+        "unclear",
+    ),
+}
+
+# Publisher-specific scales, keyed by the publisher site the API reports.
+PUBLISHER_RATINGS = {
+    "washingtonpost.com": {
+        "four pinocchios": "refutes",
+        "three pinocchios": "refutes",
+        "two pinocchios": "unclear",
+        "one pinocchio": "unclear",
+        "geppetto checkmark": "supports",
+    },
+    "politifact.com": {
+        "true": "supports",
+        "mostly true": "supports",
+        "half true": "unclear",
+        "mostly false": "refutes",
+        "false": "refutes",
+        "pants on fire": "refutes",
+    },
+}
+
+_RATING_DELIMITER = re.compile(r"\.\s|:|;|\s-\s")
+
+
+def _normalize_rating(text: str) -> str:
+    text = re.sub(r"[^\w\s]", " ", text.lower())
+    return " ".join(text.split())
+
+
+def interpret_rating(
+    rating: str, publisher_site: str = ""
+) -> Literal["supports", "refutes", "neutral", "unclear"]:
+    """Map a fact-checker's textual rating to a stance on the claim.
+
+    Tries the whole rating, then its leading label ("False. The video..." ->
+    "False"). The text is split before punctuation is removed, so the
+    delimiter survives.
+    """
+    rating = rating or ""
+    candidates = [rating, _RATING_DELIMITER.split(rating, maxsplit=1)[0]]
+    publisher = PUBLISHER_RATINGS.get((publisher_site or "").lower().removeprefix("www."), {})
+    for candidate in candidates:
+        label = _normalize_rating(candidate)
+        if label in publisher:
+            return publisher[label]
+        if label in RATING_LABELS:
+            return RATING_LABELS[label]
+    return "unclear"
 
 
 # ============================================================================
@@ -275,7 +359,7 @@ class WikipediaClient:
                         source_name=f"Wikipedia: {title}",
                         source_type="wikipedia",
                         url=summary.get("content_urls", {}).get("desktop", {}).get("page", ""),
-                        snippet=summary.get("extract", "")[:300],
+                        snippet=clean_excerpt(summary.get("extract", "")),
                         relevance_score=0.7,
                         credibility_score=0.8,  # Wikipedia is generally credible but community-edited
                         stance="neutral"  # Wikipedia aims for neutral POV
@@ -365,7 +449,7 @@ class WikipediaClient:
                         source_name=f"Wikipedia: {title}",
                         source_type="wikipedia",
                         url=summary.get("content_urls", {}).get("desktop", {}).get("page", ""),
-                        snippet=summary.get("extract", "")[:300],
+                        snippet=clean_excerpt(summary.get("extract", "")),
                         relevance_score=0.7,
                         credibility_score=0.8,
                         stance="neutral"
@@ -465,11 +549,20 @@ class TavilyClient:
                     source_name=result.get("title", "Unknown Source"),
                     source_type="web_search",
                     url=result.get("url", ""),
-                    snippet=result.get("content", "")[:300],  # Truncate to 300 chars
+                    snippet=clean_excerpt(result.get("content", "")),
                     relevance_score=min(1.0, max(0.0, result.get("score", 0.5))),
-                    credibility_score=0.7,  # Default for web, will be overridden by domain classification
+                    # Scored here, before the model sees it, so the verdict uses the real score
+                    credibility_score=classify_web_source(result.get("url", ""))["credibility_score"],
                     stance="neutral"  # Will be determined by agent
                 )
+                if is_wikipedia_url(evidence.url):
+                    # Same type and score as the Wikipedia API, whichever search finds the page
+                    title = evidence.source_name.removesuffix(" - Wikipedia")
+                    evidence = evidence.model_copy(update={
+                        "source_type": "wikipedia",
+                        "credibility_score": 0.8,
+                        "source_name": f"Wikipedia: {title}",
+                    })
                 evidence_list.append(evidence)
 
             if evidence_list:

@@ -77,7 +77,8 @@ Settings are stored in `app/config/settings.json` and can be modified via the Se
 - `max_fact_check_sources`: Maximum Google Fact Check results per claim (1-5)
 
 **Performance/Cost Controls:**
-- `model_choice`: AI model (gpt-5.1, gpt-4.1-mini, gpt-5-mini)
+- `model_choice`: AI model (gpt-6-luna, gpt-5.1, gpt-4.1-mini, gpt-5-mini)
+- `reasoning_level`: low, medium (default) or high; applies to gpt-6-luna only
 - `per_claim_timeout_seconds`: Timeout for each claim verification
 - `tavily_search_depth`: Tavily API mode ("basic" or "advanced")
 
@@ -270,8 +271,8 @@ Every verification includes detailed status tracking for evidence gathering oper
 - `no_api_key` - API key not configured (Google Fact Check only)
 
 **Implementation:**
-- `tools.py`: Global status tracking via `get_last_wikipedia_status()` and `get_last_google_fact_check_status()`
-- `workflow.py`: Collects statuses after orchestrator runs, creates `SearchStatusSummary`
+- `tools.py`: Evidence tools return the search statuses inside their `EvidenceBundle`
+- `workflow.py`: Reads each claim's statuses from its own orchestrator run, then aggregates them into `SearchStatusSummary`
 - `models.py`: `SearchStatus` and `SearchStatusSummary` models
 - `clients.py`: Each client returns `(evidence_list, status)` tuple
 

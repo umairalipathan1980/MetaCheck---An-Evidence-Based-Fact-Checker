@@ -139,7 +139,8 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
         max_fact_check_sources: settingsConfig.comprehensive?.max_fact_check_sources ?? 3,
       },
       performance_cost_controls: {
-        model_choice: settingsConfig.basic?.model_choice_current || 'gpt-5.1',
+        model_choice: settingsConfig.basic?.model_choice_current || 'gpt-6-luna',
+        reasoning_level: settingsConfig.basic?.reasoning_level_current || 'medium',
         per_claim_timeout_seconds: settingsConfig.basic?.per_claim_timeout_seconds ?? 90,
         tavily_search_depth: settingsConfig.basic?.tavily_search_depth || 'basic',
       },
@@ -149,9 +150,11 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
   }, [settingsConfig])
 
   const modelChoices = useMemo(
-    () => settingsConfig?.basic?.model_choices || ['gpt-5.1', 'gpt-4.1-mini', 'gpt-5-mini'],
+    () => settingsConfig?.basic?.model_choices || ['gpt-6-luna', 'gpt-5.1', 'gpt-4.1-mini', 'gpt-5-mini'],
     [settingsConfig]
   )
+
+  const reasoningLevels = settingsConfig?.basic?.reasoning_levels || ['low', 'medium', 'high']
 
   if (!settingsConfig || !form) {
     return (
@@ -160,6 +163,8 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
       </Card>
     )
   }
+
+  const reasoningEnabled = isAdmin && form.performance_cost_controls.model_choice === 'gpt-6-luna'
 
   const setModeField = (mode, key, value) => {
     setForm((prev) => ({
@@ -298,6 +303,27 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
                     </select>
                   </td>
                   <td className="border-b border-slate-100 px-3 py-2">{modelChoices.join(', ')}</td>
+                </tr>
+                <tr className="align-top">
+                  <td className="border-b border-slate-100 px-3 py-2">Reasoning level</td>
+                  <td className="border-b border-slate-100 px-3 py-2">
+                    <select
+                      aria-label="Reasoning level"
+                      value={form.performance_cost_controls.reasoning_level}
+                      onChange={(event) => setPerfField('reasoning_level', event.target.value)}
+                      disabled={!reasoningEnabled}
+                      className={cn("h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white", !reasoningEnabled && "bg-slate-100 text-slate-400 cursor-not-allowed")}
+                    >
+                      {reasoningLevels.map((level) => (
+                        <option key={level} value={level}>
+                          {level}
+                        </option>
+                      ))}
+                    </select>
+                  </td>
+                  <td className="border-b border-slate-100 px-3 py-2">
+                    {reasoningLevels.join(' | ')} (gpt-6-luna only)
+                  </td>
                 </tr>
                 <tr className="align-top">
                   <td className="border-b border-slate-100 px-3 py-2">Tavily search depth</td>
