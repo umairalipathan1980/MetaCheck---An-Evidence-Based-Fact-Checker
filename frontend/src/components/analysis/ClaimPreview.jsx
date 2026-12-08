@@ -15,13 +15,19 @@ export function ClaimPreview({ extractedData, onVerifySelected, mode, disabled =
   const endIndex = Math.min(startIndex + CLAIMS_PER_PAGE, claims.length)
   const currentPageClaims = claims.slice(startIndex, endIndex)
 
+  // Pre-select the highest-priority claims (worthiness score), shown in text
+  // order; equal scores keep text order. Same rule as the backend.
+  const prioritySelection = () =>
+    claims
+      .map((_, index) => index)
+      .sort((a, b) => (claims[b].worthiness_score ?? 0) - (claims[a].worthiness_score ?? 0) || a - b)
+      .slice(0, maxVerifiable)
+      .sort((a, b) => a - b)
+
   // Auto-select up to max_verifiable claims on initial load
   useEffect(() => {
     if (claims.length > 0 && selectedIndices.length === 0) {
-      const initialSelection = claims
-        .slice(0, Math.min(claims.length, maxVerifiable))
-        .map((_, index) => index)
-      setSelectedIndices(initialSelection)
+      setSelectedIndices(prioritySelection())
     }
   }, [claims.length, maxVerifiable])
 
@@ -44,8 +50,7 @@ export function ClaimPreview({ extractedData, onVerifySelected, mode, disabled =
   }
 
   const selectAll = () => {
-    const allIndices = claims.slice(0, maxVerifiable).map((_, index) => index)
-    setSelectedIndices(allIndices)
+    setSelectedIndices(prioritySelection())
   }
 
   const deselectAll = () => {

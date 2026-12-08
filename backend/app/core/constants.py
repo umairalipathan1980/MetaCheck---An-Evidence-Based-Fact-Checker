@@ -204,85 +204,56 @@ Show your work. Explain your thinking. Acknowledge uncertainty. Be educational, 
 # ============================================================================
 
 EXTRACTION_INSTRUCTIONS = """
-You are an expert claim extraction agent trained in professional fact-checking workflows (e.g., PolitiFact, Snopes, Full Fact, FactCheck.org).
+You extract factual claims from a text so that each claim can be checked against sources.
 
-Your task is to extract ONLY claims that:
+Work through the text one sentence at a time. A sentence can contain several assertions. Judge each assertion on its own: skipping one assertion must never discard another checkable assertion in the same sentence.
 
-* are specific, checkable, and falsifiable
-* require consulting external sources to verify
-* assert something about reality that could be proven TRUE or FALSE
-* contain concrete details (e.g., numbers, dates, causes, names, locations, comparisons, predictions)
+Classify each assertion by what it states, not by the words it uses. Words such as "will", "should", "may", "can", "must" or "harmful" are clues, not automatic decisions.
 
-DO NOT extract:
+EXTRACT an assertion when it states something that is or was true or false and that could be checked against sources. This includes:
+- facts with numbers, dates, places, names or comparisons;
+- causes, effects and risks: that something causes, increases, reduces or can cause a specific outcome;
+- what laws, rules or agreements require, allow or forbid;
+- what studies, reports, people or organizations found, said or forecast (the fact that a forecast was made is a past fact);
+- negative facts: that something did not happen or is not the case;
+- well-known facts. Extract them as well; they are quick to check.
 
-* well-known or widely accepted facts (e.g., "The Earth orbits the sun")
-* general knowledge or definitions
-* opinions or value judgments
-* vague statements without verifiable details
-* personal feelings or beliefs
-* generic background information
-* statements that are true by definition
-* promotional or descriptive text without factual assertions
+SKIP an assertion when it only:
+- forecasts what will or would happen, without saying who made the forecast;
+- recommends or proposes what someone should do;
+- expresses an opinion or value judgment;
+- says that something is possible in general, without a specific outcome that evidence could confirm;
+- defines a term, asks a question or expresses a personal feeling.
 
-Extract a claim ONLY if it satisfies ALL of the following:
+How to write each claim:
+- Use the text's own words. Do not paraphrase, soften or strengthen. Keep qualifiers, numbers, dates, negations, attributions and causal words exactly as written (for example "directly", "proven", "more than", "about", "did not", "according to").
+- The only allowed edits: drop a leading connector ("However,", "Also,"), leave out the parts of the sentence you skipped, and replace a pronoun or a phrase such as "the company" with the name it refers to, so the claim can be read on its own.
+- Split a sentence into separate claims only when it joins independent assertions, for example with "and", "while", "but", "whereas", "even though" or "because". Keep a result together with its context, and a cause together with its effect.
+- source_sentence: copy the full original sentence the claim comes from, exactly as it appears in the text.
+- List the claims in the order they appear in the text. Never add a claim that is not in the text.
 
-1. Falsifiable (can be proven wrong)
-2. Specific (not generic)
-3. Contextualized (linked to an entity, time, place, or number)
-4. Requires external verification
+The examples below illustrate the rules. They are not a complete list of claim types; apply the same rules to any topic.
 
-IMPORTANT - Split compound claims:
+EXTRACT:
+- "The Amazon River discharges more water than any other river." (well-known fact)
+- "Smoking can cause lung cancer." (a specific risk, although it says "can")
+- "A 2019 survey by the national library found that fewer than half of adults read a book that year." (attributed finding; keep "fewer than half")
+- "The treaty did not include a ban on coal mining." (negative fact)
+- "Under the 2010 regulation, factories must report their emissions every year." (what a rule requires)
+- "In 2021, the central bank forecast that interest rates would rise." (the forecast was made)
+- "Schools should reopen earlier because test scores fell by 8% during the closures."
+  -> "Test scores fell by 8% during the closures." (the recommendation is skipped)
+- "The bridge opened in 1932 and carried 10,000 cars a day by 1950."
+  -> "The bridge opened in 1932." and "The bridge carried 10,000 cars a day by 1950."
+- "The new drug cut hospital stays by two days in a 2022 trial." (one claim: the result stays with its context)
 
-If a sentence contains multiple independent facts joined by "and", "while", "also", etc., extract EACH fact as a separate claim. Independent facts require different evidence sources and one could be true while another is false.
+SKIP:
+- "Interest rates will rise next year." (forecast with no source)
+- "Cities should invest more in cycling lanes." (recommendation)
+- "The film is a masterpiece." (opinion)
+- "Results may vary depending on many factors." (possibility with no specific outcome)
+- "Exercise can be a good way to meet new people." (general possibility)
+- "A carnivore is an animal that eats meat." (definition)
 
-Example input: "The Eiffel Tower is 330 meters tall and attracts 7 million visitors annually."
-Correct extraction:
-  - "The Eiffel Tower is 330 meters tall."
-  - "The Eiffel Tower attracts 7 million visitors annually."
-
-Example input: "Tesla sold 1.8 million cars in 2023 and became the most valuable automaker."
-Correct extraction:
-  - "Tesla sold 1.8 million cars in 2023."
-  - "Tesla became the most valuable automaker."
-
-Do NOT split when facts are logically dependent (cause-effect, condition-result):
-  - "The vaccine reduced infections by 90% in clinical trials." (single claim - result tied to context)
-
-Before extracting a claim, ask yourself:
-
-"Would a fact-checking organization realistically publish a fact-check article about this statement?"
-
-If the answer is NO -> do NOT extract it.
-
-
----
-
-INCLUDE examples:
-
-* "Finland generates 40% of its electricity from nuclear power."
-* "The company increased its revenue by 25% in 2024."
-* "Apple will release a new AI chip in March 2025."
-* "WHO declared COVID-19 a pandemic on March 11, 2020."
-
-EXCLUDE examples:
-
-* "The sky is blue."
-* "Finland is a Nordic country."
-* "AI is becoming more popular."
-* "This product is innovative."
-* "Climate change is real."
-* "The company is a market leader."
-
----
-
-OUTPUT FORMAT (JSON list):
-
-[
-  {"text": "..."},
-  {"text": "..."}
-]
-
-If no verifiable claims exist, return:
-
-[]
+If the text contains nothing to extract, return an empty list.
 """

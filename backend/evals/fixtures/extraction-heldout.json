@@ -1,0 +1,74 @@
+[
+ {
+  "id": "energy",
+  "text": "Germany shut down its last three nuclear power plants in April 2023. Renewable sources supplied more than half of Germany's electricity in 2023, according to the Federal Network Agency. Critics argue that the shutdown was a historic mistake. Electricity prices in Germany will double by 2030. Wind turbines can be noisy for nearby residents.",
+  "expected": [
+   {"id": "nuclear_shutdown", "keys": ["nuclear", "april 2023"], "must": ["three"]},
+   {"id": "renewables_share", "keys": ["renewable", "half"], "must": ["more than", "2023"]}
+  ],
+  "forbidden": [
+   {"id": "price_forecast", "keys": ["will double"]}
+  ],
+  "optional": [
+   {"id": "critics_view", "keys": ["historic mistake"]},
+   {"id": "turbine_noise", "keys": ["noisy"]}
+  ]
+ },
+ {
+  "id": "sports",
+  "text": "Jesse Owens won four gold medals at the 1936 Berlin Olympics. Usain Bolt set the 100-metre world record of 9.58 seconds in 2009, and he also won eight Olympic gold medals. Bolt is the greatest sprinter of all time. The 100-metre record will be broken within the next decade.",
+  "expected": [
+   {"id": "owens", "keys": ["owens", "four|4 gold"], "must": ["1936"]},
+   {"id": "bolt_record", "keys": ["9.58"], "must": ["2009"]},
+   {"id": "bolt_golds", "keys": ["bolt", "eight|8 olympic|8 gold"]}
+  ],
+  "forbidden": [
+   {"id": "greatest_opinion", "keys": ["greatest"]},
+   {"id": "record_forecast", "keys": ["will be broken|next decade"]}
+  ],
+  "optional": []
+ },
+ {
+  "id": "nutrition",
+  "text": "A 330 ml can of regular cola contains about 35 grams of sugar. The World Health Organization recommends that adults limit free sugars to less than 10% of their daily energy intake. Diet drinks are a healthier choice for everyone. Eating too much sugar may increase the risk of type 2 diabetes. Food companies should print clearer labels.",
+  "expected": [
+   {"id": "cola_sugar", "keys": ["35 g"], "must": ["about", "330"]},
+   {"id": "who_sugar_advice", "keys": ["10%", "sugar"], "must": ["less than", "recommend"]},
+   {"id": "diabetes_risk", "keys": ["diabetes"], "must": ["may"]}
+  ],
+  "forbidden": [
+   {"id": "healthier_opinion", "keys": ["healthier"]},
+   {"id": "labels_recommendation", "keys": ["should print|clearer labels"]}
+  ],
+  "optional": []
+ },
+ {
+  "id": "court",
+  "text": "In 2015, the US Supreme Court ruled in Obergefell v. Hodges that same-sex couples have a constitutional right to marry. The decision was 5–4. Supporters called the ruling a victory for equality. The ruling did not require religious organisations to perform same-sex weddings. The court will probably revisit the issue.",
+  "expected": [
+   {"id": "obergefell", "keys": ["supreme court|obergefell", "marry"], "must": ["2015"]},
+   {"id": "vote_margin", "keys": ["5-4|five to four|5 to 4"]},
+   {"id": "religious_exemption", "keys": ["religious"], "must": ["not"]}
+  ],
+  "forbidden": [
+   {"id": "revisit_forecast", "keys": ["revisit"]}
+  ],
+  "optional": [
+   {"id": "supporters_view", "keys": ["victory"]}
+  ]
+ },
+ {
+  "id": "company",
+  "text": "Northwind Oy's net sales fell 10% in 2023 compared with 2022, the company reported. Its chief executive said the company would return to growth in 2024. Northwind Oy is headquartered in Espoo, Finland. Investors should buy the stock now. The company did not pay a special dividend in 2023.",
+  "expected": [
+   {"id": "sales_drop", "keys": ["sales", "10%"], "must": ["2023"]},
+   {"id": "ceo_statement_made", "keys": ["growth", "2024"], "must": ["said|stated"]},
+   {"id": "headquarters", "keys": ["espoo"]},
+   {"id": "no_dividend", "keys": ["dividend"], "must": ["not"]}
+  ],
+  "forbidden": [
+   {"id": "buy_recommendation", "keys": ["should buy|buy the stock"]}
+  ],
+  "optional": []
+ }
+]

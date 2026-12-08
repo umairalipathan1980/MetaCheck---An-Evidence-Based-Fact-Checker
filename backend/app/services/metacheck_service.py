@@ -24,6 +24,13 @@ except Exception as exc:  # pragma: no cover - import-time failure surfaced to A
     raise ImportError(f"Failed to import MetaCheck core: {exc}") from exc
 
 
+def priority_selection(scores: list[float], limit: int) -> list[int]:
+    """Indices of the `limit` highest-priority claims, returned in text order.
+    Equal scores keep text order. The frontend pre-selects claims the same way."""
+    ranked = sorted(range(len(scores)), key=lambda i: (-scores[i], i))
+    return sorted(ranked[:limit])
+
+
 async def run_claim_extraction(text: str, mode: str = "basic") -> ClaimList:
     """
     Extract claims from text without verifying them.
@@ -45,7 +52,9 @@ async def run_claim_extraction(text: str, mode: str = "basic") -> ClaimList:
     file_settings = load_tool_settings()
     mode_settings = file_settings.get("verification_scope", {}).get(mode, {})
     max_extract = int(mode_settings.get("max_claims_to_extract", 10))
-    claim_list.claims = claim_list.claims[:max_extract]
+    # Over the limit: keep the highest-priority claims, still in text order.
+    keep = priority_selection([c.worthiness_score for c in claim_list.claims], max_extract)
+    claim_list.claims = [claim_list.claims[i] for i in keep]
     return claim_list
 
 
