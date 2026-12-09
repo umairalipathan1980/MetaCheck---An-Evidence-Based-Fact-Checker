@@ -10,7 +10,7 @@
       "low_priority_max": 0.5
     },
     "comprehensive": {
-      "max_claims_to_verify_per_run": 3,
+      "max_claims_to_verify_per_run": 5,
       "max_claims_to_extract": 10,
       "max_web_sources": 5,
       "max_wikipedia_sources": 2,

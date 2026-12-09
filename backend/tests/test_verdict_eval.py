@@ -136,7 +136,7 @@ def test_fixture_check_rejects_bad_values():
 
 def test_saved_fixtures_are_valid_and_kept_out_of_prompts():
     prompts = verdicts.all_prompts().casefold()
-    for name in ("verdict-dev.json", "verdict-check.json"):
+    for name in ("verdict-dev.json", "verdict-check.json", "verdict-universal-claims.json"):
         path = FIXTURES / name
         assert path.exists(), name
         fixture = verdicts.load(path)
