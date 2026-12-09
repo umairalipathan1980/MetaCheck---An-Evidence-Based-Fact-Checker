@@ -5,6 +5,7 @@ External API client classes for fact-checking and Wikipedia.
 """
 
 import asyncio
+import html
 import json
 import os
 import re
@@ -34,6 +35,14 @@ def clean_excerpt(text: str, limit: int = EXCERPT_MAX_CHARS) -> str:
     if len(text) <= limit:
         return text
     return text[:limit].rsplit(" ", 1)[0].rstrip() + "…"
+
+
+_MARKUP_TAG = re.compile(r"</?[A-Za-z][\w-]*(?:\s[^<>]*)?>")
+
+
+def clean_title(title: str) -> str:
+    """A web page title without formatting tags or HTML entities."""
+    return " ".join(html.unescape(_MARKUP_TAG.sub("", title or "")).split())
 
 
 # ============================================================================
@@ -867,7 +876,7 @@ class TavilyClient:
                     continue  # a title or raw data only; another candidate takes its place
                 # Tavily returns: title, url, content, score (0-1)
                 evidence = Evidence(
-                    source_name=result.get("title", "Unknown Source"),
+                    source_name=clean_title(result.get("title", "")) or "Unknown Source",
                     source_type="web_search",
                     url=result.get("url", ""),
                     snippet=clean_excerpt(result.get("content", "")),

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Loader, Sparkles } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card'
 import { Badge } from '../ui/badge'
@@ -6,12 +6,21 @@ import { Button } from '../ui/button'
 import { verdictColors, verdictLabel } from '../../lib/types'
 import { cn } from '../../lib/utils'
 import { postCompare } from '../../lib/api'
+import { comparisonStats, matchClaims } from '../../lib/claimMatching'
 
 export function ComparePanel({ studentClaims = [], aiResult }) {
   const aiClaims = aiResult?.claim_results || []
   const [analysis, setAnalysis] = useState(null)
   const [analyzing, setAnalyzing] = useState(false)
   const [analysisError, setAnalysisError] = useState(null)
+
+  // Claims are paired by wording, never by list position
+  const match = useMemo(
+    () => matchClaims(studentClaims.map((c) => c.claim), (aiResult?.claim_results || []).map((c) => c.claim)),
+    [studentClaims, aiResult]
+  )
+  const aiForStudent = new Map(match.pairs.map(({ student, ai }) => [student, ai]))
+  const studentForAi = new Map(match.pairs.map(({ student, ai }) => [ai, student]))
 
   const handleAnalyze = async () => {
     setAnalyzing(true)
@@ -20,7 +29,8 @@ export function ComparePanel({ studentClaims = [], aiResult }) {
     try {
       const result = await postCompare({
         student_claims: studentClaims,
-        ai_result: aiResult
+        ai_result: aiResult,
+        pairs: match.pairs,
       })
       setAnalysis(result)
     } catch (error) {
@@ -61,20 +71,7 @@ export function ComparePanel({ studentClaims = [], aiResult }) {
     )
   }
 
-  // Calculate overall alignment statistics
-  const totalComparisons = Math.min(studentClaims.length, aiClaims.length)
-  let verdictMatches = 0
-  let totalConfidenceDiff = 0
-
-  for (let i = 0; i < totalComparisons; i++) {
-    if (studentClaims[i]?.verdict === aiClaims[i]?.verdict) {
-      verdictMatches++
-    }
-    totalConfidenceDiff += Math.abs((studentClaims[i]?.confidence || 0) - (aiClaims[i]?.confidence || 0))
-  }
-
-  const avgConfidenceDiff = totalComparisons > 0 ? totalConfidenceDiff / totalComparisons : 0
-  const verdictAgreementRate = totalComparisons > 0 ? (verdictMatches / totalComparisons) * 100 : 0
+  const stats = comparisonStats(match.pairs, studentClaims, aiClaims)
 
   return (
     <div className="space-y-6">
@@ -82,7 +79,9 @@ export function ComparePanel({ studentClaims = [], aiResult }) {
       <Card className="border-slate-200 bg-gradient-to-br from-purple-50 to-blue-50">
         <CardHeader>
           <CardTitle className="text-lg">Comparison Summary</CardTitle>
-          <CardDescription>Overview of your claims vs AI-extracted claims</CardDescription>
+          <CardDescription>
+            Claims are compared when you and the AI assessed the same claim ({stats.compared} in common)
+          </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center">
@@ -91,14 +90,28 @@ export function ComparePanel({ studentClaims = [], aiResult }) {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center">
             <p className="text-2xl font-bold text-emerald-600">{aiClaims.length}</p>
-            <p className="text-sm text-slate-600">AI-Extracted Claims</p>
+            <p className="text-sm text-slate-600">AI-Verified Claims</p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center">
-            <p className="text-2xl font-bold text-blue-600">{verdictAgreementRate.toFixed(0)}%</p>
-            <p className="text-sm text-slate-600">Verdict Agreement</p>
-            <p className="text-xs text-slate-500 mt-1">
-              Avg confidence diff: {avgConfidenceDiff.toFixed(2)}
-            </p>
+            {stats.compared > 0 ? (
+              <>
+                <p className="text-2xl font-bold text-blue-600">
+                  {stats.agreements} of {stats.compared}
+                </p>
+                <p className="text-sm text-slate-600">
+                  Verdict Agreement ({stats.agreementRate.toFixed(0)}%)
+                </p>
+                <p className="text-xs text-slate-500 mt-1">
+                  Avg confidence diff: {stats.avgConfidenceDiff.toFixed(2)}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-2xl font-bold text-slate-400">–</p>
+                <p className="text-sm text-slate-600">Verdict Agreement</p>
+                <p className="text-xs text-slate-500 mt-1">No claims in common to compare</p>
+              </>
+            )}
           </div>
         </CardContent>
       </Card>
@@ -120,6 +133,9 @@ export function ComparePanel({ studentClaims = [], aiResult }) {
                   </Badge>
                   <Badge className={cn('border', verdictColors[claim.verdict] || 'bg-slate-100 text-slate-700')}>
                     {verdictLabel(claim.verdict)}
+                  </Badge>
+                  <Badge className="text-xs bg-slate-100 text-slate-600 border-slate-200">
+                    {aiForStudent.has(idx) ? `Compared with AI claim ${aiForStudent.get(idx) + 1}` : 'Not verified by AI'}
                   </Badge>
                 </div>
               </CardHeader>
@@ -187,10 +203,11 @@ export function ComparePanel({ studentClaims = [], aiResult }) {
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             <div className="h-1 w-8 rounded bg-emerald-500" />
-            <h3 className="text-lg font-semibold text-slate-900">AI-Extracted Claims ({aiClaims.length})</h3>
+            <h3 className="text-lg font-semibold text-slate-900">AI-Verified Claims ({aiClaims.length})</h3>
           </div>
           {aiClaims.map((claim, idx) => {
-            const studentClaim = studentClaims[idx]
+            const studentIdx = studentForAi.get(idx)
+            const studentClaim = studentIdx !== undefined ? studentClaims[studentIdx] : null
             const verdictMatch = studentClaim?.verdict === claim.verdict
             const confidenceDiff = studentClaim ? Math.abs(studentClaim.confidence - claim.confidence) : null
 
@@ -204,7 +221,7 @@ export function ComparePanel({ studentClaims = [], aiResult }) {
                     <Badge className={cn('border', verdictColors[claim.verdict] || 'bg-slate-100 text-slate-700')}>
                       {verdictLabel(claim.verdict)}
                     </Badge>
-                    {studentClaim && (
+                    {studentClaim ? (
                       <Badge
                         className={cn(
                           'text-xs',
@@ -212,6 +229,10 @@ export function ComparePanel({ studentClaims = [], aiResult }) {
                         )}
                       >
                         {verdictMatch ? '✓ Match' : '⚠ Differs'}
+                      </Badge>
+                    ) : (
+                      <Badge className="text-xs bg-slate-100 text-slate-600 border-slate-200">
+                        Not in your assessment
                       </Badge>
                     )}
                   </div>
@@ -232,7 +253,7 @@ export function ComparePanel({ studentClaims = [], aiResult }) {
                   </div>
                   {studentClaim && confidenceDiff !== null && (
                     <div className="rounded-lg border border-slate-200 bg-slate-50 p-2">
-                      <p className="text-xs font-semibold text-slate-700">Comparison with Your Claim {idx + 1}:</p>
+                      <p className="text-xs font-semibold text-slate-700">Comparison with Your Claim {studentIdx + 1}:</p>
                       <p className="text-xs text-slate-600 mt-1">
                         Confidence diff: <span className="font-medium">{confidenceDiff.toFixed(2)}</span>
                       </p>
@@ -333,6 +354,44 @@ export function ComparePanel({ studentClaims = [], aiResult }) {
                 <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4">
                   <h4 className="text-sm font-semibold text-indigo-900 mb-2">Summary</h4>
                   <p className="text-sm text-slate-700 leading-relaxed">{analysis.overall_summary}</p>
+                </div>
+              )}
+
+              {analysis.strengths?.length > 0 && (
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                  <h4 className="text-sm font-semibold text-emerald-900 mb-2">✓ What You Did Well</h4>
+                  <ul className="list-disc pl-4 space-y-1 text-sm text-slate-700">
+                    {analysis.strengths.map((item, idx) => (
+                      <li key={idx} className="leading-relaxed">{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {analysis.claim_feedback?.length > 0 && (
+                <div className="rounded-xl border border-slate-200 bg-white p-4">
+                  <h4 className="text-sm font-semibold text-slate-900 mb-3">Claim by Claim</h4>
+                  <div className="space-y-3">
+                    {analysis.claim_feedback.map((item, idx) => (
+                      <div key={idx} className="border-l-2 border-indigo-300 pl-3">
+                        <p className="text-xs font-semibold text-indigo-800">
+                          Your claim {item.student_claim} · AI claim {item.ai_claim}
+                        </p>
+                        <p className="mt-1 text-sm text-slate-700 leading-relaxed">{item.feedback}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {analysis.unmatched_feedback?.length > 0 && (
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <h4 className="text-sm font-semibold text-slate-900 mb-2">Claims Only One Side Checked</h4>
+                  <ul className="list-disc pl-4 space-y-1 text-sm text-slate-700">
+                    {analysis.unmatched_feedback.map((item, idx) => (
+                      <li key={idx} className="leading-relaxed">{item}</li>
+                    ))}
+                  </ul>
                 </div>
               )}
 

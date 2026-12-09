@@ -360,12 +360,15 @@ After completing your own assessment, let MetaCheck analyze the same text:
 See side-by-side differences between your assessment and the AI's analysis:
 
 - **Visual Comparison**: Your claims vs AI claims in parallel columns
-- **Match Indicators**: See where you agreed or differed with the AI
+- **Claim Pairing**: Your claims are paired with the AI's by wording, not by list order, so you can assess claims in any order and reword them. Claims only one side checked are marked "Not verified by AI" or "Not in your assessment"
+- **Match Indicators**: See where you agreed or differed with the AI; verdict agreement and the confidence difference count compared claims only
 - **Detailed Differences**: Compare verdicts, confidence levels, sources used, and reasoning approaches
-- **AI Feedback**: Click "Analyze My Performance" to get concise educational feedback:
-  - Brief summary of how your assessment compared to the AI's
-  - Specific areas for improvement (2-4 actionable suggestions)
-  - Helps you identify blind spots and learning opportunities
+- **AI Feedback**: Click "Analyze My Performance" to get educational feedback:
+  - A summary of your agreement with the AI and the main pattern in your work
+  - What you did well
+  - Claim-by-claim feedback on your reasoning, the evidence each side used and whether your confidence fits it (the AI is not assumed to be right)
+  - Notes on claims only you or only the AI checked
+  - Up to three concrete next steps
 
 **Why comparison matters**: This step reveals your blind spots, shows alternative research approaches, and helps you calibrate confidence. It's where you learn what you might have missed or where you excelled.
 

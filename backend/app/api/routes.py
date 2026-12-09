@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 from app.core.settings import HealthStatus, get_settings
 from app.core.auth import require_admin
+from app.core.models import ClaimPair
 from app.services.metacheck_service import (
     CONFIG_PATH,
     LOW_PRIORITY_MAX,
@@ -72,6 +73,9 @@ class StudentClaim(BaseModel):
 class CompareRequest(BaseModel):
     student_claims: list[StudentClaim] = Field(..., description="Student's assessed claims")
     ai_result: FinalAssessment = Field(..., description="AI verification result")
+    pairs: Optional[list[ClaimPair]] = Field(
+        None, description="Student and AI claims compared with each other (0-based indices)"
+    )
 
 
 class ModeSettingsPayload(BaseModel):
@@ -421,7 +425,7 @@ async def compare_analysis_api(
         raise HTTPException(status_code=422, detail="AI results cannot be empty")
 
     try:
-        result = await run_comparison_analysis(request.student_claims, request.ai_result)
+        result = await run_comparison_analysis(request.student_claims, request.ai_result, request.pairs)
         return result.model_dump()
     except HTTPException:
         raise

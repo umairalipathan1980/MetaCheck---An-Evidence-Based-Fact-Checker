@@ -503,3 +503,25 @@ def test_web_candidates_never_exceed_tavilys_limit(monkeypatch):
     monkeypatch.setattr(clients.httpx.AsyncClient, "post", fake_post)
     asyncio.run(clients.TavilyClient().search_async("claim", max_results=10))
     assert sent["max_results"] == 20
+
+
+def test_markup_is_removed_from_web_titles(monkeypatch):
+    # Journal sites put formatting tags and entities in titles; a "<" in plain text stays
+    monkeypatch.setenv("TAVILY_API_KEY", "test")
+    content = "A longitudinal study compared three classes of students over a full semester of teaching."
+    results = [
+        {"title": "Generative <fc>AI</fc> and Learning Dynamics &amp; Outcomes", "url": "https://a.example.org/1",
+         "score": 0.9, "content": content},
+        {"title": "Effects at p < 0.05 in <i>two</i> trials", "url": "https://b.example.org/2",
+         "score": 0.8, "content": content + " A second cohort was added."},
+    ]
+
+    async def fake_post(self, url, json=None, **_):
+        return httpx.Response(200, json={"results": results}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(clients.httpx.AsyncClient, "post", fake_post)
+    evidence, _ = asyncio.run(clients.TavilyClient().search_async("claim", max_results=2))
+    assert [e.source_name for e in evidence] == [
+        "Generative AI and Learning Dynamics & Outcomes",
+        "Effects at p < 0.05 in two trials",
+    ]
