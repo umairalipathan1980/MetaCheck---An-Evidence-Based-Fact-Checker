@@ -100,6 +100,15 @@ like a sentence), the title is given to the model with each claim. A claim that 
 with the title ("Some trials have reported reductions in burnout" under "Four-day working week")
 is searched on the web and in fact checks as "title: claim". Wikimedia refuses requests whose User-Agent has no URL or contact address; set
 `WIKIPEDIA_USER_AGENT` to name your own contact.
+
+**Web search query:** in its existing evidence-tool call, the verifier supplies a separate
+`web_query` aimed at evidence testing the assertion. The query is neutral and preserves the
+claim's entities and scope; universal assertions are searched for evidence of their generality
+and possible exceptions. It replaces the existing Tavily query, without adding a model call or
+search request. An empty query falls back to the original claim. Wikipedia and fact checks use
+the original claim from the run context, and the verdict always assesses that original claim.
+Credible research explicitly establishing exceptions can refute a universal assertion without
+naming an individual example; findings must still match the asserted property and setting.
 - `low_priority_max`: Lower-priority cutoff (0.0-1.0, default 0.5). Claims whose worthiness score is at or below it are listed as lower priority and not pre-selected for verification
 
 **Performance/Cost Controls:**
@@ -330,6 +339,14 @@ Replay uses only saved initial sources and never performs new searches. It
 records one model run per claim, elapsed verification time (`seconds`), model-run
 time (`model_seconds`), tokens and the final public result. Batches respect the
 mode's claim limit so queue time does not distort per-claim timing.
+
+For universal-claim regressions, run:
+`python -m evals.verdicts score evals/fixtures/verdict-universal-claims.json --method model_guided --mode basic --repeats 3`.
+This set separates saved detection-tip excerpts from a research finding, and includes a food
+counterexample, a true universal assertion, a different-setting control, a causal claim and
+unreliable evidence. Controlled primary-source excerpts are identified in the fixture notes;
+they are not captured search results. The tips-only control requires abstention when no
+exception is established; the research finding must be recognized as contrary evidence.
 
 **Concurrency Model:**
 ```python

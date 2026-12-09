@@ -129,7 +129,7 @@ def _evidence_search_available(ctx, _agent):
 
 @function_tool(is_enabled=_evidence_search_available)
 async def comprehensive_evidence_tool(
-    ctx: RunContextWrapper[ClaimRunContext], claim: str, mode: str = "basic"
+    ctx: RunContextWrapper[ClaimRunContext], claim: str, mode: str = "basic", web_query: str = ""
 ) -> EvidenceBundle:
     """
     Run Tavily, Wikipedia, and Google Fact Check in parallel for comprehensive evidence gathering.
@@ -137,6 +137,10 @@ async def comprehensive_evidence_tool(
     Args:
         claim: The factual claim to verify
         mode: "basic" or "comprehensive" - affects result limits
+        web_query: Optional neutral query for the existing web search, aimed at
+            evidence testing the assertion. This replaces the web query only;
+            the original claim remains the assertion assessed and is used by
+            Wikipedia and fact-check searches. Empty uses the original claim.
 
     Returns:
         EvidenceBundle with all evidence and search status summary. Every source
@@ -158,24 +162,26 @@ async def comprehensive_evidence_tool(
     if record.limit_initial_search and record.initial_search_started:
         return EvidenceBundle(evidence=list(record.inventory), search_status=combined_status(record))
     record.initial_search_started = True
-    # Web and fact-check search need the text's topic when the claim does not name it;
-    # Wikipedia has the article title suggested at extraction
-    query = query_with_topic(claim, record.topic)
+    # Keep the assertion anchored to the run context even if the model rewords
+    # the tool argument. Only Tavily uses the separately formulated query.
+    original_claim = record.claim
+    claim_query = query_with_topic(original_claim, record.topic)
+    web_search_query = query_with_topic(web_query.strip() or original_claim, record.topic)
 
     # Each provider runs on its own: an error in one becomes that provider's
     # "error" status and never discards another provider's results.
     # A source switched off on the Settings page is not searched and reports "disabled".
     if mode_settings.get("wikipedia_enabled", True):
         wiki_search = wikipedia_client.search_for_claim_async(
-            claim, max_results=max_wiki, topic=record.wikipedia_query)
+            original_claim, max_results=max_wiki, topic=record.wikipedia_query)
     else:
         wiki_search = _disabled("wikipedia")
     tasks = [
         asyncio.ensure_future(_isolated("web_search", tavily_client.search_async(
-            query, max_results=max_web, search_depth=tavily_depth))),
+            web_search_query, max_results=max_web, search_depth=tavily_depth))),
         asyncio.ensure_future(_isolated("wikipedia", wiki_search)),
         asyncio.ensure_future(_isolated("google_fact_check", google_fact_check_client.search_fact_checks_async(
-            query, max_results=max_fact))),
+            claim_query, max_results=max_fact))),
     ]
     try:
         results = await asyncio.gather(*tasks)
