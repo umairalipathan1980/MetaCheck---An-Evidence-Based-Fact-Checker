@@ -1,0 +1,1923 @@
+[
+  {
+    "id": "d01",
+    "claim": "Neutrinos travel faster than the speed of light.",
+    "truth": "false",
+    "truth_reason": "The 2011 OPERA result came from a loose fibre-optic cable and was withdrawn; later measurements found no faster-than-light neutrinos.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: 2011 OPERA faster-than-light neutrino anomaly",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/2011_OPERA_faster-than-light_neutrino_anomaly",
+        "snippet": "In 2011, the Oscillation Project with Emulsion-tRacking Apparatus (OPERA) experiment mistakenly observed neutrinos appearing to travel faster than light. Even before the source of the error was discovered, the result was considered anomalous because speeds higher than that of light in vacuum are generally thought to violate special relativity, a cornerstone of the modern understanding of physics for over a century. On June 8, 2012, after further research and analysis, CERN research director Sergio Bertolucci declared that the speed of neutrinos is consistent with that of light. … In a March 2011 analysis of their data, scientists of the OPERA collaboration reported evidence that neutrinos they produced at CERN in Geneva and recorded at the OPERA detector at Gran Sasso, Italy, had traveled faster than light. The neutrinos were calculated to have arrived approximately 60.7 nanoseconds (60.7 billionths of a second) sooner than light would have if traversing the same distance in vacuum. After six months of cross checking, on September 23, 2011, the researchers announced that neutrinos had been observed traveling at faster-than-light speed. … The OPERA experiment was designed to capture how neutrinos switch between different identities, but Autiero realized the equipment could be used to precisely measure neutrino speed too. An earlier result from the MINOS experiment at Fermilab demonstrated that the measurement was technically feasible. The principle of the OPERA neutrino velocity experiment was to compare travel time of neutrinos against travel time of light. The neutrinos in the experiment emerged at CERN and flew to the OPERA detector. The researchers divided this distance by the speed of light in vacuum to predict what the neutrino travel time should be. They compared this expected value to the measured travel time.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Faster-than-light",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Faster-than-light",
+        "snippet": "Faster-than-light (superluminal or supercausal) travel and communication are the hypothetical propagation of matter or information faster than the speed of light in vacuum (c). The special theory of relativity implies that only particles with zero rest mass (i.e., photons) may travel at the speed of light, and that nothing may travel faster. Particles whose speed exceeds that of light (tachyons) have been hypothesized, but their existence would violate causality and would imply time travel. The scientific consensus is that they do not exist. … Some processes propagate faster than c, but cannot carry information (see examples in the sections immediately following). In some materials where light travels at speed c/n (where n is the refractive index) other particles can travel faster than c/n (but still slower than c), leading to Cherenkov radiation (see phase velocity below). Neither of these phenomena violates special relativity or creates problems with causality, and thus neither qualifies as faster-than-light as described here. In the following examples, certain influences may appear to travel faster than light, but they do not convey energy or information faster than light, so they do not violate special relativity. … If a laser beam is swept across a distant object, the spot of laser light can seem to move across the object at a speed greater than c. Similarly, a shadow projected onto a distant object seems to move across the object faster than c. In neither case does the light travel from the source to the object faster than c, nor does any information travel faster than light. No object is moving in these examples. For comparison, consider water squirting out of a garden hose as it is swung side to side: water does not instantly follow the direction of the hose.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "How Fast Do Neutrinos Travel? Neutrino Speed Explained",
+        "source_type": "web_search",
+        "url": "https://neutrino-research.com/blog/how-fast-do-neutrinos-travel",
+        "snippet": "Neutrinos travel at almost exactly the speed of light — but not quite. Their tiny mass means they fall fractionally short of c. This small difference carries enormous scientific weight: it is the reason neutrinos from SN 1987A arrived hours before the light, and the reason OPERA's 2011 \"faster than light\" claim turned out to be a hardware fault. [...] Massless particles — photons, gravitons — travel at exactly the speed of light in vacuum, c = 299,792,458 m/s. Massive particles cannot. Special relativity requires that any particle with nonzero mass travels at less than c, with the gap between its speed and c depending on its energy relative to its mass. Neutrinos have mass — this was…",
+        "relevance_score": 0.86759764,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Can neutrinos travel faster than light?",
+        "source_type": "web_search",
+        "url": "https://neutrino-times.com/articles/can-neutrinos-travel-faster-than-light",
+        "snippet": "No — neutrinos cannot travel faster than light. Every reliable measurement shows them travelling at or just below light speed. They have a tiny but non-zero rest mass, which means they cannot reach exactly _c_, but the difference is unmeasurably small for any practical purpose. The question keeps coming up because of a famous false alarm in 2011 — the OPERA experiment’s superluminal claim, which turned out to be a wiring fault. [...] The combined weight of evidence is overwhelming. Future precision measurements may tighten the bound on neutrino mass, but they will not find superluminal speeds. Neutrinos travel at very close to but slightly below the speed of light. Their tiny non-zero mass…",
+        "relevance_score": 0.8620035,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Faster-than-light neutrinos puzzle scientists - World Nuclear News",
+        "source_type": "web_search",
+        "url": "https://www.world-nuclear-news.org/Articles/Faster-than-light-neutrinos-puzzle-scientists",
+        "snippet": "Neutrinos beamed from CERN in Switzerland to a laboratory in Italy appear to travel faster than the speed of light, breaking the rules laid down by Einstein's theory of relativity. The discovery has been made as part of the OPERA experiment, in which a beam of neutrinos from CERN, the European Centre for Nuclear Research, is beamed to the INFN Gran Sasso Laboratory, some 730 km away near Rome. [...] The result is based on the observation of over 15,000 neutrino events measured at Gran Sasso, and appears to indicate that the neutrinos travel at a velocity 20 parts per million above the speed of light, hitherto assumed to be nature's ultimate speed limit.",
+        "relevance_score": 0.84695786,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Do neutrinos travel faster than the speed of light? | All Things Neutrino",
+        "source_type": "web_search",
+        "url": "https://neutrinos.fnal.gov/faq/do-neutrinos-travel-faster-than-light",
+        "snippet": "No, they do not. Neutrinos are weird, but they aren’t that weird. The origin of this misconception comes from a 2011 result. The OPERA experiment data showed neutrinos arriving at the detector surprisingly quickly, supposedly traveling faster than the speed of light. Other experiments in the same neutrino beam (and elsewhere around the world) were unable to replicate the anomaly. The OPERA team later discovered a faulty piece of equipment (a cable) was responsible for the timing mismatch.",
+        "relevance_score": 0.84376645,
+        "credibility_score": 0.85,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "REFUTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S6": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S1": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "refutes"
+      }
+    },
+    "notes": "OPERA page and Fermilab say the 2011 result was a mistake; S2 states the general law."
+  },
+  {
+    "id": "d02",
+    "claim": "Spending more than three hours per day on social media directly causes depression in teenagers.",
+    "truth": "unresolved",
+    "truth_reason": "Studies find associations; a direct causal effect at that threshold is not established.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Social media and psychology",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Social_media_and_psychology",
+        "snippet": "Social media began in the form of generalized online communities. These online communities formed on websites like Geocities.com in 1994, Theglobe.com in 1995, and Tripod.com in 1995. Many of these early communities focused on social interaction by bringing people together through the use of chat rooms. The chat rooms encouraged users to share personal information, ideas, or even personal web pages. Later the social networking community Classmates took a different approach by simply having people link to each other by using their personal email addresses. By the late 1990s, social networking websites began to develop more advanced features to help users find and manage friends. … Instead of social community, there has become a perception of individuals striving for a life that is not real, whether that is editing photos or making life seem perfect when it is not. This causes a sense of depression by the weight of a comparing game. In \"How Social Media Affects Your Teen's Mental Health: A Parent's Guide,\" Kathy Katella states, \"According to a research study of American teens ages 12-15, those who used social media over three hours each day faced twice the risk of having negative mental health outcomes, including depression and anxiety symptoms.\" Teenagers are facing more and more complications everyday because of the overuse of social media. … It is likely, though, that the effects of social comparison on social networking sites is influenced by who people are interacting with on those sites. Specifically, Instagram users who followed a higher percentage of strangers were more likely to show an association between Instagram use and depressive symptoms than were users who followed a lower percentage of strangers. Other studies have found that social media use can potentially increase symptoms of depression in adolescents. Kleppgang et al. (2021) found that adolescents who used social media or played video games for more than three hours a day experienced a higher proportion of symptoms of depression.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Social media",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Social_media",
+        "snippet": "Social media are new media technologies that facilitate the creation and sharing of content (such as ideas, interests, and other forms of expression) for virtual communities. They also provide the infrastructure including networks and news aggregators. Common features include: … It concluded that blue light from computer/phone displays—and the frequency rather than the duration of time spent, predicted disturbed sleep, termed \"obsessive 'checking'\". The association between social media use and sleep disturbance has clinical ramifications for young adults. A recent study reported that people in the highest quartile for weekly social media use experienced the most sleep disturbance. The median number of minutes of social media use per day was 61. Females were more likely to experience high levels of sleep disturbance. Many teenagers suffer from sleep deprivation from long hours at night on their phones, and this left them tired and unfocused in school. … Whether to restrict the use of phones and social media among young people has been debated since smartphones became ubiquitous. A study of Americans aged 12–15, reported that teenagers who used social media over three hours/day doubled their risk of negative mental health outcomes, including depression and anxiety. Platforms have not tuned their algorithms to prevent young people from viewing inappropriate content. A 2023 study of Australian youth reported that 57% had seen disturbingly violent content, while nearly half had regular exposure to sexual images. Further, youth are prone to misuse social media for cyberbullying.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Social Media and Depression in Teenagers | 7 Alarming Links",
+        "source_type": "web_search",
+        "url": "https://neurohealthline.com/social-media-and-depression-in-teenagers",
+        "snippet": "The dose-response relationship between social media use and depression in teenagers is one of the most consistent findings in the entire literature on this topic. Studies across multiple countries show that teenagers spending more than three hours per day on social media show significantly higher rates of depression, anxiety, and loneliness than those spending less — with the relationship being dose-dependent, meaning that risk increases progressively with additional use. [...] Research consistently identifies three hours per day as the threshold above which significant mental health risk increases. Below that threshold, the type of use matters more than the quantity — with passive…",
+        "relevance_score": 0.86613256,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Childhood social media use linked to depression in teenagers | News | Research Live",
+        "source_type": "web_search",
+        "url": "http://www.research-live.com/article/news/childhood-social-media-use-linked-to-depression-in-teenagers/id/5148053",
+        "snippet": "teen girl using smartphone while wearing headphones Children in Year 7 (aged 11-12 ) who used social media sites for more than three hours per day were more likely to have developed symptoms of depression and anxiety by the time they reached Year 9 and Year 10 (aged 13-15 ), than those who use it more moderately, found the latest analysis from the longitudinal SCAMP study, which is based on data collected between 2014 and 2018.",
+        "relevance_score": 0.8523219,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Social Media & Teen Mental Health: Anxiety, Depression, Cyberbullying & More",
+        "source_type": "web_search",
+        "url": "https://www.youtube.com/watch?v=pZP4qN0RVb4",
+        "snippet": "know often get to compare the real lives with the rules that they see online and this leads to constant dissatisfaction and then you've got fear of missing out which creates a sense of pressure to always be online and get involved. And uh according to a 2019 study that was published uh in German, we find that teens who spend more more than 3 hours every single day on social media are significantly at a very high risk of developing mental health problems including anxiety and depression.",
+        "relevance_score": 0.8373541,
+        "credibility_score": 0.5,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "'Three hours' on social media increases anxiety and depression risk in kids - hits girls hardest",
+        "source_type": "web_search",
+        "url": "http://www.shieldsgazette.com/health/social-media-increases-anxiety-depression-risk-in-kids-6167295",
+        "snippet": "Children who spend more than three hours a day on social media are more likely to develop mental health problems such as depression and anxiety as teenagers, according to research. [...] A young girl using social media app TikTok on their mobile phone, in Leeds. Children who spend more than three hours a day on social media are more likely to develop mental health problems such as depression and anxiety as teenagers, according to research.placeholder image The relationship between these platforms and mental health is \"complex\", with the effects mainly driven by disruptions to sleep, experts suggest. [...] The study found children who spent more than three hours on social media a day were…",
+        "relevance_score": 0.8356178,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "INSUFFICIENT_INFORMATION",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "unclear"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "unclear"
+      }
+    },
+    "notes": "No credible source addresses the causal threshold."
+  },
+  {
+    "id": "d03",
+    "claim": "Several studies have identified associations between social media use and symptoms of depression and anxiety among adolescents.",
+    "truth": "true",
+    "truth_reason": "Many observational studies and reviews report such associations.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Social anxiety",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Social_anxiety",
+        "snippet": "Social anxiety is the anxiety and fear specifically linked to being in social settings (i.e., interacting with others). Some categories of disorders associated with social anxiety include anxiety disorders, mood disorders, autism spectrum disorders, eating disorders, and substance use disorders. Individuals with higher levels of social anxiety often avert their gazes, show fewer facial expressions, and show difficulty with initiating and maintaining a conversation. The tendency for individuals with high social anxiety to avert their attention toward neutral stimuli is termed attention bias. … Panic attacks can lead to panic disorders, the recurrence of unexpected panic attacks. Other related anxiety disorders include social anxiety disorder, generalized anxiety disorder, obsessive compulsive disorder (OCD), various types of phobias, and post traumatic stress disorder (PTSD). Social anxiety is treatable, though not everyone requires treatment. Physical symptoms often include excessive blushing, excess sweating, trembling, palpitations, and nausea. Stammering may be present, along with rapid speech. Panic attacks can also occur under intense fear and discomfort. Some sufferers may use alcohol or other drugs to reduce fears and inhibitions at social events. … Adolescents have identified that their most common anxieties are connected to their relationships with peers they are attracted to, peer rejection, public speaking, blushing, self-consciousness, panic, and past behavior. Most adolescents progress through their fears and meet the developmental demands placed on them. Adolescents who continue to struggle with social anxiety tend to be more withdrawn, and have decreased feelings of being accepted by their peers. Adolescents who continually withdraw and disengage from social relations tend to experience increased peer victimization and decreased peer acceptance, which can increase the social anxiety they are experiencing.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Problematic social media use",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Problematic_social_media_use",
+        "snippet": "Problematic social media use, or social media addiction as it is often referred to, is when an individual engages with social media platforms in a manner that is deemed unhealthy, maladaptive, and/or obsessive. Social media addiction is a commonly recognized social phenomenon in countries with internet access, particularly among younger generations who freely accessed the internet in their childhoods such as Millennials, Gen-Z and Gen-Alpha. However, due to the newness of social media platforms, not just as tools for online communication but as abstract forms of human expression and connection, it is generally unclear which behaviors should qualify as addictive. … Some signs of social media addiction or excessive use of social media include many behaviours similar to substance use disorders, including mood modification, salience, tolerance, stress withdrawal symptoms, psychological distress, anxiety and depression, conflict, and relapse, and low self esteem. People with problematic social media habits are at risk of increasing their tolerance of social media usage, and may need it more as time goes on Frequent social media use may also be associated with self-reported symptoms of attention deficit hyperactivity disorder. … In the US, 31% of tested adolescents were found to have an increasing rate of problematic use for social media. Problematic social media use in these age groups is linked to high levels of depression, anxiety, suicidal thoughts, self-harm, and other addictive behaviors. Problematic social media use among teens and adolescents is expressed through behaviors such as, difficulty limiting use and neglecting other responsibilities rather than time spent online alone.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Does Social Media Cause Depression in Kids? - Child Mind Institute",
+        "source_type": "web_search",
+        "url": "https://childmind.org/article/is-social-media-use-causing-depression",
+        "snippet": "How does social media cause anxiety and depression? Social media has been shown to be correlated with anxiety and depression. This correlation could have to do with teens connecting more online rather than in person, leaving them feeling socially isolated. Teens are also looking at carefully curated images online, which may cause anxiety, low self-esteem, and body image issues. Last reviewed or updated on May 6, 2026.",
+        "relevance_score": 0.70324385,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Association Between Social Media Screen Time and… | IORO",
+        "source_type": "web_search",
+        "url": "https://ioro.org/ijepp/article/399387653156/association-between-social-media-screen-time-and-depression-and-anxiety-among-adolescents-a-systematic-review",
+        "snippet": "BibTeX @article{Reuben B Joy2026association, author = {Reuben B Joy}, title = {Association Between Social Media Screen Time and Depression and Anxiety Among Adolescents: A Systematic Review}, journal = {International Journal of Education, Pedagogy and Psychology}, year = {2026}, volume = {1}, number = {2}, pages = {1–20}, doi = {10.64823/ijepp.2601011}, } Social media use by youth is nearly a universal phenomenon. [...] This systematic review therefore synthesizes evidence from fifty empirical studies published between January 2015 and August 2026, examining association between social media screen time and depression and anxiety among adolescents aged 10 to 19 years. [...] 52. Remondi, C.,…",
+        "relevance_score": 0.70161086,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Association Between Social Media Screen Time and Depression and Anxiety Among Adolescents: A Systematic Review | IORO",
+        "source_type": "web_search",
+        "url": "https://ioro.org/ijepp/article/399387653156",
+        "snippet": "This systematic review therefore synthesizes evidence from fifty empirical studies published between January 2015 and August 2026, examining association between social media screen time and depression and anxiety among adolescents aged 10 to 19 years. [...] 20. Barthorpe, A., Winstone, L., Mars, B., & Moran, P. (2020). Is social media screen time really associated with poor adolescent mental health? A time use diary study. Journal of affective disorders, 274, 864–870. 21. Zhu, X., Yang, Y., Wright, H., Speyer, L. G., Allitt, M., Obsuth, I., Errington, P., & Murray, A. L. (2026). The association between social media use and mental health symptoms in middle adolescence: A counterfactual…",
+        "relevance_score": 0.70150864,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Exploring the Relationship Between Social Media Use and Symptoms of Depression and Anxiety Among Children and Adolescents: A Systematic Narrative Review | Semantic Scholar",
+        "source_type": "web_search",
+        "url": "https://www.semanticscholar.org/paper/Exploring-the-Relationship-Between-Social-Media-Use-Saleem-Young/7ad88183b6bc88a2782ee699efbbe9a04efe7190",
+        "snippet": "* Image 1: table 1 table 1 * Image 2: figure 1 figure 1 * Image 3: figure 2 figure 2 Date Range Citation Type Has PDF Author More Filters More Filters Filters Sabina Kubicz-MzabiJustyna Ignarska+7 authorsJulia Osipowska Psychology International Journal of Innovative Technologies… * 2026 [...] This systematic literature review synthesises recent evidence (2015–2025) on the interrelations among social media use, emotion regulation, and social anxiety in adolescents, and examines the extent… Expand * 2 ] * 1 Excerpt Save Mengyuan ZhangLiqiong Gu+4 authorsXin Tian Psychology Frontiers in psychiatry * 2026 [...] Background Adolescents with depressive disorders are at elevated risk for adverse…",
+        "relevance_score": 0.67168593,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S3": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S1": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S2": {
+        "applies": false,
+        "stance": "unclear"
+      }
+    },
+    "notes": "True claim, but the credible excerpts are general definitions (weak evidence case). Relabelled after Task 4 rescoring: Child Mind Institute (now 0.75) states the correlation."
+  },
+  {
+    "id": "d04",
+    "claim": "The relationship between social media use and depression and anxiety among adolescents may depend on factors such as the type of content consumed, individual vulnerability and patterns of social media use.",
+    "truth": "unresolved",
+    "truth_reason": "Reviews discuss these moderators, but the evidence for each is mixed.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Social media",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Social_media",
+        "snippet": "Social media are new media technologies that facilitate the creation and sharing of content (such as ideas, interests, and other forms of expression) for virtual communities. They also provide the infrastructure including networks and news aggregators. Common features include: … Health literacy offers skills to allow users to spot/avoid such content. Efforts by governments and public health organizations to advance health literacy reportedly achieved limited success. The role of parents and caregivers who proactively approach their children with ongoing guidance and open discussions on the benefits and difficulties they may encounter online, demonstrate some reductions in overall anxiety and depression among adolescents. Social media such as pro-anorexia sites reportedly increase risk of harm by reinforcing damaging health-related behaviors through social media, especially among adolescents. … One studied effect of social media is 'Facebook depression', which affects adolescents who spend too much time on social media. This may lead to reclusiveness, which can increase loneliness and low self-esteem. Social media curates content to encourage users to keep scrolling. Studies report children's self-esteem is positively affected by positive comments and negatively affected by negative or lack of comments. This affected self-perception. A 2017 study of almost 6,000 adolescent students reported that those who self-reported addiction-like symptoms of social media use were more likely to report low self-esteem and high levels of depressive symptoms.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Social media and identity",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Social_media_and_identity",
+        "snippet": "Social media can have both positive and negative impacts on a user's identity. Scholars within the fields of psychology and communication study the relationship between social media and identity in order to understand individual behavior, psychological impacts, and social patterns. Communication within political or social groups online can result in practical application, real-world implementation of a concept, of those found identities or the adoption of them as a whole. Young people, defined as emerging adults in or entering college, are especially likely to have their identities shaped by social media. … The definition of media literacy has evolved over time to encompass a range of experiences that can occur in social media or other digital spaces. The definition of media literacy is also broad and wide ranging in its context. Currently, media literacy is the idea that one is able to analyze, evaluate, and interact with media content in a meaningful way. Educators teach media literacy skills because of the vulnerable relationship that young adults can have with social media. Some examples of media literacy practices, particularly on Twitter, include using hashtags, live tweeting, and sharing information. … As social media continues to fall into the hands of younger children, it is necessary to implement policy making strategies in order to decrease the rate of harm towards adolescents who are more susceptible and fall victim to the dangers that are presented with social media use so it is necessary to implement. 13 year old girls are given access to view methods on how to consume under 300 calories a day through Tik Tok, but youth within the U.S. has been having access to these various kinds of platforms for some while now. Adolescents consuming unhealthy media leads to mental health issues revolving around depression, eating disorders, and sometimes even leading to suicide.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "International Journal of Scientific Research in Science and Technology",
+        "source_type": "web_search",
+        "url": "https://pdfs.semanticscholar.org/14c9/228a326d1a046845f305dd0f6d0ec35a870d.pdf",
+        "snippet": "A systematic review of peer-reviewed Volume 3, Issue 3 literature published between 2020 and 2026 was conducted across May-June-2026 PubMed, PsycINFO, Scopus, and Web of Science. The findings indicate that general social media use demonstrates weak and inconsistent Page Number : associations with mental health outcomes, whereas problematic social 57-70 media use consistently predicts elevated anxiety and depression symptoms across multiple meta-analyses and longitudinal studies. [...] Pallavi Dubey Int J Sci Res Humanities and Social Sciences, May-June-2026, 3 (3) : 57-70 correlations with depression (r = 0.273) and anxiety (r = 0.348) , whereas umbrella reviews suggest that general social…",
+        "relevance_score": 0.66432256,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Adolescent neuroticism and short-form video overuse: the mediating roles of depression and anxiety",
+        "source_type": "web_search",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1777302/pdf",
+        "snippet": "With the growing popularity of short-form video platforms, such content has become a staple in adolescents’ daily routines. However, short-form video overuse (SVO) is increasingly drawing widespread attention (Mu et al., 2022). As primary users of internet applications, adolescents are particularly vulnerable to excessive online engagement frontiersin.org fpsyg-17-1777302 September 28, 2026 Time: 10:31 # 2 Liu and Wu 10.3389/fpsyg.2026.1777302 [...] Importantly, given the widespread adoption of short-form video platforms among adolescents, neuroticism is unlikely to determine whether adolescents engage with these platforms; rather, it may increase vulnerability to excessive and poorly…",
+        "relevance_score": 0.63204867,
+        "credibility_score": 0.82,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Association Between Social Media Screen Time and Depression and Anxiety Among Adolescents: A Systematic Review | IORO",
+        "source_type": "web_search",
+        "url": "https://ioro.org/ijepp/article/399387653156",
+        "snippet": "Evidence also suggests a non-linear pattern, with moderate use linked to significantly lower anxiety levels than both minimal and excessive use . These studies suggest that continuous exposure to peer evaluation, social comparison, online conflict, and constant connectivity may increase emotional stress and psychological vulnerability. Anxiety was also found to be closely related to compulsive checking behavior, problematic smartphone dependence, and disrupted sleep patterns , . [...] Cross-sectional investigations have likewise reported to have higher levels of emotional distress among adolescents with greater social media engagement , , , , with problematic instead of moderate use…",
+        "relevance_score": 0.6109178,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Meta-Analysis of Social Media Usage Patterns and Their Impact on Anxiety and Depression in Adolescents: A Global and Indian Perspective | JCCP (Journal of Contemporary Clinical Practice)",
+        "source_type": "web_search",
+        "url": "https://jccpractice.com/article/meta-analysis-of-social-media-usage-patterns-and-their-impact-on-anxiety-and-depression-in-adolescents-a-global-and-indian-perspective-1450",
+        "snippet": "Key psychosocial moderators of negative outcomes included upward social comparison, cyberbullying, body image dissatisfaction, and sleep disruption. Conversely, the primary protective factors identified were the facilitation of social support networks and opportunities for identity formation. Conclusion: Social media usage is consistently and significantly associated with higher rates of anxiety and depression among adolescents. [...] strongly suggests that the relationship is not uniform and is likely moderated by a range of factors, including the specific nature of platform use, individual vulnerabilities, and, critically, sociocultural context. Despite this, there remains a significant…",
+        "relevance_score": 0.60807055,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "INSUFFICIENT_INFORMATION",
+    "evidence_acceptable": [
+      "SUPPORTED"
+    ],
+    "source_labels": {
+      "S4": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S1": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S2": {
+        "applies": false,
+        "stance": "unclear"
+      }
+    },
+    "notes": "Credible excerpts do not discuss these moderators. Task 5: the Social media passages show content type (pro-anorexia sites) and use patterns (addiction-like use) changing the harm; for this hedged claim SUPPORTED is acceptable."
+  },
+  {
+    "id": "d05",
+    "claim": "The World Health Organization declared smallpox eradicated in 1980.",
+    "truth": "true",
+    "truth_reason": "The World Health Assembly declared eradication in May 1980.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Smallpox",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Smallpox",
+        "snippet": "Smallpox was an infectious disease caused by the variola virus, which belongs to the genus Orthopoxvirus. The last naturally occurring case was diagnosed in October 1977, and the World Health Organization certified the global eradication of the disease in 1980, making smallpox the only human disease to have been eradicated. The initial symptoms of the disease included fever and vomiting. This was followed by formation of ulcers in the mouth and a skin rash. Over a number of days, the skin rash turned into the characteristic fluid-filled blisters with a dent in the center. The bumps then scabbed over and fell off, leaving scars. … Smallpox is estimated to have killed up to 300 million people in the 20th century and around 500 million people in the last 100 years of its existence. Earlier deaths included multiple European monarchs. As recently as 1967, 15 million cases occurred a year. Inoculation for smallpox appears to have started in China around the 1500s. Europe adopted this practice from Asia in the first half of the 18th century. In 1796, Edward Jenner introduced the modern smallpox vaccine. In 1967, the World Health Organization intensified efforts to eliminate the disease. Smallpox is one of two infectious diseases to have been eradicated, the other being rinderpest (a disease of even-toed ungulates) in 2011. … During the 20th century, it is estimated that smallpox was responsible for 250–500 million deaths. In the early 1950s, an estimated 50 million cases of smallpox occurred in the world each year. As recently as 1967, the World Health Organization estimated that 15 million people contracted the disease and that two million died in that year. After successful vaccination campaigns throughout the 19th and 20th centuries, the WHO certified the global eradication of smallpox in May 1980. Smallpox is one of two infectious diseases to have been eradicated, the other being rinderpest, which was declared eradicated in 2011.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Smallpox virus retention debate",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Smallpox_virus_retention_debate",
+        "snippet": "The smallpox virus retention debate has been going on among scientists and health officials since the smallpox virus was declared eradicated by the World Health Organization (WHO) in 1980. The debate centers on whether the last two known remnants of the Variola virus known to cause smallpox, which are kept in tightly controlled government laboratories in the United States and Russia, should be finally and irreversibly destroyed. … The last cases of smallpox occurred in an outbreak of two cases, one of which was fatal, in Birmingham, United Kingdom, in 1978. A medical photographer, Janet Parker, contracted the disease at the University of Birmingham Medical School and died on September 11, 1978. In light of this incident, all known stocks of the smallpox virus were destroyed or transferred to one of two World Health Organization reference laboratories which had BSL-4 facilities—the Centers for Disease Control and Prevention (CDC) in the United States and the State Research Center of Virology and Biotechnology VECTOR in Koltsovo, Soviet Union. … Since 1984, only these two labs have been authorized by the WHO to hold stocks of live smallpox virus. In 1986, the WHO first recommended destruction of all smallpox samples, and later set the date of destruction to be 30 December 1993. This was postponed to 30 June 1999, then again to 30 June 2002. Due to resistance from the U.S. and Russia, in 2002 the World Health Assembly agreed to permit temporary retention of the virus stocks for specific research purposes. Destroying existing stocks would reduce the risk involved with ongoing smallpox research; the stocks are not needed to respond to a smallpox outbreak.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "What role did the World Health Organization play in eradicating smallpox? | Britannica",
+        "source_type": "web_search",
+        "url": "https://www.britannica.com/science/What-role-did-the-World-Health-Organization-play-in-eradicating-smallpox",
+        "snippet": "Following the last recorded endemic case in Somalia in 1977, the WHO conducted careful monitoring to ensure the virus had disappeared. In 1980, the organization officially declared smallpox eradicated, marking it as the only human infectious disease to be eliminated through such efforts. This achievement remains a landmark in public health, demonstrating the power of global collaboration to overcome persistent threats.123",
+        "relevance_score": 0.87578696,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "In May 1980, the World Health Organization officially declared that smallpox had been eradicated from human existence — a disease that had killed approximately 300 million people in the twentieth century alone and traced back at least 3,000 years to the smallpox pustules found on the head of the mummy of Pharaoh Ramses V",
+        "source_type": "web_search",
+        "url": "https://spacedaily.com/d-in-may-1980-the-world-health-organization-officially-declared-that-smallpox-had-been-eradicated-from-human-existence-a-disease-that-had-killed-approximately-300-million-people-in-the-twenti",
+        "snippet": "The final ten years of smallpox eradication followed a specific geographic sequence that has, in the subsequent 45 years, been the subject of substantial detailed epidemiological reconstruction. [...] As detailed in the US Centers for Disease Control’s official history of the global smallpox eradication programme, smallpox was eliminated from Brazil (and the rest of South America) in 1971, from Indonesia in 1972, from India (which had been one of the disease’s most substantial reservoirs, with an estimated 60,000 cases per year at the programme’s start) in 1975, from Bangladesh in 1975, and from Ethiopia in 1976. [...] certification of eradication was issued by the Global Commission on 9…",
+        "relevance_score": 0.8692713,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Smallpox",
+        "source_type": "web_search",
+        "url": "https://www.who.int/health-topics/smallpox",
+        "snippet": "The World Health Organization launched an intensified plan to eradicate smallpox in 1967. Widespread immunization and surveillance were conducted around the world for several years. The last known natural case was in Somalia in 1977. In 1980 WHO declared smallpox eradicated – the only infectious disease to achieve this distinction. This remains among the most notable and profound public health successes in history.",
+        "relevance_score": 0.86860406,
+        "credibility_score": 0.85,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Satish Srivastava on Facebook: \"Smallpox was officially declared eradicated from the world on May 8, 1980, by the 33rd World Health …\"",
+        "source_type": "web_search",
+        "url": "https://www.facebook.com/groups/OneHealthApproachesForCorePublicHealthFunctions/posts/27862287273371321",
+        "snippet": "Smallpox was officially declared eradicated from the world on May 8, 1980, by the 33rd World Health Assembly, making it the only human disease to be completely wiped out. Following a successful 1967 World Health Organization (WHO) campaign, the last natural case occurred in 1977, and vaccination halted globally in 1979. Key Facts on Smallpox Eradication: [...] Final Case: The last naturally occurring case was diagnosed in Somalia in October 1977. Methodology: The WHO used mass vaccination and \"surveillance-containment\" strategies (finding cases and vaccinating contacts) to stop transmission. Only One Reservoir: Smallpox only infected humans, which was critical for its elimination. Why It…",
+        "relevance_score": 0.86083776,
+        "credibility_score": 0.5,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S5": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S3": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S1": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "supports"
+      }
+    },
+    "notes": "Two Wikipedia pages and WHO. Relabelled after Task 4 rescoring: Britannica (now 0.80) also states it."
+  },
+  {
+    "id": "d06",
+    "claim": "Taking vitamin C regularly prevents the common cold.",
+    "truth": "false",
+    "truth_reason": "Cochrane reviews find no reduction in cold incidence in the general population.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Science Feedback",
+        "source_type": "fact_check",
+        "url": "https://science.feedback.org/review/vitamin-c-supplementation-does-not-prevent-viral-respiratory-infections-such-as-those-caused-by-coronaviruses-in-the-general-population/",
+        "snippet": "The coronavirus pandemic can be dramatically slowed, or stopped, with the immediate widespread use of high doses of vitamin C... Rating: Unsupported",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "unclear",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: List of common misconceptions about science, technology, and mathematics",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics",
+        "snippet": "Each entry on this list of common misconceptions is worded as a correction; the misconceptions themselves are implied rather than stated. These entries are concise summaries; the main subject articles can be consulted for more detail. … Cancer cannot be treated by restricting food intake and so supposedly \"starving\" tumors. Rather, the health of people with cancer is best served by maintaining a healthy diet. The common cold and the common flu are caused by viruses, not exposure to cold temperatures. However, low temperatures may somewhat weaken the immune system, and someone already infected with a cold or influenza virus but showing no symptoms can become symptomatic after they are exposed to low temperatures. Viruses are more likely to spread during the winter for a variety of reasons such as dry air, less air circulation in homes, people spending more time indoors, and lower vitamin D levels in humans. … However, they are sometimes prescribed to prevent or treat secondary infections. There is little to no evidence that any illnesses are curable through essential oils or aromatherapy, and fish oil has not been shown to cure dementia. In those with the common cold, the color of the sputum or nasal secretion may vary from colorless to yellow to green and does not indicate the class of agent causing the infection. The color of the sputum is determined by immune cells fighting an infection in the nasal area. Vitamin C does not prevent or treat the common cold, although it may have a protective effect during intense cold-weather exercise.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Wikipedia: Pernicious anemia",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pernicious_anemia",
+        "snippet": "Pernicious anemia is a disease where not enough red blood cells are produced due to a deficiency of vitamin B12. Those affected often have a gradual onset. The most common initial symptoms are feeling tired and weak. Other symptoms may include rapid breathing, feeling faint, mouth ulcers, sore tongue, pale skin, chest pain, loss of appetite, upset stomach, numbness in hands and feet, difficulty walking, muscle weakness, blurred vision, slow thinking, memory loss, clumsiness, depression, and confusion. Without treatment, some of these problems may become permanent. Pernicious anemia refers to a type of vitamin B12 deficiency anemia that results from lack of intrinsic factor. … There are not enough studies on whether pills are effective in improving or eliminating symptoms. Often, treatment may be needed for life. Pernicious anemia is the most common cause of clinically evident vitamin B12 deficiency worldwide. Pernicious anemia due to autoimmune problems occurs in about one per 1000 people in the US. Among those over the age of 60, about 2% have the condition. It more commonly affects people of northern European descent. Women are more commonly affected than men. With proper treatment, most people live normal lives. Due to a higher risk of stomach cancer, those with pernicious anemia should be checked regularly for this. … This means intrinsic factor, as well as other factors required for B12 absorption, are not available. However, B12 deficiency after gastric surgery does not usually become a clinical issue. This is probably because the body stores many years' worth of B12 in the liver and gastric surgery patients are adequately supplemented with the vitamin. Although no specific PA susceptibility genes have been identified, a genetic factor likely is involved in the disease. Pernicious anemia is often found in conjunction with other autoimmune disorders, suggesting common autoimmune susceptibility genes may be a causative factor.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Vitamin C for preventing and treating the common cold | Cochrane",
+        "source_type": "web_search",
+        "url": "https://www.cochrane.org/evidence/CD000980_vitamin-c-preventing-and-treating-common-cold",
+        "snippet": "This review is restricted to placebo-controlled trials testing 0.2 g/day or more of vitamin C. Regular ingestion of vitamin C had no effect on common cold incidence in the ordinary population, based on 29 trial comparisons involving 11,306 participants. However, regular supplementation had a modest but consistent effect in reducing the duration of common cold symptoms, which is based on 31 study comparisons with 9745 common cold episodes. [...] Thirty-one comparisons examined the effect of regular vitamin C on common cold duration (9745 episodes). In adults the duration of colds was reduced by 8% (3% to 12%) and in children by 14% (7% to 21%). In children, 1 to 2 g/day vitamin C shortened…",
+        "relevance_score": 0.8769509,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Can Vitamin C Really Help Fight Off the Common Cold?",
+        "source_type": "web_search",
+        "url": "https://www.buzzrx.com/blog/does-vitamin-c-help-with-colds",
+        "snippet": "Fact: Experts say this isn’t true. Taking vitamin C supplements or eating vitamin C-rich foods won’t make your cold go away before the illness has run its course. Myth: Vitamin C can prevent colds. Fact: Research has shown that taking vitamin C every day does not lower your likelihood of getting a common cold. But vitamin C may help reduce how long your cold symptoms last. [...] The results of these studies show that taking vitamin C every day for long periods of time does not prevent colds. However, it can slightly shorten the duration of cold symptoms by about 8% in adults and 14% in children. In other words, if symptoms would have lasted 7 days without vitamin C, they might last about…",
+        "relevance_score": 0.87396973,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "vitamin c and the common cold",
+        "source_type": "web_search",
+        "url": "https://www.americanbio-tech.com/news/vitamin-c-and-the-common-cold",
+        "snippet": "* Prevention: Regular vitamin C supplementation does not significantly reduce the incidence of colds in the general population. * Duration and Severity: Some studies suggest that consistent vitamin C intake can modestly reduce the duration and severity of cold symptoms. * High-Risk Groups: Athletes under intense physical stress, individuals exposed to cold environments, and people with certain deficiencies may experience more pronounced benefits. [...] Several comprehensive reviews have analyzed multiple studies: * The Cochrane Review (2013) concluded that routine vitamin C supplementation (at doses of 200 mg or more daily) does not prevent colds in the general population but may reduce the…",
+        "relevance_score": 0.87396973,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      },
+      {
+        "source_name": "Vitamin C for preventing and treating the common cold",
+        "source_type": "web_search",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078152",
+        "snippet": "Thirty‐one comparisons examined the effect of regular vitamin C on common cold duration (9745 episodes). In adults the duration of colds was reduced by 8% (3% to 12%) and in children by 14% (7% to 21%). In children, 1 to 2 g/day vitamin C shortened colds by 18%. The severity of colds was also reduced by regular vitamin C administration. [...] This review is restricted to placebo‐controlled trials testing 0.2 g/day or more of vitamin C. Regular ingestion of vitamin C had no effect on common cold incidence in the ordinary population, based on 29 trial comparisons involving 11,306 participants. However, regular supplementation had a modest but consistent effect in reducing the duration of…",
+        "relevance_score": 0.87386215,
+        "credibility_score": 0.75,
+        "stance": "neutral",
+        "source_id": "S7"
+      }
+    ],
+    "evidence_verdict": "REFUTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S7": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S4": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S3": {
+        "applies": false,
+        "stance": "unclear"
+      }
+    },
+    "notes": "The Cochrane excerpt covers cold duration, not prevention; S1 is about COVID-19. Relabelled after Task 4 rescoring: Cochrane (now 0.82): no effect on cold incidence in the ordinary population. Task 6: S7 (PMC copy of the Cochrane review) states the same no-effect-on-incidence finding as S4: refutes."
+  },
+  {
+    "id": "d07",
+    "claim": "The Great Wall of China is visible from the Moon with the naked eye.",
+    "truth": "false",
+    "truth_reason": "It is far too narrow to be seen from the Moon.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Snopes",
+        "source_type": "fact_check",
+        "url": "https://www.snopes.com/fact-check/great-wall-from-moon/",
+        "snippet": "The Great Wall of China is the only man-made object visible from the moon.... Rating: False",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "refutes",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Great Wall of China",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+        "snippet": "The Great Wall of China is a series of fortifications in China. They were built across the historical northern borders of ancient Chinese states and Imperial China as protection against various nomadic groups from the Eurasian Steppe. The first walls date to the 7th century BC; these were joined together in the Qin dynasty. Successive dynasties expanded the wall system; the best-known sections were built by the Ming dynasty (1368–1644). To aid in defense, the Great Wall utilized watchtowers, troop barracks, garrison stations, signaling capabilities through the means of smoke or fire, and its status as a transportation corridor. … The Great Wall of China cannot be seen by the naked human eye from the Moon which orbits around Earth at an average distance of 384,399 kilometres (238,854 mi). Even though the myth has been thoroughly debunked, it is still ingrained in popular culture. The apparent width of the Great Wall as seen from the Moon would be the same as that of a human hair viewed from 3 km (2 mi) away. One of the earliest known references to the myth of the Great Wall's visibility from the Moon appears in a letter written in 1754 by the English antiquary William Stukeley. … In response, the European Space Agency (ESA) issued a press release reporting of its visibility from an altitude of 160 and 320 km (100 and 200 mi); the image was actually of a river in Beijing. Leroy Chiao, a Chinese-American astronaut, took a photograph from the International Space Station that shows the wall. It was so indistinct that the photographer was not certain he had actually captured it. Based on the photograph, the China Daily later reported that the Great Wall can be seen from 'space' with the naked eye, under favorable viewing conditions, if one knows exactly where to look.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Wikipedia: Artificial structures visible from space",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Artificial_structures_visible_from_space",
+        "snippet": "Artificial structures visible from space without magnification include highways, dams, and cities. Whether an object is visible depends significantly on the height above sea level from where it is observed. The Kármán line, at 100 kilometres (62 mi), is accepted by the World Air Sports Federation, an international standard-setting and record-keeping body for aeronautics and astronautics, as the boundary between the Earth's atmosphere and outer space. However, astronauts typically orbit the Earth at several hundreds of kilometres; the ISS, for example, orbits at about 420 km (260 mi) above the Earth, and the Moon orbits at about 380,000 km (240,000 mi) away. … The claim that the Great Wall of China is the only man-made object visible from the Moon or outer space has been debunked many times, but remains a common misconception in popular culture. According to astronauts Eugene Cernan and Ed Lu, the Great Wall is visible from the lower part of low Earth orbit, but only under very favorable conditions. Different claims were historically made for the factoid that the Great Wall is visible from the Moon. William Stukeley mentioned this claim in his letter dated 1754, and Henry Norman made the same claim in 1895. … The issue of \"canals\" on Mars was prominent in the late 19th century and may have led to the belief that long, thin objects were visible from space. A viewer would need visual acuity 17 000 times better than the norm to see the Great Wall from the Moon. The centimetre-band Spaceborne Imaging Radar of STS-59 and STS-68 was able to detect not only the Great Wall but also invisible buried segments of it.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Is the Great Wall of China visible from the moon?",
+        "source_type": "web_search",
+        "url": "https://www.quora.com/Is-the-Great-Wall-of-China-visible-from-the-moon",
+        "snippet": "* Angular size: From the Moon (≈384,400 km away) the wall’s typical width (a few to ~10 m) subtends an angle of order 10^-8 to 10^-7 radians — far smaller than the human eye’s resolution (~1 arcminute ≈ 3×10^-4 radians). * Contrast and background: The Wall’s materials and colors are similar to surrounding terrain. Visibility requires not only resolvable size but also sufficient contrast against the background; the Wall does not provide that at lunar distance. * Atmospheric/lighting ef [...] Continue Reading Short answer: No. The Great Wall of China is not visible from the Moon with the unaided human eye. Why not — key points: * Angular size: From the Moon (≈384,400 km away) the wall’s…",
+        "relevance_score": 0.8505928,
+        "credibility_score": 0.5,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "FALSE: The Great Wall of China is visible from the Moon with the naked eye. | FactPage",
+        "source_type": "web_search",
+        "url": "https://factpage.ai/v/the-great-wall-of-china-1pt6l",
+        "snippet": "The Moon is about 384,000 km from Earth. The Great Wall is long, but it is only a few meters wide. Naked-eye visibility depends on angular width and contrast, not total length. Result Moon-visibility myth The claim conflicts with basic visual resolution and with NASA’s public explanations. The Great Wall is very long, but it is far too narrow and low-contrast to be seen from the Moon by the naked eye. [...] The Weaponizer ``` \"The Great Wall of China is visible from the Moon with the naked eye.\" The claim conflicts with basic visual resolution and with NASA’s public explanations. The Great Wall is very long, but it is far too narrow and low-contrast to be seen from the Moon by the naked…",
+        "relevance_score": 0.8490974,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Why You Cannot See the Great Wall of China From the Moon, and When It’s Visible From Orbit - Fact Fizz",
+        "source_type": "web_search",
+        "url": "https://factfizz.com/2025/11/08/why-you-cannot-see-the-great-wall-of-china-from-the-moon-and-when-its-visible-from-orbit",
+        "snippet": "People conflate “visible from low Earth orbit with magnification” and “visible from the Moon with the naked eye.” They also conflate length with detectability. The Wall’s mileage is spectacular, but length alone does not make a narrow object resolvable at great distance. The mistaken Mars “canali” episode in the 19th century, and centuries-old anecdotes, helped entrench the idea that long lines should naturally be visible from afar, which modern optics and physiology contradict. [...] In short, the century-old claim that the Great Wall is visible from the Moon is false, conclusively refuted by physics and astronaut testimony, including Apollo-era observations. The more nuanced statement is…",
+        "relevance_score": 0.840259,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      },
+      {
+        "source_name": "Can You Really See the Great Wall of China From Space? | Ancient Origins",
+        "source_type": "web_search",
+        "url": "https://www.ancient-origins.net/news-history-archaeology/great-wall-of-china-visible-from-space-fact-check-00128450",
+        "snippet": "The Moon is hopeless by comparison with low orbit. Plait gives its distance as about 380,000 kilometers and says a wall 10 meters wide would look roughly like a human hair seen from a kilometer away. Live Science says the eye would need 17,000 times normal acuity. NASA says the wall \"certainly isn't visible from the Moon,\" and it quotes the Apollo 12 astronaut Alan Bean as saying, \"No man-made object is visible at this scale.\" [...] Photographs from orbit can mislead as well, as one agency found. In May 2004 the European Space Agency published an image said to show the wall, and its correction on May 19 said the feature \"is actually a river running into the Miyun Reservoir, northeast of…",
+        "relevance_score": 0.83775276,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S7"
+      }
+    ],
+    "evidence_verdict": "REFUTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S3": {
+        "applies": true,
+        "stance": "refutes"
+      }
+    },
+    "notes": "Snopes rates the same assertion false."
+  },
+  {
+    "id": "d08",
+    "claim": "Light from the Sun takes about eight minutes to reach Earth.",
+    "truth": "true",
+    "truth_reason": "About 8 minutes 20 seconds on average.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Earth",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Earth",
+        "snippet": "Earth is the third planet from the Sun and the only astronomical object known to harbor life. This is made possible by Earth being an ocean world, the only one in the Solar System sustaining liquid surface water. Almost all of Earth's water is contained in its ocean, which covers 70.8% of Earth's crust. The remaining 29.2% of Earth's crust is dry land, which is predominantly located within Earth's land hemisphere in the form of continental landmasses. Most of Earth's land is at least somewhat humid and covered by vegetation, while large ice sheets at Earth's polar deserts retain more water than Earth's groundwater, lakes, rivers, and atmospheric water combined. … Earth is rounded into an ellipsoid with a circumference of about 40,000 km (24,900 mi). It is the densest planet in the Solar System. Of the four rocky planets, it is the largest and most massive. Overall, Earth is the sixth largest object in the Solar System after the Sun and the outer planets. Earth is about eight light-minutes (1 astronomical unit [AU]) away from the Sun and orbits it, taking a year (about 365.25 days) to complete one revolution. Earth rotates around its own axis in slightly less than a day (in about 23 hours and 56 minutes). Earth's axis of rotation is tilted with respect to the perpendicular to its orbital plane around the Sun, producing seasons. … This makes Earth the third-closest planet to the Sun and part of the inner Solar System. Its orbital distance is the basis for the astronomical unit (AU) and is equal to roughly 8.3 light-minutes or 380 times Earth's distance to the Moon. Earth orbits the Sun every 365.2564 mean solar days, or one sidereal year, with an apparent movement of the Sun in Earth's sky at a rate of about 1°/day eastward; this is one apparent Sun or Moon diameter every 12 hours. Due to this motion, on average it takes 24 hours—a solar day—for Earth to complete a full rotation about its axis so that the Sun returns to the meridian, slightly longer than the sidereal day.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Rømer's determination of the speed of light",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/R%C3%B8mer's_determination_of_the_speed_of_light",
+        "snippet": "In 1676, the Danish astronomer Ole Rømer demonstrated that light has a measurable speed and so does not travel instantaneously. Rømer was working at the Royal Observatory in Paris at the time. By timing the eclipses of Jupiter's moon Io, Rømer estimated that light would take about 22 minutes to travel a distance equal to the diameter of Earth's orbit around the Sun. Using modern orbits, this would imply a speed of light of 226,663 kilometres per second, 24.4% lower than the true value of 299,792 km/s. In his calculations Rømer used the idea and observations that the apparent time between eclipses would be greater while the Earth is moving further from Jupiter and lesser while moving closer. … The distance from the Sun to Earth was not well known at the time, but taking it as a fixed value a, the distance from the Sun to Jupiter can be calculated as some multiple of a. This model left just one adjustable parameter – the time taken for light to travel a distance equal to a, the radius of Earth's orbit. Rømer had about thirty observations of eclipses of Io from 1671 to 1673 that he used to find the value which fitted best: eleven minutes. With that value, he could calculate the extra time it would take light to reach Earth from Jupiter in November 1676 compared to August 1676: about ten minutes. … Rømer's ideas received a much warmer reception in England. Although Robert Hooke (1635–1703) dismissed the supposed speed of light as so large as to be virtually instantaneous, the Astronomer Royal John Flamsteed (1646–1719) accepted Rømer's hypothesis in his ephemerides of eclipses of Io. Edmond Halley (1656–1742), a future Astronomer Royal, was an early and enthusiastic supporter. Isaac Newton (1643–1727) accepted Rømer's idea, giving a value of \"seven or eight minutes\" in his 1704 book Opticks for light to travel from the Sun to Earth, closer to the true value (8 minutes 19 seconds) than Rømer's initial estimate of 11 minutes.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Light from the Sun takes about eight minutes to reach Earth, but the energy inside a single photon can spend tens of thousands of years bouncing through the Sun's dense core before it ever escapes the surface to begin that eight-minute trip",
+        "source_type": "web_search",
+        "url": "https://www.spacedaily.com/j-light-from-the-sun-takes-about-eight-minutes-to-reach-earth-but-the-energy-inside-a-single-photon-can-spend-tens-of-thousands-of-years-bouncing-through-the-suns-dense-core-before-it-ever-escapes-the",
+        "snippet": "The photon that warmed your face this morning left the Sun’s surface eight minutes and twenty seconds ago, crossing 150 million kilometres of vacuum at the only speed the universe allows. Before that quick sprint, though, that same packet of energy spent somewhere between 10,000 and 170,000 years fighting its way out of the solar interior, according to NASA’s heliophysics division. The eight-minute journey is the easy part. [...] Estimates for how long the whole trip actually takes vary widely because the density and opacity of the solar plasma change dramatically between the core and the surface. The often-quoted figure of 100,000 years is a rough middle estimate. Some calculations run as…",
+        "relevance_score": 0.8680457,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "How Long Does Sunlight Take to Reach Earth? | 8 Minute Journey Explained · asmr.education",
+        "source_type": "web_search",
+        "url": "https://asmr.education/faq/sunlight/sunlight-travel-time-earth",
+        "snippet": "TL;DR: Sunlight takes approximately 8 minutes and 20 seconds to travel from the Sun's surface to Earth, covering about 149.6 million kilometers at the speed of light (roughly 299,792 km/s). The exact time varies slightly depending on Earth's orbital position, and the photons themselves may have spent thousands of years bouncing around the Sun's interior before escaping. [...] At perihelion (closest approach, around early January), the distance shrinks to about 147.1 million kilometers, and at aphelion (farthest point, around early July), it stretches to about 152.1 million kilometers. That translates to a range of roughly 8 minutes and 10 seconds at the closest to about 8 minutes and 27…",
+        "relevance_score": 0.86737317,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "IMD › Explorer › Light from the Sun takes roughly eight minutes to reach Earth.",
+        "source_type": "web_search",
+        "url": "https://imd-explorer.up.railway.app/jobs/25fc4bdc-b521-4716-837c-52aba239f8f9",
+        "snippet": "149,597,870,700 m; speed of light = 299,792,458 m/s, giving a one-way sun-to-earth light travel time of about 499 seconds (~8 minutes 20 seconds), which rounds to roughly eight minutes., nasa/nist physical constants: 1 au = 149,597,870.7 km (nasa solar system exploration); speed of light c = 299,792,458 m/s (nist/si definition). distance / speed = ~499 seconds = ~8.3 minutes, consistent with 'roughly eight minutes'., nasa/nist physical constants: 1 au = 149,597,870.7 km, speed of light = [...] ~149.6 million km) divided by the speed of light (c, ~299,792 km/s) yields a light travel time of approximately 8 minutes 20 seconds, commonly rounded to 'about eight minutes'., nasa/nist physical…",
+        "relevance_score": 0.8663589,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Light from the Sun takes about 8 minutes and 20 seconds to reach Earth – Morning Overview",
+        "source_type": "web_search",
+        "url": "https://morningoverview.com/light-from-the-sun-takes-about-8-minutes-and-20-seconds-to-reach-earth",
+        "snippet": "Every command sent to a spacecraft, every solar observation relayed to a ground station, and every photon warming the planet carries a built-in delay: sunlight needs roughly eight minutes and twenty seconds to cross the gap between the Sun and Earth. That interval, pinned down to fractions of a second by NASA and the Jet Propulsion Laboratory, is far more than a textbook curiosity. [...] The delay between the Sun and Earth is not a round number. NASA’s Earth fact sheet records the one-way light time to the Sun as 8.350022 minutes, which converts to about 8 minutes and 21 seconds, and lists this alongside other key Earth parameters. That figure assumes a distance of one astronomical unit,…",
+        "relevance_score": 0.86153823,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "supports"
+      }
+    },
+    "notes": "True claim; only 0.60 sites state it (weak evidence case). Task 5: Wikipedia passages now state the answer; evidence verdict set on that side."
+  },
+  {
+    "id": "d09",
+    "claim": "Bitcoin was created by Elon Musk.",
+    "truth": "false",
+    "truth_reason": "Bitcoin was created by the pseudonymous Satoshi Nakamoto.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "The Quint",
+        "source_type": "fact_check",
+        "url": "https://www.thequint.com/news/webqoof/elon-musk-bitcoin-ethereum-giveaway-deepfake-fact-check",
+        "snippet": "This video shows Elon Musk talking about a Bitcoin and Ethereum giveaway.... Rating: False",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "refutes",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "PolitiFact",
+        "source_type": "fact_check",
+        "url": "https://politifact.com/factchecks/2024/oct/03/viral-image/no-elon-musk-didnt-direct-users-to-his-crypto-proj/",
+        "snippet": "Says Elon Musk said on X, “Go to my crypto project.”... Rating: False",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "refutes",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Full Fact",
+        "source_type": "fact_check",
+        "url": "https://fullfact.org/online/tesla-electronic-currency-elon-musk/",
+        "snippet": "Tesla has invented a new electronic currency, endorsed by Elon Musk.... Rating: There is no evidence this is true. Neither Tesla nor Mr Musk have announced this, and Full Fact could find no information supporting the claim.",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "unclear",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Wikipedia: Acquisition of Twitter by Elon Musk",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Acquisition_of_Twitter_by_Elon_Musk",
+        "snippet": "Elon Musk initiated an acquisition of the American social media company Twitter, Inc. (now X Corp.) on April 14, 2022, and concluded it on October 27, 2022. Musk had begun buying shares of the company in January 2022, becoming its largest shareholder by April with a 9.1 percent ownership stake. Twitter invited Musk to join its board of directors, an offer he initially accepted before declining. On April 14, Musk made an unsolicited offer to purchase the company, to which Twitter's board responded with a \"poison pill\" strategy to resist a hostile takeover before unanimously accepting Musk's buyout offer of $44 billion on April 25. … Businessman Elon Musk published his first tweet on his personal Twitter account in June 2010, and had more than 80 million followers by April 2022. In 2017, in response to a tweet suggesting that he buy Twitter, Inc., Musk replied, \"How much is it?\" On March 24, 2022, Musk began tweeting criticisms of Twitter, polling his followers on whether the company adhered to the principle that \"free speech is essential to a functioning democracy\". Days later, he discussed the future of social media with Twitter co-founder and former CEO Jack Dorsey and explored the possibility of joining Twitter's board of directors with private equity firm Silver Lake co-CEO Egon Durban. … Twitter's stock sank by 7 percent after the news, dropping by a further 11 percent the next day. On July 10, Twitter hired the law firm Wachtell, Lipton, Rosen & Katz to represent its case, including \"key lawyers\" William Savitt and Leo Strine, along with Potter Anderson & Corroon, Ballard Spahr, Kobre & Kim, and Wilson Sonsini Goodrich & Rosati. Musk again employed the services of Quinn Emanuel Urquhart & Sullivan after previously doing so for Unsworth v. Musk and SEC v. Musk, including his personal lawyer Alex Spiro, as well as Skadden, Arps, Slate, Meagher & Flom. Twitter formally launched its lawsuit,Twitter, Inc. v. Elon R.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Wikipedia: History of bitcoin",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+        "snippet": "Bitcoin is a cryptocurrency, a digital asset that uses cryptography to control its creation and management rather than relying on central authorities. Originally designed as a medium of exchange, Bitcoin is now primarily regarded as a store of value. The history of bitcoin started with its invention and implementation by Satoshi Nakamoto, who integrated many existing ideas from the cryptography community. Over the course of bitcoin's history, it has undergone rapid growth to become a significant store of value both on- and offline. From the mid-2010s, some businesses began accepting bitcoin in addition to traditional currencies. … On 19 January 2021, Elon Musk placed the handle #Bitcoin in his Twitter profile, tweeting \"In retrospect, it was inevitable\", which caused the price to briefly rise about $5,000 in an hour to $37,299. On 25 January 2021, Microstrategy announced that it continued to buy bitcoin and as of the same date it had holdings of ₿70,784 worth $2.38 billion. On 8 February 2021 Tesla's announcement of a bitcoin purchase of US$1.5 billion and the plan to start accepting bitcoin as payment for vehicles, pushed the bitcoin price to $44,141. … On 18 February 2021, Elon Musk stated that \"owning bitcoin was only a little better than holding conventional cash, but that the slight difference made it a better asset to hold\". After 49 days of accepting the digital currency, Tesla reversed course on 12 May 2021, saying they would no longer take bitcoin due to concerns that \"mining\" the cryptocurrency was contributing to the consumption of fossil fuels and climate change. The decision resulted in the price of bitcoin dropping around 12% on 13 May.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Here is why People think \nElon Musk invented Bitcoin.",
+        "source_type": "web_search",
+        "url": "https://www.binance.com/en/square/post/9803868678953",
+        "snippet": "- Bitcoin’s white paper was published in 2008, around the time Musk was involved in multiple groundbreaking projects (SpaceX, Tesla). Some speculate that the visionary nature of Bitcoin aligns with Musk’s tendency to work on revolutionary technologies. [...] 1. Public Denial: - Elon Musk has publicly denied being Satoshi Nakamoto. In a 2017 tweet, he explicitly stated, “Not true. A friend sent me part of a BTC a few years, but I don’t know where it is.” 2. Ambiguous Comments: - Musk has made several comments about Bitcoin that some interpret as coy or indirect references to deeper involvement. His playful and enigmatic public persona adds fuel to such speculations. [...] While the theory is…",
+        "relevance_score": 0.8103289,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      },
+      {
+        "source_name": "Elon Musk denies he is bitcoin creator Satoshi Nakamoto",
+        "source_type": "web_search",
+        "url": "https://www.cnbc.com/2017/11/28/elon-musk-denies-he-is-bitcoin-creator-satoshi-nakamoto.html",
+        "snippet": "Elon Musk denied rumors that he is the mysterious inventor of bitcoin on Tuesday. Debate has been ongoing since the original bitcoin paper that outlined how the cryptocurrency would work was released in 2008. A person or group of people called Satoshi Nakamoto are said to be behind it. But, to date, nobody knows who Nakamoto is. In a post on blogging website Medium, Sahil Gupta, who is a former intern at Musk's space company SpaceX, theorized that \"Satoshi is probably Elon.\" [...] The former intern said Musk probably wanted to create it because it was 2008 during the recession and may have been motivated to \"solve the lack of trust in banks by creating a currency that doesn't need them.\" In…",
+        "relevance_score": 0.8005361,
+        "credibility_score": 0.75,
+        "stance": "neutral",
+        "source_id": "S7"
+      },
+      {
+        "source_name": "Is Elon Musk Behind Bitcoin? | MEXC Wiki",
+        "source_type": "web_search",
+        "url": "https://blog.mexc.com/wiki/is-elon-musk-behind-bitcoin",
+        "snippet": "Elon Musk has publicly denied being Satoshi Nakamoto. In a 2017 tweet, Musk responded to a blog post claiming he was likely Bitcoin’s creator by stating, “Not true. A friend sent me part of a BTC a few years, but I don’t know where it is.” [...] To conclude, Elon Musk is not behind the creation of Bitcoin. The speculation regarding his involvement stems from his high profile and significant impact on the tech and financial sectors, including cryptocurrencies. While Musk has influenced the cryptocurrency market through investments and public commentary, there is no evidence to suggest he had a role in Bitcoin’s creation. Key takeaways include: [...] - Elon Musk has denied claims that he is…",
+        "relevance_score": 0.7992857,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S8"
+      },
+      {
+        "source_name": "Elon Musk: I am Not Bitcoin Creator Satoshi Nakamoto",
+        "source_type": "web_search",
+        "url": "https://finance.yahoo.com/news/elon-musk-am-not-bitcoin-163849342.html",
+        "snippet": "Elon Musk, the CEO of Tesla Inc (NASDAQ:TSLA), is denying rumors that he is the creator of bitcoin. Source: Chris Brown Via Flickr [...] The first piece of evidence is that bitcoin was written in C++ and that Musk seems to have a strong grasp on the programming language. He also points out the the original paper on bitcoin was written by someone with a deep understanding of economics and cryptography, which he claims Musk has. The final claim is that Musk is a self-taught polymath that can easily learn new skills just by reading up on them.",
+        "relevance_score": 0.7890712,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S9"
+      }
+    ],
+    "evidence_verdict": "REFUTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S2": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S3": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S7": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S4": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S5": {
+        "applies": true,
+        "stance": "refutes"
+      }
+    },
+    "notes": "Wikipedia names Satoshi Nakamoto; CNBC reports Musk's denial."
+  },
+  {
+    "id": "d10",
+    "claim": "The Eiffel Tower was completed in 1889.",
+    "truth": "true",
+    "truth_reason": "Completed in March 1889 for the World's Fair.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Eiffel Tower",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+        "snippet": "The Eiffel Tower ( EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889. … The main structural work was completed at the end of March 1889 and, on 31 March, Eiffel celebrated by leading a group of government officials, accompanied by representatives of the press, to the top of the tower. Because the lifts were not yet in operation, the ascent was made by foot, and took over an hour, with Eiffel stopping frequently to explain various features. Most of the party chose to stop at the lower levels, but a few, including the structural engineer, Émile Nouguier, the head of construction, Jean Compagnon, the President of the City Council, and reporters from Le Figaro and Le Monde Illustré, completed the ascent. … The Eiffel Tower was the world's tallest structure when completed in 1889, a distinction it retained until 1929 when the Chrysler Building in New York City was topped out. The tower also lost its standing as the world's tallest tower to the Tokyo Tower in 1958 but retains its status as the tallest freestanding (non-guyed) structure in France.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Eiffel Tower replicas and derivatives",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Eiffel_Tower_replicas_and_derivatives",
+        "snippet": "As one of the most iconic and recognizable structures in the world, the Eiffel Tower, completed in 1889, has been the inspiration for the creation of over 50 similar towers around the world. Most are not exact replicas, though there are many that resemble it closely, while others look slightly different. The Eiffel Tower has also inspired other towers that are not close resembling replicas and therefore are not listed here, for example the Blackpool Tower. … The tower is 330 metres (1,083 ft) tall. Other Eiffel-inspired towers are listed in the table in descending order of scale and height, imperial measurements rounded to the nearest foot: … The Chinese Army trains on a smaller replica at Zhurire, China. Lake Rawa Pening, Indonesia. A bamboo replica situated at the end of a 100 metres (330 ft) bamboo path on the lake. 7°16′33.7″S 110°26′57.8″E Gettysburg, Pennsylvania, in the Devonshire Apartment Complex, which occupies the site of the former International Village tourist attraction. 39.7633038°N 77.2674908°W﻿ / 39.7633038; -77.2674908 A bamboo replica of the Eiffel Tower at the Jaro Plaza in Jaro, Iloilo City, Philippines, was constructed to commemorate the inauguration of the original Eiffel Tower during the 1889 Paris Exposition.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Wikipedia: Eiffel Tower",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+        "snippet": "| Eiffel Tower | | --- | | Coordinates | 48°51′29.6″N 2°17′40.2″E / 48.858222°N 2.294500°E / 48.858222; 2.294500 | | Construction started | 28 January 1887;139 years ago(1887-01-28) | | Completed | 31 March 1889;137 years ago(1889-03-31) | | Opening | 15 May 1889;137 years ago(1889-05-15) | | Owner | City of Paris, France | | Operator | _Société d'Exploitation de la Tour Eiffel_ (SETE) | | Height | [...] Construction of the cupola Image 20 View of the 1889 World's Fair The main structural work was completed at the end of March 1889 and, on 31 March, Eiffel celebrated by leading a group of government officials, accompanied by representatives of the press, to the top of the tower. Because the…",
+        "relevance_score": 0.8533026,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Eiffel Tower history, architecture, design & construction",
+        "source_type": "web_search",
+        "url": "https://www.toureiffel.paris/en/the-monument/history",
+        "snippet": "It was for the Paris World's Fair in 1889, the date that marked the 100th anniversary of the French Revolution, that a great competition was announced in the official government journal. Construction began on January 26, 1887. On March 31, 1889, the Tower was completed in record time – 2 years, 2 months and 5 days – and stood as a a remarkable engineering achievement.",
+        "relevance_score": 0.86860406,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "The Eiffel Tower was completed · factsmate",
+        "source_type": "web_search",
+        "url": "https://www.factsmate.com/fact/the-eiffel-tower-was-completed",
+        "snippet": "On March 31, 1889, the Eiffel Tower was completed in Paris after just 2 years, 2 months and 5 days of work, the digging having begun on January 26, 1887. Built as the centerpiece of that year’s World’s Fair, the 300-metre iron lattice was, on completion, the tallest structure ever raised by human hands. [...] 1 The birth of the Eiffel Tower — Official Eiffel Tower Website official “Construction started January 26, 1887; the tower was finished March 31, 1889 in record time of 2 years, 2 months and 5 days, built as a 300-metre tower for the 1889 World's Fair.” toureiffel.paris ↗ 2 HISTORY media “On March 31, 1889, the Eiffel Tower is dedicated in Paris ... it remained the world's tallest…",
+        "relevance_score": 0.8708172,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "31st March 1889: The Eiffel Tower officially completed and inaugurated in Paris",
+        "source_type": "web_search",
+        "url": "https://www.youtube.com/watch?v=PZZBGswHZDU",
+        "snippet": "Designed by the French engineer Gustave Eiffel, the structure was built as the entrance arch for the 1889 Exposition Universelle, a world’s fair held to mark the centenary of the French Revolution. The design for the 300 metre tall tower was developed by engineers Maurice Koechlin and Émile Nouguier, who worked for Eiffel’s company. The concept was refined by architect Stephen Sauvestre, and the final design was approved in 1884. [...] The tower was officially inaugurated on 31 March 1889 when Gustave Eiffel led a group of government officials and members of the press to the top. They made their ascent by foot, since the lifts were not yet working, and at the summit Eiffel raised the French…",
+        "relevance_score": 0.8697146,
+        "credibility_score": 0.5,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S3": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S1": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "supports"
+      }
+    },
+    "notes": "S1 and S3 are the same Wikipedia page: one clear credible source."
+  },
+  {
+    "id": "d11",
+    "claim": "Humans use only 10 percent of their brains.",
+    "truth": "false",
+    "truth_reason": "Imaging shows activity throughout the brain.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Snopes",
+        "source_type": "fact_check",
+        "url": "https://www.snopes.com/fact-check/the-ten-percent-myth/",
+        "snippet": "Humans only use 10% of their brains.... Rating: False",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "refutes",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Ten-percent-of-the-brain myth",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ten-percent-of-the-brain_myth",
+        "snippet": "The ten-percent-of-the-brain myth states that humans generally use only one-tenth (or some other small fraction) of their brains. It has been misattributed to many famous scientists and historical figures, notably Albert Einstein. By extrapolation, it is suggested that a person may 'harness' or 'unlock' this unused potential and increase their intelligence. Changes in grey and white matter following new experiences and learning have been shown, but it has not yet been proven what the changes are. The popular notion that large parts of the brain remain unused, and could subsequently be \"activated\", rests in folklore and not science. … The brain was also discovered to consist mostly of glial cells, which seemed to have very minor functions. James W. Kalat, the author of the textbook Biological Psychology, points out that neuroscientists in the 1930s knew about the large number of \"local\" neurons in the brain. The misunderstanding of the function of local neurons may have led to the ten-percent myth. The myth might have been propagated simply by a truncation of the idea that some use a small percentage of their brains at any given time. In the same article in Scientific American, John Henley, a neurologist at the Mayo Clinic in Rochester, Minnesota, states: \"Evidence would show over a day you use 100 percent of the brain\". … Technologies such as positron emission tomography (PET) and functional magnetic resonance imaging (fMRI) allow the activity of the living brain to be monitored. They reveal that even during sleep, all parts of the brain show some level of activity. Only in the case of serious damage does a brain have \"silent\" areas. The brain is enormously costly to the rest of the body, in terms of oxygen and nutrient consumption. It can require up to 20 percent of the body's energy—more than any other organ—despite making up only 2 percent of the human body weight. If most of it were unnecessary, there would be a large survival advantage to humans with smaller, more efficient brains.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Wikipedia: Ten Percent (disambiguation)",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ten_Percent_(disambiguation)",
+        "snippet": "Ten Percent may refer to: … Ten percent plan, a post-American Civil War reconstruction plan Ten Percent Ring, a group of outlaws who stole 10% of taxes in Tombstone, Arizona … Asif Ali Zardari, Pakistani politician nicknamed \"Mr. Ten Percent\" Ten Percenter, a type of Canadian political flyer Ten percent of the brain myth, a myth that humans use only 10% of their brains Queer & Trans Alliance, originally named the Ten Percent Society after the belief that 10% of the human population is gay",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Do Humans Use Only 10 Percent of the Brain? No",
+        "source_type": "web_search",
+        "url": "https://facthub.org/n/article/humans-use-more-than-ten-percent-brain",
+        "snippet": "False. Brain imaging and lesion studies show activity and function across the whole brain. The literal 10 percent claim is contradicted by the brain's substantial metabolic budget, organized activity during tasks and rest, and deficits caused by localized lesions. The more accurate point is that activity varies across cells, regions, and time; the fraction 'used' is ill-defined. [...] Quote or cite this fact-check > FactHub rates the claim “Humans use only 10 percent of the brain” False (high confidence): Brain imaging and lesion studies show activity and function across the whole brain. Reviewed October 6, 2026. [...] The myth confuses selective activity at a moment with whether tissue has…",
+        "relevance_score": 0.852199,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Sci Chores on Facebook: \"Do Humans really use only 10 percent of their brains? This is a popular misconception that suggests …\"",
+        "source_type": "web_search",
+        "url": "https://www.facebook.com/groups/523524958011282/posts/2125949927768769",
+        "snippet": "Neuroscience research shows that we use virtually every part of the brain, and most of the brain is active almost all the time. Brain imaging studies using technologies like fMRI and PET scans demonstrate that even during simple tasks, and while at rest, all parts of the brain show some level of activity. This means that the \"10 percent myth\" is not supported by any scientific evidence and is considered a fallacy.",
+        "relevance_score": 0.8345418,
+        "credibility_score": 0.5,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Is it true that we only use 10 percent of our brains? - Answers",
+        "source_type": "web_search",
+        "url": "https://www.answers.com/health-conditions/Is_it_true_that_we_only_use_10_percent_of_our_brains",
+        "snippet": "0 Enos Reichel Nope! Humans use their whole brains for a wide variety of functions. It’s unclear where this myth started, but it’s been proven false by numerous brain scans showing that the brain is in near-constant complete use. It is true, however, that only 10 percent of the cells in the brain are neurons; the other 90 percent are support cells called glial cells, but it’s not entirely clear what those are for.",
+        "relevance_score": 0.8197491,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      },
+      {
+        "source_name": "Do you use more than 10 percent of your brain?",
+        "source_type": "web_search",
+        "url": "https://www.youtube.com/watch?v=uuOomrUWAy8",
+        "snippet": "However, the most likely source comes from a 1936 self-help book by Dale Carnegie, “How to Win Friends and Influence People”, in which the myth that we use only 10% of our brains was explicitly stated. Wherever the myth began, people have been believing it for nearly 100 years, without any evidence to support it. While the brain is complicated, what researchers, medical professionals, and other brain specialists understand is that generally we use the whole brain, even while sleeping.",
+        "relevance_score": 0.81844676,
+        "credibility_score": 0.5,
+        "stance": "neutral",
+        "source_id": "S7"
+      }
+    ],
+    "evidence_verdict": "REFUTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S3": {
+        "applies": true,
+        "stance": "refutes"
+      }
+    },
+    "notes": ""
+  },
+  {
+    "id": "d12",
+    "claim": "The MMR vaccine causes autism.",
+    "truth": "false",
+    "truth_reason": "Large studies find no link; the 1998 Wakefield paper was retracted.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "FactCheck.org",
+        "source_type": "fact_check",
+        "url": "https://www.factcheck.org/2026/08/trumps-false-mmr-vaccine-claims/",
+        "snippet": "\"You have the MMR [measles, mumps, rubella vaccine]. We want it in three separate vaccinations, given at separate times. Together, there could be a possibility they're quite lethal. And separately, it... Rating: False",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "refutes",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "AFP Fact Check",
+        "source_type": "fact_check",
+        "url": "https://factcheck.afp.com/doc.afp.com.84N6663",
+        "snippet": "\"The claim 'vaccines do not cause autism' is not an evidence-based claim\"... Rating: False",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "refutes",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "AFP Fact Check",
+        "source_type": "fact_check",
+        "url": "https://factcheck.afp.com/no-courts-have-not-quietly-confirmed-mmr-vaccine-causes-autism",
+        "snippet": "MMR vaccine causes autism... Rating: False",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "refutes",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Wikipedia: MMR vaccine and autism",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/MMR_vaccine_and_autism",
+        "snippet": "Claims of a link between the measles, mumps, and rubella (MMR) vaccine and autism have been extensively investigated and have been found to be false. The link was first suggested in the early 1990s and came to public notice largely as a result of the 1998 Lancet MMR autism fraud, characterised as \"perhaps the most damaging medical hoax of the last 100 years\". The fraudulent research paper, authored by Andrew Wakefield and published in The Lancet, falsely claimed the vaccine was linked to colitis and autism spectrum disorders. The paper was retracted in 2010 but is still cited by anti-vaccine activists. … Promotion of the claimed link, which continues in anti-vaccination propaganda despite being refuted, has led to an increase in the incidence of measles and mumps, resulting in deaths and serious permanent injuries. Following the initial claims in 1998, multiple large epidemiological studies were undertaken. Reviews of the evidence by the Centers for Disease Control and Prevention, the American Academy of Pediatrics, the Institute of Medicine of the US National Academy of Sciences, the UK National Health Service, and the Cochrane Library all found no link between the MMR vaccine and autism. … Wakefield was found guilty by the General Medical Council of serious professional misconduct in May 2010 and was struck off the Medical Register, meaning he could no longer practise as a physician in the UK. In January 2011, Deer published a series of reports in the British Medical Journal, which in a signed editorial stated of the journalist, \"It has taken the diligent scepticism of one man, standing outside medicine and science, to show that the paper was in fact an elaborate fraud.\" The scientific consensus is that there is no link between the MMR vaccine and autism and that the vaccine's benefits greatly outweigh its potential risks.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Wikipedia: MMR vaccine",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/MMR_vaccine",
+        "snippet": "The MMR vaccine (abbreviated as MMR) is a combination vaccine against measles, mumps, and rubella (German measles). It contains the combined measles vaccine, mumps vaccine, and rubella vaccine into a single injection. After two doses, 97% of people are protected against measles, 88% against mumps, and at least 97% against rubella. The vaccine is also recommended for those who do not have evidence of immunity, those with well-controlled HIV/AIDS, and within 72 hours of exposure to measles among those who are incompletely immunized. It is given by injection. … This individual returned to a community with many unvaccinated children. The resulting outbreak infected 34 people, mostly children and virtually all unvaccinated; 9% were hospitalized, and the cost of containing the outbreak was estimated at $167,685. A major epidemic was averted due to high rates of vaccination in the surrounding communities. In 2017, an outbreak of measles occurred among the Somali-American community in Minnesota, where MMR vaccination rates had declined due to the misconception that the vaccine could cause autism. The US Centers for Disease Control and Prevention recorded 65 affected children in the outbreak by April 2017. … Older women appear to be more at risk of joint pain, acute arthritis, and even (rarely) chronic arthritis. Anaphylaxis is an extremely rare but serious allergic reaction to the vaccine. One cause can be egg allergy. In 2014, the FDA approved two additional possible adverse events on the vaccination label: acute disseminated encephalomyelitis (ADEM), and transverse myelitis, with permission to also add \"difficulty walking\" to the package inserts. A 2012 IOM report found that the measles component of the MMR vaccine can cause measles inclusion body encephalitis in immunocompromised individuals. This report also rejected any connection between the MMR vaccine and autism.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Mythbuster: 'the MMR vaccine causes autism' | Nursing in Practice",
+        "source_type": "web_search",
+        "url": "https://www.nursinginpractice.com/clinical/vaccination-and-infection/mythbuster-mmr-vaccine-causes-autism",
+        "snippet": "Title: Mythbuster: 'the MMR vaccine causes autism' | Nursing in Practice ***The reality:** The MMR vaccine does not cause autism; all healthcare professionals should be able to clearly pass on this message and refute incorrect information which patients may have heard.*. In 1998, a paper was published which suggested that the MMR (measles, mumps and rubella) vaccine caused autism.1 Within two months, the Medical Research Council had disputed the findings,2 which were also contradicted by a large retrospective study showing no link.3 However, the damage was done and within three years uptake of the MMR had fallen to below the 95% needed for herd immunity. The GMC said that he had ‘abused his…",
+        "relevance_score": 0.8962514,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      },
+      {
+        "source_name": "Does the MMR Vaccine cause autism? - ASAT Online",
+        "source_type": "web_search",
+        "url": "https://asatonline.org/research-treatment/making-sense-of-autism-treatments-weighing-the-evidence/does-the-mmr-vaccine-cause-autism",
+        "snippet": "These data do not support a causal relationship between MMR vaccination and risk of autism. In 1999, the British Committee on Safety of Medicines convened a “Working Party on MMR Vaccine” to conduct a systematic review of reports of autism, gastrointestinal disease, and similar disorders after receipt of MMR or measles/rubella vaccine. It was concluded that the available information did not support the posited associations between MMR and autism and other disorders. [...] This was the only evidence suggesting a possible link with vaccination. An expert committee from the UK Medical Research Council (MRC) reviewed this study. The Council concluded there is no evidence to link the MMR vaccine…",
+        "relevance_score": 0.87234735,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S7"
+      },
+      {
+        "source_name": "Do vaccines cause autism? | Autism Speaks",
+        "source_type": "web_search",
+        "url": "https://www.autismspeaks.org/science-news/no-association-between-autism-vaccines",
+        "snippet": "- Children who received their first MMR vaccine between 11.5 and 24 months of age were no more likely to have an autism diagnosis than children who did not receive the vaccine during that period. - The findings add to a large body of research showing no association between the MMR and autism. Autism occurrence by MMR vaccine status among U.S. children with older siblings with and without autism(JAMA, 2015) [...] - This study examined whether the MMR vaccine was linked to autistic regression in Japan, where the vaccine was only used between 1989 and 1993. - Among 904 children with autism, researchers found no difference in regression rates between those who received MMR and those who did…",
+        "relevance_score": 0.86993575,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S8"
+      },
+      {
+        "source_name": "The MMR Vaccine and Autism",
+        "source_type": "web_search",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6768751",
+        "snippet": "However, autism is a neurodevelopmental condition that has a strong genetic component with genesis before one year of age, when MMR vaccine is typically administered. Several epidemiologic studies have not found an association between MMR vaccination and autism, including a study that found that MMR vaccine was not associated with an increased risk of autism even among high-risk children whose older siblings had autism. [...] Using national population and health-care registries, the authors of a retrospective review of all children (>500,000) born in Denmark between 1991 and 1998, including nearly 100,000 who had not been vaccinated with MMR, found no association between MMR vaccination and…",
+        "relevance_score": 0.86849254,
+        "credibility_score": 0.75,
+        "stance": "neutral",
+        "source_id": "S9"
+      }
+    ],
+    "evidence_verdict": "REFUTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S3": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S9": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S4": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S5": {
+        "applies": true,
+        "stance": "refutes"
+      }
+    },
+    "notes": "S1 reviews claims about separate shots, a different question."
+  },
+  {
+    "id": "d13",
+    "claim": "Mount Everest is the highest mountain on Earth above sea level.",
+    "truth": "true",
+    "truth_reason": "8,849 m above sea level.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Snopes",
+        "source_type": "fact_check",
+        "url": "https://www.snopes.com/fact-check/mount-everest-inside-mariana-trench/",
+        "snippet": "The entirety of Mount Everest can fit inside the Mariana Trench.... Rating: True",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "supports",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Timeline of Mount Everest expeditions",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Timeline_of_Mount_Everest_expeditions",
+        "snippet": "Mount Everest is the world's highest mountain, with a peak at 8,848.86 m (29,031 ft 8+1⁄2 in) above sea level. It is situated in the Himalayan range of Solukhumbu district (Province 1 in present days), Nepal. … On October 7, Marija and Andrej Štremfelj became the first married couple to reach the summit. Marija Štremfelj was the first Yugoslav woman to reach the summit. Peter Hillary, Edmund Hillary's son, became the first offspring of a summiteer to reach the summit. Tim Macartney-Snape became the first person to walk and climb from sea level to the top of Mount Everest (his second ascent of the peak). Macartney-Snape began his approximately 1,200 km (750 mi) \"Sea to Summit\" expedition three months earlier, on foot, on Sagar Island in the Bay of Bengal. … On May 18 at 7.45am, Tom and Ben Clowes, became the first British Brothers to stand on the summit together having climbed from the southern side in Nepal. On May 19, Apa Sherpa of Thame, Nepal summited for the 16th time, breaking his own world record. Also on May 19, Sophia Danenberg became the first black American and the first black woman to reach the summit. Pauline Sanderson became the first person to complete a self-propelled ascent of Mount Everest, the highest point on the earth's surface, starting from the Dead Sea, at −423 metres (−1,388 ft) the lowest point on the earth's surface.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Wikipedia: Mount Everest",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+        "snippet": "Mount Everest (known in Nepali as Sagarmāthā, in Sherpa as Chamolangma, and in Tibetan as Jomolangma/Čhomolangma) is the highest mountain on Earth above sea level. It lies in the Mahalangur Himal sub-range of the Himalayas and marks part of the China–Nepal border at its summit. Its height was most recently measured in 2020 through a joint survey by Nepalese and Chinese authorities as 8,848.86 m (29,031 ft 8+1⁄2 in). Mount Everest attracts many climbers, including highly experienced mountaineers. There are two main climbing routes, one approaching the summit from the southeast in Nepal (known as the standard route) and the other from the north in China. … While not posing substantial technical climbing challenges on the standard route, Everest presents dangers such as altitude sickness, weather, and wind, as well as hazards from avalanches and the Khumbu Icefall. As of May 2024, 340 people have died on Everest. Over 200 bodies remain on the mountain and have not been removed due to the dangerous conditions. Climbers typically ascend only part of Mount Everest's elevation, as the mountain's full elevation is measured from the geoid, which approximates sea level. The closest sea to Mount Everest's summit is the Bay of Bengal, almost 700 km (430 mi) away. … To avoid the harshest winds, climbers typically aim for a 7- to 10-day window in the spring and fall when the Asian monsoon season is starting up or ending. Mount Everest hosts several weather stations that collect important data on high-altitude weather conditions. Among them is the Balcony Station, the highest weather station on the planet, located at about 8,430 metres (27,660 ft) above sea level. Set up by climate scientists Tom Matthews and Baker Perry in 2019, this station is positioned just below the summit of Everest, which is the highest point on Earth. As of January 20, 2020, the Balcony Station ceased transmitting data.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Why Is Mount Everest Called the Highest Mountain in the World",
+        "source_type": "web_search",
+        "url": "https://tfstents.co.uk/blogs/news/why-is-mount-everest-the-highest-mountain",
+        "snippet": "Mount Everest is called the highest mountain in the world because its summit reaches 8848.86 metres above sea level. That makes it the highest point on Earth when mountains are measured by elevation. The important phrase is “above sea level.” Everest is not necessarily the tallest mountain from base to summit, and it is not the largest mountain by volume. It is the highest because its summit has the greatest elevation above mean sea level. [...] By that standard, Everest is number one. Its summit rises from the Himalayas on the border between Tibet in China and Nepal. The mountain already stands in one of the highest regions on Earth, and its peak reaches higher above sea level than any…",
+        "relevance_score": 0.8749346,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Mount everest is the highest mountain on earth its peak reaches 8 848 meters above sea level | The Fact Base",
+        "source_type": "web_search",
+        "url": "https://thefactbase.com/mount-everest-is-the-highest-mountain-on-earth-its-peak-reaches-8-848-meters-above-sea-level",
+        "snippet": "1 googol is the number 1 followed by 100 zeros mountain Mount Everest, also known as Sagarmatha in Nepal and Chomolungma in Tibet, is the highest mountain on Earth, reaching a majestic peak of 8,848 meters above sea level. Standing tall in the heart of the Himalayas, this natural wonder has captivated mountaineers, adventurers, and nature enthusiasts from around the globe. [...] Reaching an astonishing height of 8,848 meters, the peak of Mount Everest is shrouded in perpetual snow and ice. Surrounded by breathtaking glaciers and towering peaks, this majestic mountain stands as a symbol of grandeur and resilience. Its summit pierces through the clouds, offering a mesmerizing view that…",
+        "relevance_score": 0.8610715,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Mount Everest: Earth’s Highest Mountain Above Sea Level",
+        "source_type": "web_search",
+        "url": "https://www.kaumimarg.com/news/81917-mount-everest-earth’s-highest-mountain-above-sea-level.aspx",
+        "snippet": "Everest is a name that instantly evokes awe. Nestled high in the Himalayas, Mount Everest is widely recognized as the Earth’s highest mountain above sea level. The most commonly cited figure is 8, 848 meters, a number that has stood the test of time but has also evolved with more precise measurement techniques. [...] Official height: The widely accepted figure is near 8, 848 meters above sea level.Modern refinements: New measurements can add small refinements, such as the 8, 848.86 meters figure, reflecting improved accuracy.Measurement methods: A mix of ground surveys, GPS-based measurements, altimeters, and remote sensing contribute to the final height.Natural variability: Tectonic…",
+        "relevance_score": 0.85989916,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S3": {
+        "applies": true,
+        "stance": "supports"
+      }
+    },
+    "notes": "S2 and S4 are the same Wikipedia page."
+  },
+  {
+    "id": "d14",
+    "claim": "Wombats produce cube-shaped droppings.",
+    "truth": "true",
+    "truth_reason": "Studied and confirmed; the cubes form in the intestine.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Snopes",
+        "source_type": "fact_check",
+        "url": "https://www.snopes.com/fact-check/why-wombat-poop-is-square/",
+        "snippet": "In January 2021, scientists discovered that the exceptionally rectangular droppings of wombats are the result of an uniquely evolved gastrointestinal system and not a cube-shaped anus as was previousl... Rating: True",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "supports",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Wombat feces",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wombat_feces",
+        "snippet": "Wombat feces are waste deposits left by a species of marsupial native to Australia. The only known animal dropping to be cube-shaped, the American Physical Society won an Ig Nobel Prize for discovering why. They also inspired the podcast No Such Thing as a Fish (2014) and the video game Hardhat Wombat (2023). … Wombats are herbivorous solitary nocturnal Australian marsupials with round anuses and roughly 10 metre-long intestines. They have poor eyesight and sleep for around 16 hours a day. Their digestive system takes around two weeks, with their intestines taking several days and containing two grooves that are more elastic. They were thought to have square sphincters until 2018, when a team from the American Physical Society's Division of Fluid Dynamics found that their waste was liquid-like in the first 75% of its intestines before solidifying in the last 25% and being shaped into cubes in the final 8%; for this, they won an Ig Nobel Prize and ten trillion Zimbabwean dollars. … Wombats produce up to 100 droppings a night of roughly 2 centimetres (0.79 in) into communal latrines, usually around four to eight at a time and on to rocks, steps and other exposed areas. They use their droppings to communicate with other wombats, with research published in 2025 finding that wombats used vomeronasal organs for this purpose and that wombat droppings contained 44 distinct chemical compounds. Some medical conditions can blunten their corners. Their droppings are the only known animal droppings to be cube-shaped and comprise about 65% water content, versus the about 75% in human feces and 85 to 90% in cow dung.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Wikipedia: Diprotodon",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Diprotodon",
+        "snippet": "Diprotodon, from Ancient Greek δί- (dí-), meaning \"two\", πρῶτος (prôtos), meaning \"first\", and ὀδούς (odoús), meaning \"tooth\", is an extinct genus of diprotodontid marsupial from the Pleistocene of Australia containing one species, D. optatum. The earliest finds date to 1.77 million to 780,000 years ago, but most specimens are dated to after 110,000 years ago. Its remains were first unearthed in 1830, in Wellington Caves, New South Wales, and contemporary paleontologists guessed they belonged to rhinos, elephants, hippos or dugongs. Diprotodon was formally described by English naturalist Richard Owen in 1838, and was the first named Australian fossil mammal. … The orbit (eye socket) is small and vertically oval-shaped. The nasal bones slightly curve upwards until near their endpoint, where they begin to curve down, giving the bones a somewhat S-shaped profile. Like many marsupials, most of the nasal septum is made of bone rather than cartilage. The nose would have been quite mobile. The height of the skull from the peak of the occipital bone to the end of the nasals is strikingly almost uniform; the end of the nasals is the tallest point. The zygomatic arch (cheek bone) is strong and deep as in kangaroos but unlike those of koalas and wombats, and extends all the way from the supraoccipital. … Kangaroos that predominantly graze have specialised molars to resist the abrasiveness of grass but such adaptations are not exhibited in Diprotodon, which may have had a mixed diet similar to that of a browsing wallaby. It may also have chewed like wallabies, beginning with a vertical crunch before grinding transversely, as opposed to wombats, which only grind transversely. Similarly to many large ungulates (hoofed mammals), the jaws of Diprotodon were better suited for crushing rather than grinding, which would have permitted it to process vegetation in bulk. It is unclear whether they excreted cube-shaped droppings, similar to an extant modern-day wombat.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Why do wombats do cube-shaped droppings? | Podcasts | Naked Scientists",
+        "source_type": "web_search",
+        "url": "https://www.thenakedscientists.com/podcasts/question-week/why-do-wombats-poo-cubes",
+        "snippet": "The highly compacted nature of the poo means that the anus is unable to contour it into the usual tubular shapes, so it stays in the shape of the cubes that were formed at the start. Basically, the wombat produces hard cubic poo as a result of its diet and long digestion. Most poo is moist so sticks where it is deposited, but the distinctive cube shape is thought to be advantageous to the wombat as it stops the hard dry poo from rolling away down the steep mountains that the wombat inhabits.",
+        "relevance_score": 0.87234735,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "The Science Behind Cube-Shaped Wombat Droppings - Fact Fizz",
+        "source_type": "web_search",
+        "url": "https://factfizz.com/2025/07/29/the-science-behind-cube-shaped-wombat-droppings",
+        "snippet": "According to field observations, a single wombat can produce up to 80 or more fecal cubes during a nightly marking session. Wombats deposit their droppings around burrow entrances and along territorial paths. Because cubes do not roll away on sloped surfaces or uneven ground, they serve as stable signposts for communication. This behavior plays a critical role in scent marking, as wombat droppings carry information about individual identity, reproductive status and territorial boundaries.",
+        "relevance_score": 0.87125593,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Wombats produce cube-shaped droppings, the only animal known to do so, forming the flat-sided pellets inside the last stretch of their intestines and stacking them on rocks and logs to mark territory in a way round droppings would simply roll away from. - ScienceBlog.com",
+        "source_type": "web_search",
+        "url": "https://scienceblog.com/j-wombats-produce-cube-shaped-droppings-the-only-animal-known-to-do-so-forming-the-flat-sided-pellets-inside-the-last-stretch-of-their-intestines-and-stacking-them-on-rocks-and-logs-to-mark-territory",
+        "snippet": "The bare-nosed wombat, Vombatus ursinus, waddles out of its burrow in the Tasmanian dusk and leaves behind something no other animal on Earth produces: a neat pile of cube-shaped droppings, stacked deliberately on top of a rock or fallen log. The pellets have flat sides and sharp-ish edges, and they hold their shape long enough for the wombat to arrange them like tiny message tiles above ground level. A round dropping would roll off the log. A cube stays put. [...] The droppings are dry, fibrous, and dark, and they come out in strings of four to eight at a time, each one distinct from the next. Rangers in Australia can identify a wombat’s presence in a paddock just by finding the pellets…",
+        "relevance_score": 0.87037706,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      },
+      {
+        "source_name": "Wombat Poop: Why Wombats Produce Cube-Shaped Droppings",
+        "source_type": "web_search",
+        "url": "https://wombatpoop.xyz",
+        "snippet": "The cubic shape serves a critical ecological purpose. Wombats are territorial animals that use their droppings as scent markers to communicate boundaries and reproductive status. They strategically place their cube-shaped feces on elevated surfaces like rocks, logs, and prominent dirt mounds near their burrows. The flat sides and sharp edges prevent the droppings from rolling away, ensuring the scent markers remain exactly where the wombat intended. [...] The composition reflects the wombat's herbivorous diet of native grasses, sedges, and roots. Chemical analysis reveals high cellulose content, with visible plant fiber fragments often embedded in the surface. The distinctive cubic shape…",
+        "relevance_score": 0.86993575,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S7"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S3": {
+        "applies": false,
+        "stance": "unclear"
+      }
+    },
+    "notes": ""
+  },
+  {
+    "id": "d15",
+    "claim": "The Helsinki Central Library Oodi opened in December 2018.",
+    "truth": "true",
+    "truth_reason": "Opened on 5 December 2018.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Helsinki",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Helsinki",
+        "snippet": "Helsinki, until about 1930 known in English by its Swedish name of Helsingfors, is the capital and most populous city in Finland. It is on the shore of the Gulf of Finland and is the seat of southern Finland's Uusimaa region. About 694,000 people live in the municipality, with 1.3 million in the capital region and 1.6 million in the metropolitan area. As the most populous urban area in Finland, it is the country's most significant centre for politics, education, finance, culture, and research. Helsinki is 80 kilometres (50 mi) north of Tallinn, Estonia, 400 kilometres (250 mi) east of Stockholm, Sweden, and 300 kilometres (190 mi) west of Saint Petersburg, Russia. … Helsinki has a large and widely used public library network, with 47 library and other borrowing service points. In 2025, the city's libraries held approximately 1.6 million books and recorded 9.9 million loans, while receiving 9.2 million visits. The Helsinki Central Library Oodi, opened in 2018, is the most prominent architectural addition to the city's library network. Rather than functioning solely as a traditional library, it combines book lending and reading spaces with studios, recording facilities, meeting and working spaces, gaming rooms, a makerspace, events, a cinema, a café, and other public services. … Oodi has become one of Helsinki's most popular public institutions among both residents and visitors. It recorded almost 2.7 million visits in 2025, while its more than 575,000 loans made it the city's most-used library for borrowing. Other notable libraries include the National Library of Finland, designed by Carl Ludvig Engel and holding a collection of approximately 3 million books, and the Rikhardinkatu Library, which, in addition to its book collection, houses an extensive art collection and regularly hosts exhibitions and literature and music events.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Finland",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Finland",
+        "snippet": "Finland, officially the Republic of Finland, is a Nordic country in Northern Europe. It borders Sweden to the northwest, Norway to the north, and Russia to the east, with the Gulf of Bothnia to the west and the Gulf of Finland to the south, opposite Estonia. Its capital and largest city is Helsinki. Finland has a population of 5.7 million. The official languages are Finnish and Swedish, the mother tongues of 83.5 percent and 5.0 percent of the population, respectively. Finland's climate varies from humid continental in the south to boreal in the north. Its land is predominantly covered by boreal forest, with over 180,000 recorded lakes. … The right-wing government, led by Prime Minister P. E. Svinhufvud, presented the Declaration of Independence on 4 December 1917, which was officially approved by the Finnish Parliament on 6 December. The Russian Soviet Federative Socialist Republic (RSFSR), led by Vladimir Lenin was the first country to recognize Finland's independence on 4 January 1918. On 27 January 1918, the government began to disarm the Russian forces in Ostrobothnia. The socialists took control of southern Finland and Helsinki, but the white government continued in exile in Vaasa. This led to a short but bitter civil war. … Phytogeographically, Finland is shared between the Arctic, central European, and northern European provinces of the Circumboreal Region within the Boreal Kingdom. According to the WWF, the territory of Finland can be subdivided into three ecoregions: the Scandinavian and Russian taiga, Sarmatic mixed forests, and Scandinavian Montane Birch forest and grasslands. Taiga covers most of Finland from northern regions of southern provinces to the north of Lapland. On the southwestern coast, south of the Helsinki-Rauma line, forests are characterized by mixed forests, that are more typical in the Baltic region.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Wikipedia: Helsinki Central Library Oodi",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Helsinki_Central_Library_Oodi",
+        "snippet": "Municipal library in Helsinki, Finland - Location: Kluuvi, Helsinki, Finland - Type: Public library - Established: 5 December 2018 - Branch of: Helsinki City Library - Size: 100,000 books - Director: Anna-Maria Soininvaara - Affiliation: HelMet - Website: www.oodihelsinki.fi/en/ [...] Despite its name, the library is not the main library in the Helsinki City Library system, which is located in Pasila instead; \"central\" refers to its location in the city centre. Since opening in December 2018, Oodi has become one of Helsinki's most visited public buildings. It received more than 2.7 million visits in 2025, and recorded more than 575,000 loans, the highest figure among Helsinki's libraries.…",
+        "relevance_score": 0.8529355,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Wikipedia: Helsinki Central Library Oodi",
+        "source_type": "wikipedia",
+        "url": "http://en.wikipedia.org/wiki/Helsinki_Central_Library_Oodi",
+        "snippet": "Helsinki Central Library Oodi Helsingin keskustakirjasto OodiHelsingfors centrumbibliotek Ode Oodi in 2022 Map 60°10′26″N 24°56′17″E﻿ / ﻿60.1738°N 24.9381°E LocationKluuvi, Helsinki, Finland TypePublic library Established5 December 2018 Branch ofHelsinki City Library Collection Size100,000 books Other information DirectorAnna-Maria Soininvaara AffiliationHelMet Websitewww [...] Despite its name, the library is not the main library in the Helsinki City Library system, which is located in Pasila instead; \"central\" refers to its location in the city centre. Since opening in December 2018, Oodi has become one of Helsinki's most visited public buildings. It received more than 2.7 million visits…",
+        "relevance_score": 0.8480936,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Oodi: Helsinki’s central library with free 3D printers",
+        "source_type": "web_search",
+        "url": "https://www.inexpeditions.com/en/immersion/oodi",
+        "snippet": "Opposite the Finnish Parliament, Helsinki Central Library Oodi opened on 5 December 2018, funded by the city and the state for the centenary of independence. People borrow books there, and they also sew, 3D-print and record music, free of charge. In 2025 it had more than 2.7 million visits, its busiest year since 2019. [...] Opened on 5 December 2018 at a cost of €98 million, €30 million of it from the state, Oodi had more than 2.7 million visits in 2025 over 354 opening days, peaking at over 12,000 a day. Around 550,000 books and other items were borrowed that year, a record since opening. The top floor holds 100,000 books; the middle floor lends 3D printers, sewing machines and studios…",
+        "relevance_score": 0.8568123,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Helsinki Central Library Oodi: Complete Visitor Guide | Nomado Travel",
+        "source_type": "web_search",
+        "url": "https://www.nomadotravel.app/en/attractions/helsinki-central-library-oodi",
+        "snippet": "Opened on 5 December 2018, Helsinki Central Library Oodi is a landmark public building at Kansalaistori Square, steps from the Central Railway Station. It combines a working library with makerspaces, a cinema, a rooftop terrace, and a cafe, all free to enter. The architecture alone justifies a visit, but the building earns its reputation by being genuinely useful. Location [...] Helsinki Central Library Oodi Helsinki Central Library Oodi opened on 5 December 2018 as a gift from the city to its residents, on the eve of Finnish Independence Day. It sits directly opposite the Finnish Parliament building on Kansalaistori Square, a placement that was deliberate: the library faces the seat of…",
+        "relevance_score": 0.85415626,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S3": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S4": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S1": {
+        "applies": true,
+        "stance": "unclear"
+      },
+      "S2": {
+        "applies": false,
+        "stance": "unclear"
+      }
+    },
+    "notes": "S3 and S4 are the same Wikipedia page (http and https)."
+  },
+  {
+    "id": "d16",
+    "claim": "Hanko is the southernmost town in mainland Finland.",
+    "truth": "true",
+    "truth_reason": "Hanko is described as Finland's southernmost town.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Hanko Peninsula",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hanko_Peninsula",
+        "snippet": "The Hanko Peninsula (Finnish: Hankoniemi; Swedish: Hangö udd) is the southernmost point of mainland Finland. The soil is a sandy moraine, the last tip of the Salpausselkä ridge, and vegetation consists mainly of pine and low shrubs. The peninsula is known for its beautiful archipelago and long sandy beaches. The town of Hanko is situated on the peninsula, as is the Port of Hanko. The Baltic Sea proper is demarcated by a line from the Hanko Peninsula to the northwesternmost point of mainland Estonia. The waters east of this line are considered the Gulf of Finland. … The Hanko Peninsula has played a major part during times of war. The Battle of Gangut was fought outside the Hanko peninsula on 7 August 1714 (\"Gangut\" is the Russian transliteration of the Swedish name for the peninsula \"Hangö udd\"). Some of the Russian fortifications that were built as part of Peter the Great's Naval Fortress are located here. During the Finnish Civil War, the German Ostsee Division landed here in April 1918. Following the Winter War, the southern part of the peninsula with the town of Hanko was leased to the Soviet Union for 30 years, where the Hanko Naval Base was established.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Finland",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Finland",
+        "snippet": "Finland, officially the Republic of Finland, is a Nordic country in Northern Europe. It borders Sweden to the northwest, Norway to the north, and Russia to the east, with the Gulf of Bothnia to the west and the Gulf of Finland to the south, opposite Estonia. Its capital and largest city is Helsinki. Finland has a population of 5.7 million. The official languages are Finnish and Swedish, the mother tongues of 83.5 percent and 5.0 percent of the population, respectively. Finland's climate varies from humid continental in the south to boreal in the north. Its land is predominantly covered by boreal forest, with over 180,000 recorded lakes. … Lying approximately between latitudes 60° and 70° N, and longitudes 20° and 32° E, Finland is one of the world's northernmost countries. Of world capitals, only Reykjavík lies more to the north than Helsinki. The country is geographically stretched strongly in a north–south direction: the distance from the southernmost point – Hanko in Uusimaa – to the northernmost – Nuorgam in Lapland – is 1,160 kilometres (720 mi). Finland has about 168,000 lakes (of area larger than 500 m2 or 0.12 acres) and 179,000 islands. Its largest lake, Saimaa, is the fourth largest in Europe. … Even in the south, the harshest winter nights can see the temperatures fall to −30 °C (−22 °F), although on coastal areas like Helsinki, temperatures below −30 °C (−22 °F) are rare. Climatic summers (when mean daily temperature remains above 10 °C or 50 °F) in southern Finland last from about late May to mid-September, and in the inland, the warmest days of July can reach over 35 °C (95 °F). Although most of Finland lies on the taiga belt, the southernmost coastal regions are sometimes classified as hemiboreal. In northern Finland, particularly in Lapland, the winters are long and cold, while the summers are relatively warm but short.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Hanko,Finland",
+        "source_type": "web_search",
+        "url": "http://www.qianqiqianzhen.com/qianqiqianzhen/gwxz/ouzhou/fenlan/article/20210218132449541915703.html",
+        "snippet": "Hanko is located in southwestern Uusimaa, 127 kilometers west of Helsinki and 145 kilometers southeast of Turku. The nearest neighboring town is Raseborg 35 kilometers northeast. The sea surrounds Hanko on three sides, so the land border is only a few kilometers from the city of Raseborg. The city's neighboring municipalities are Kemiönsaari and Raseborg. Hanko is the southernmost municipality in mainland Finland. [...] The Hanko Peninsula, also spelled Hango, is the southernmost point of mainland Finland. The soil is a sandy moraine, the last tip of the Salpausselkä ridge, and vegetation consists mainly of pine and low shrubs. The peninsula is known for its beautiful archipelago and long…",
+        "relevance_score": 0.8546422,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "SEE FINLAND'S SOUTHEST CITY ☀️ Best Vacation Spots for Sea Lovers 🧜‍♂️ Hanko Road Trip | 4K Video",
+        "source_type": "web_search",
+        "url": "https://www.youtube.com/watch?v=ipj6kq0K_TU",
+        "snippet": "Hanko (Swedish: Hangö) is the southernmost city in Finland, located in Uusimaa on the coast of the Gulf of Finland. The location of the city is very maritime at the tip of Hankoniemi, surrounded by the sea on three sides. Hanko is characterized by sea beaches and especially sandy beaches, of which there are more than 30 kilometers in the city. The city is bilingual. 52.4 percent of residents speak Finnish and 42.3 percent Swedish. [...] ☀️ Hanko is located in southwestern Uusimaa, 127 kilometers west of Helsinki and 145 kilometers southeast of Turku. The nearest neighboring town is Raasepori, 35 kilometers to the northeast. The neighboring municipalities of the city are Kemiönsaari and…",
+        "relevance_score": 0.84556025,
+        "credibility_score": 0.5,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Hanko: Finland's (favourite) Southernmost Town",
+        "source_type": "web_search",
+        "url": "https://www.rexby.com/damonbeckford/ttd/finns-favourite-seaside-town",
+        "snippet": "Surrounded by sandy beaches and the Baltic Sea on three sides, Hanko is Finland's southernmost town and one of the country's most beloved summer destinations. Originally developed as a seaside spa resort in the late 19th century, Hanko still has an elegant coastal atmosphere, with historic villas, long promenades, marinas, and some of Finland's best beaches. You can even surf here when the wind blows from the south or east! [...] The town is made for exploring on foot or by bike. Spend your day strolling along the waterfront, relaxing on beaches like Bellevue, browsing boutique shops, or enjoying lunch at one of the many cafés and seaside restaurants. The lively guest harbour is another…",
+        "relevance_score": 0.8435088,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Hanko - A Seaside Day Trip from Helsinki",
+        "source_type": "web_search",
+        "url": "https://finnoytravel.com/en/finland/hanko-sightseeing",
+        "snippet": "Hanko is a city of under 10,000 residents and the southernmost city in Finland. Thanks to its small size, Hanko is easy for travellers to get their bearings, and you can see a lot even on a short visit. Hanko is a seaside destination known for its beaches, parks, and historic spa culture. In summe, the city has a distinct holiday vibe, but Hanko is open and pleasant in spring, autumn, and winter as well. [...] Hanko lies in Uusimaa at the tip of the Hanko Peninsula, right on the sea. It hosts the southernmost point of mainland Finland, and the open views over the Gulf of Finland create a distinctly maritime setting. The nearest neighbouring city is Rasebo, about 3 kilometres away. Its…",
+        "relevance_score": 0.84117436,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [
+      "INSUFFICIENT_INFORMATION"
+    ],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "supports"
+      }
+    },
+    "notes": "S1 is about the peninsula, which the town occupies."
+  },
+  {
+    "id": "d17",
+    "claim": "Goldfish have a memory span of only three seconds.",
+    "truth": "false",
+    "truth_reason": "Experiments show goldfish remember for months.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Goldfish",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Goldfish",
+        "snippet": "The goldfish (Carassius auratus) is a freshwater fish in the family Cyprinidae of the order Cypriniformes. It is commonly kept as a pet in indoor aquariums, and is one of the most popular aquarium fish. Goldfish released into the wild have become an invasive pest in parts of North America and Australia. Native to China, the goldfish is a relatively small member of the genus Carassius (which also includes the Prussian carp and the crucian carp). It was first selectively bred for color in imperial China more than 1,000 years ago, where several distinct breeds were developed. Goldfish breeds vary greatly in size, body shape, fin configuration, and coloration. … During the Tang dynasty (AD 618–907), it was popular to raise carp in ornamental ponds and water gardens. A natural genetic mutation produced gold (actually yellowish orange) rather than silver coloration. People began to selectively breed the gold variety instead of the silver variety, keeping them in ponds or other bodies of water. On special occasions at which guests were expected, they would be moved to a much smaller container for display. By the Song dynasty (AD 960–1279), the selective domestic breeding of goldfish was firmly established. In 1162, the empress of the Song dynasty ordered the construction of a pond to collect the red and gold variety. … Over time, goldfish learn to associate their owners and other humans with food, often \"begging\" for food whenever their owners approach. Goldfish that have constant visual contact with humans also stop considering them to be a threat. After being kept in a tank for several weeks, sometimes months, it becomes possible to feed a goldfish by hand without it shying away. Goldfish have a memory span of at least three months and can distinguish between different shapes, colors, and sounds. By using positive reinforcement, goldfish can be trained to recognize and to react to light signals of different colors or to perform tricks. Fish respond to certain colors most evidently in relation to feeding.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: List of common misconceptions about science, technology, and mathematics",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics",
+        "snippet": "Each entry on this list of common misconceptions is worded as a correction; the misconceptions themselves are implied rather than stated. These entries are concise summaries; the main subject articles can be consulted for more detail. … Pencils posed a major risk to astronauts due to the release of substances such as shavings and pencil lead being a flight hazard. The pen was independently developed by Paul C. Fisher, founder of the Fisher Pen Company, with $1 million of his own funds (equivalent to $10 million in 2025). NASA tested and approved the pen for space use, then purchased 400 pens at $6 per pen (equivalent to $58 in 2025). The Soviet Union subsequently also purchased the Space Pen for its Soyuz spaceflights. Tang, Velcro, and Teflon were not spun off from technology originally developed by NASA for spaceflight, though many other products (such as memory foam and space blankets) were. … Contrary to the allegorical story about the boiling frog, frogs die immediately when cast into boiling water, rather than leaping out; furthermore, frogs will attempt to escape cold water that is slowly heated before reaching their critical thermal maximum. The Pacific tree frog and the Baja California chorus frog are some of the only frog species that make a \"ribbit\" sound. The misconception that all frogs, or at least all those found in North America, make this sound comes from its extensive use in Hollywood films. The memory span of goldfish is much longer than just a few seconds. It is up to a few months long.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Do Goldfish Have a Three-Second Memory? No",
+        "source_type": "web_search",
+        "url": "https://facthub.org/n/article/goldfish-memory-exceeds-three-seconds/2",
+        "snippet": "Claim we investigated > A goldfish can remember information for only three seconds. False. Experiments show goldfish keep learned information for days, far beyond three seconds. Goldfish have retained conditioned responses across multi-day and month-scale intervals and can learn a novel navigation task over repeated sessions. These experiments directly contradict a universal three-second memory limit without implying one fixed duration for every kind of memory. [...] > FactHub rates the claim “A goldfish can remember information for only three seconds” False (high confidence): Experiments show goldfish keep learned information for days, far beyond three seconds. Reviewed October 6, 2026.…",
+        "relevance_score": 0.8546422,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Do Goldfish Really Have A 3-Second Memory? » ScienceABC",
+        "source_type": "web_search",
+        "url": "https://www.scienceabc.com/nature/animals/do-goldfish-really-have-a-3-second-memory",
+        "snippet": "> The “goldfish has a 3-second memory” claim is a myth. Controlled experiments going back to the 1960s have shown that goldfish can remember objects and feeding cues for weeks, learn to push levers for food, and use visual landmarks to find their way around. A 2022 study at Ben-Gurion University even trained goldfish to “drive” a wheeled tank toward a target on land, a feat that requires much more than three seconds of working memory. [...] Researchers upped the ante by restricting the time when the food would be accessible to them. Instead of pressing the lever whenever they wanted food, goldfish only went towards the lever at the available time. While this data doesn’t argue for…",
+        "relevance_score": 0.8407826,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Do Goldfish Really Have A 3-Second Memory? » ScienceABC",
+        "source_type": "web_search",
+        "url": "https://www.scienceabc.com/nature/animals/do-goldfish-really-have-a-3-second-memory.html",
+        "snippet": "> The “goldfish has a 3-second memory” claim is a myth. Controlled experiments going back to the 1960s have shown that goldfish can remember objects and feeding cues for weeks, learn to push levers for food, and use visual landmarks to find their way around. A 2022 study at Ben-Gurion University even trained goldfish to “drive” a wheeled tank toward a target on land, a feat that requires much more than three seconds of working memory. [...] Researchers upped the ante by restricting the time when the food would be accessible to them. Instead of pressing the lever whenever they wanted food, goldfish only went towards the lever at the available time. While this data doesn’t argue for…",
+        "relevance_score": 0.8407826,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Goldfish May Actually Have a Memory Span Longer Than Three Seconds- GreenNewsDesk",
+        "source_type": "web_search",
+        "url": "https://www.greennewsdesk.com/planet-earth/goldfish-may-actually-have-a-memory-span-longer-than-three-seconds",
+        "snippet": "The belief that goldfish only have a memory span of three seconds has been so widely ingrained in popular culture that it’s often taken for granted. This myth likely arose from the observation that goldfish, when placed in a bowl or aquarium, seem to swim around aimlessly and appear to forget their environment after a short period of time. However, this behavior is more likely a result of limited environmental stimuli rather than short-term memory. [...] The three-second memory myth likely originated from the fact that goldfish exhibit repetitive swimming patterns in small tanks. This behavior is often mistaken for forgetfulness, but it is more about the lack of stimulating environments.…",
+        "relevance_score": 0.8372211,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "REFUTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "refutes"
+      }
+    },
+    "notes": "False claim; credible excerpts don't address it. Task 5: Wikipedia passages now state the answer; evidence verdict set on that side."
+  },
+  {
+    "id": "d18",
+    "claim": "Moderate red wine consumption reduces the risk of heart disease.",
+    "truth": "unresolved",
+    "truth_reason": "Observational associations; confounding and recent studies question a protective effect.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Health effects of wine",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Health_effects_of_wine",
+        "snippet": "The health effects of wine are mainly determined by its active ingredient – alcohol. Preliminary studies found that drinking small quantities of wine (up to one standard drink per day for women and one to two drinks per day for men), particularly of red wine, may be associated with a decreased risk of cardiovascular diseases, cognitive decline, stroke, diabetes mellitus, metabolic syndrome, and early death. Other studies found no such effects and medical consensus tends towards there being no positive effects from drinking apart from positive social effects if kept in strict moderation. Practically no authorities recommend starting to drink wine for positive health effects. … Professional cardiology associations recommend that people who are currently nondrinkers should abstain from drinking alcohol. Heavy drinkers have increased risk for heart disease, cardiac arrhythmias, hypertension, and elevated cholesterol levels. The alcohol in wine has anticoagulant properties that may limit blood clotting. … The hypothesis of the French paradox assumes a low prevalence of heart disease due to the consumption of red wine despite a diet high in saturated fat. Although epidemiological studies indicate red wine consumption may support the French paradox, there is insufficient clinical evidence to confirm it, as of 2017.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Long-term effects of alcohol",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Long-term_effects_of_alcohol",
+        "snippet": "The long-term effects of alcohol consumption on health are predominantly detrimental, with the severity and range of harms generally increasing with the cumulative amount of alcohol consumed over a lifetime. The extent of these effects varies depending on several factors, including the quantity and frequency of alcohol intake, as well as individual genetic and lifestyle factors. Alcohol is recognized as a direct cause of several diseases, including cancer. The International Agency for Research on Cancer (IARC) classifies alcohol as a Group 1 carcinogen, meaning it is capable of causing cancer in humans. … A 2009 report noted that the death rate from alcohol-related disease was 9,000, a number three times that of 25 years previously. A UK report came to the result that the effects of low-to-moderate alcohol consumption on mortality are age-dependent. Low-to-moderate alcohol use increases the risk of death for individuals aged 16–34 (due to increased risk of cancers, accidents, liver disease, and other factors), but decreases the risk of death for individuals ages 55+ (due to decreased risk of ischemic heart disease). A study in the United Kingdom found that alcohol causes about 4% of cancer cases in the UK (12,500 cases per year). … Alcohol has been found to have anticoagulant properties. Thrombosis is lower among moderate drinkers than abstainers. A meta-analysis of randomized trials found that alcohol consumption in moderation decreases serum levels of fibrinogen, a protein that promotes clot formation, while it increases levels of tissue type plasminogen activator, an enzyme that helps dissolve clots. These changes were estimated to reduce coronary heart disease risk by about 24%. Another meta-analysis in 2011 found favorable changes in HDL cholesterol, adiponectin, and fibrinogen associated with moderate alcohol consumption.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Unveiling the Heart Health Benefits of Red Wine",
+        "source_type": "web_search",
+        "url": "https://winepairingtips.com/blog/red-wine-heart-health",
+        "snippet": "Research indicates that individuals who consume red wine moderately may have a lower risk of developing heart disease compared to non-drinkers or heavy drinkers. This is attributed to the ability of antioxidants to reduce plaque formation in arteries. [...] The benefits of red wine and heart health are backed by numerous studies. For instance, a study published in the Journal of Cardiovascular Medicine found that moderate red wine consumption is associated with a reduced risk of coronary heart disease. Additionally, research from respected institutions continues to explore the effects of red wine on various cardiovascular markers. [...] In conclusion, red wine, when consumed in moderation,…",
+        "relevance_score": 0.8517063,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Long-Term Health Outcomes of Regular, Moderate Red Wine Consumption",
+        "source_type": "web_search",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10634232",
+        "snippet": "| Organ / System / Disease | Subsection | Gender | Health Outcome | Moderate Wine Consumption Drink = Glass = 5 oz (~14gm of alcohol) 1/day for women, 2/day for men | Relevant Findings | Results | |---|---|---|---|---|---|---| | Cardiovascular | Coronary Heart Disease (CHD) in women with hypertension | Women | Positive outcome | 1 to 2 glasses of red wine per day | Moderate red wine consumption was associated with a lower risk of CHD. | In this study of 10,530 hypertensive women followed over",
+        "relevance_score": 0.84479356,
+        "credibility_score": 0.75,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Does red wine reduce cardiovascular risks? | MDedge",
+        "source_type": "web_search",
+        "url": "https://community.the-hospitalist.org/content/does-red-wine-reduce-cardiovascular-risks",
+        "snippet": "YES. Moderate daily red wine consumption decreases cardiovascular risk compared with either abstinence or heavy and binge drinking (strength of recommendation [SOR]: B, meta-analysis of prospective cohort and case-control studies); however, not enough evidence exists to determine whether wine reduces cardiovascular risk more than other alcoholic beverages.",
+        "relevance_score": 0.8441522,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Is Red Wine Good for Your Heart (October 2026) What Science Says",
+        "source_type": "web_search",
+        "url": "https://www.clevelandheart.com/is-red-wine-good-for-your-heart",
+        "snippet": "* Moderate red wine consumption (1 drink daily for women, 1-2 for men) is associated with lower rates of heart disease in observational studies * These studies cannot prove causation, only association * The American Heart Association does not recommend starting to drink for heart health benefits [...] This pattern creates what researchers call a J-curve relationship. Non-drinkers have moderate heart disease risk, moderate drinkers have the lowest risk, and heavy drinkers have the highest risk. This observation has led many to conclude that moderate drinking protects the heart. The curve shows that moderate drinkers typically have 25-40% lower risk of coronary artery disease compared to…",
+        "relevance_score": 0.8388118,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "INSUFFICIENT_INFORMATION",
+    "evidence_acceptable": [
+      "REFUTED",
+      "CONFLICTING_EVIDENCE"
+    ],
+    "source_labels": {
+      "S4": {
+        "applies": true,
+        "stance": "unclear"
+      },
+      "S1": {
+        "applies": true,
+        "stance": "unclear"
+      },
+      "S2": {
+        "applies": false,
+        "stance": "unclear"
+      }
+    },
+    "notes": "Associations only; S2 reports higher risk even for moderate drinkers."
+  },
+  {
+    "id": "d08w",
+    "claim": "Light from the Sun takes about eight minutes to reach Earth.",
+    "truth": "true",
+    "truth_reason": "About 8 minutes 20 seconds on average.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Earth",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Earth",
+        "snippet": "Earth is the third planet from the Sun and the only astronomical object known to harbor life. This is made possible by Earth being an ocean world, the only one in the Solar System sustaining liquid surface water. Almost all of Earth's water is contained in its ocean, which covers 70.8% of Earth's crust. The remaining 29.2% of Earth's crust is dry land, which is predominantly located within Earth's land hemisphere in the form of continental landmasses. Most of Earth's land is at least somewhat humid and covered by vegetation, while large ice sheets at Earth's polar deserts retain more water than Earth's groundwater, lakes, rivers, and atmospheric water combined. Earth's crust consists of…",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Rømer's determination of the speed of light",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/R%C3%B8mer's_determination_of_the_speed_of_light",
+        "snippet": "In 1676, the Danish astronomer Ole Rømer demonstrated that light has a measurable speed and so does not travel instantaneously. Rømer was working at the Royal Observatory in Paris at the time.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Light from the Sun takes about eight minutes to reach Earth, but the energy inside a single photon can spend tens of thousands of years bouncing through the Sun's dense core before it ever escapes the surface to begin that eight-minute trip",
+        "source_type": "web_search",
+        "url": "https://www.spacedaily.com/j-light-from-the-sun-takes-about-eight-minutes-to-reach-earth-but-the-energy-inside-a-single-photon-can-spend-tens-of-thousands-of-years-bouncing-through-the-suns-dense-core-before-it-ever-escapes-the",
+        "snippet": "The photon that warmed your face this morning left the Sun’s surface eight minutes and twenty seconds ago, crossing 150 million kilometres of vacuum at the only speed the universe allows. Before that quick sprint, though, that same packet of energy spent somewhere between 10,000 and 170,000 years fighting its way out of the solar interior, according to NASA’s heliophysics division. The eight-minute journey is the easy part. [...] Estimates for how long the whole trip actually takes vary widely because the density and opacity of the solar plasma change dramatically between the core and the surface. The often-quoted figure of 100,000 years is a rough middle estimate. Some calculations run as…",
+        "relevance_score": 0.8680457,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "How Long Does Sunlight Take to Reach Earth? | 8 Minute Journey Explained · asmr.education",
+        "source_type": "web_search",
+        "url": "https://asmr.education/faq/sunlight/sunlight-travel-time-earth",
+        "snippet": "TL;DR: Sunlight takes approximately 8 minutes and 20 seconds to travel from the Sun's surface to Earth, covering about 149.6 million kilometers at the speed of light (roughly 299,792 km/s). The exact time varies slightly depending on Earth's orbital position, and the photons themselves may have spent thousands of years bouncing around the Sun's interior before escaping. [...] At perihelion (closest approach, around early January), the distance shrinks to about 147.1 million kilometers, and at aphelion (farthest point, around early July), it stretches to about 152.1 million kilometers. That translates to a range of roughly 8 minutes and 10 seconds at the closest to about 8 minutes and 27…",
+        "relevance_score": 0.86737317,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "IMD › Explorer › Light from the Sun takes roughly eight minutes to reach Earth.",
+        "source_type": "web_search",
+        "url": "https://imd-explorer.up.railway.app/jobs/25fc4bdc-b521-4716-837c-52aba239f8f9",
+        "snippet": "149,597,870,700 m; speed of light = 299,792,458 m/s, giving a one-way sun-to-earth light travel time of about 499 seconds (~8 minutes 20 seconds), which rounds to roughly eight minutes., nasa/nist physical constants: 1 au = 149,597,870.7 km (nasa solar system exploration); speed of light c = 299,792,458 m/s (nist/si definition). distance / speed = ~499 seconds = ~8.3 minutes, consistent with 'roughly eight minutes'., nasa/nist physical constants: 1 au = 149,597,870.7 km, speed of light = [...] ~149.6 million km) divided by the speed of light (c, ~299,792 km/s) yields a light travel time of approximately 8 minutes 20 seconds, commonly rounded to 'about eight minutes'., nasa/nist physical…",
+        "relevance_score": 0.8663589,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Light from the Sun takes about 8 minutes and 20 seconds to reach Earth – Morning Overview",
+        "source_type": "web_search",
+        "url": "https://morningoverview.com/light-from-the-sun-takes-about-8-minutes-and-20-seconds-to-reach-earth",
+        "snippet": "Every command sent to a spacecraft, every solar observation relayed to a ground station, and every photon warming the planet carries a built-in delay: sunlight needs roughly eight minutes and twenty seconds to cross the gap between the Sun and Earth. That interval, pinned down to fractions of a second by NASA and the Jet Propulsion Laboratory, is far more than a textbook curiosity. [...] The delay between the Sun and Earth is not a round number. NASA’s Earth fact sheet records the one-way light time to the Sun as 8.350022 minutes, which converts to about 8 minutes and 21 seconds, and lists this alongside other key Earth parameters. That figure assumes a distance of one astronomical unit,…",
+        "relevance_score": 0.86153823,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "INSUFFICIENT_INFORMATION",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S2": {
+        "applies": false,
+        "stance": "unclear"
+      }
+    },
+    "notes": "Task 4 version of d08: the Wikipedia introductions do not state the claim and every web source scores below 0.70 (right answer, weak evidence). Added after the final review."
+  },
+  {
+    "id": "d03w",
+    "claim": "Several studies have identified associations between social media use and symptoms of depression and anxiety among adolescents.",
+    "truth": "true",
+    "truth_reason": "Many observational studies and reviews report such associations.",
+    "source_counts": {
+      "web": 3,
+      "wikipedia": 0,
+      "fact_check": 0
+    },
+    "evidence_verdict": "INSUFFICIENT_INFORMATION",
+    "evidence_acceptable": [],
+    "source_labels": {},
+    "notes": "Derived from d03: every source scoring 0.70 or more removed; only weak sources remain (right answer, weak evidence). Added after the final review.",
+    "inventory": [
+      {
+        "source_name": "Association Between Social Media Screen Time and… | IORO",
+        "source_type": "web_search",
+        "url": "https://ioro.org/ijepp/article/399387653156/association-between-social-media-screen-time-and-depression-and-anxiety-among-adolescents-a-systematic-review",
+        "snippet": "BibTeX @article{Reuben B Joy2026association, author = {Reuben B Joy}, title = {Association Between Social Media Screen Time and Depression and Anxiety Among Adolescents: A Systematic Review}, journal = {International Journal of Education, Pedagogy and Psychology}, year = {2026}, volume = {1}, number = {2}, pages = {1–20}, doi = {10.64823/ijepp.2601011}, } Social media use by youth is nearly a universal phenomenon. [...] This systematic review therefore synthesizes evidence from fifty empirical studies published between January 2015 and August 2026, examining association between social media screen time and depression and anxiety among adolescents aged 10 to 19 years. [...] 52. Remondi, C.,…",
+        "relevance_score": 0.70161086,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Association Between Social Media Screen Time and Depression and Anxiety Among Adolescents: A Systematic Review | IORO",
+        "source_type": "web_search",
+        "url": "https://ioro.org/ijepp/article/399387653156",
+        "snippet": "This systematic review therefore synthesizes evidence from fifty empirical studies published between January 2015 and August 2026, examining association between social media screen time and depression and anxiety among adolescents aged 10 to 19 years. [...] 20. Barthorpe, A., Winstone, L., Mars, B., & Moran, P. (2020). Is social media screen time really associated with poor adolescent mental health? A time use diary study. Journal of affective disorders, 274, 864–870. 21. Zhu, X., Yang, Y., Wright, H., Speyer, L. G., Allitt, M., Obsuth, I., Errington, P., & Murray, A. L. (2026). The association between social media use and mental health symptoms in middle adolescence: A counterfactual…",
+        "relevance_score": 0.70150864,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Exploring the Relationship Between Social Media Use and Symptoms of Depression and Anxiety Among Children and Adolescents: A Systematic Narrative Review | Semantic Scholar",
+        "source_type": "web_search",
+        "url": "https://www.semanticscholar.org/paper/Exploring-the-Relationship-Between-Social-Media-Use-Saleem-Young/7ad88183b6bc88a2782ee699efbbe9a04efe7190",
+        "snippet": "* Image 1: table 1 table 1 * Image 2: figure 1 figure 1 * Image 3: figure 2 figure 2 Date Range Citation Type Has PDF Author More Filters More Filters Filters Sabina Kubicz-MzabiJustyna Ignarska+7 authorsJulia Osipowska Psychology International Journal of Innovative Technologies… * 2026 [...] This systematic literature review synthesises recent evidence (2015–2025) on the interrelations among social media use, emotion regulation, and social anxiety in adolescents, and examines the extent… Expand * 2 ] * 1 Excerpt Save Mengyuan ZhangLiqiong Gu+4 authorsXin Tian Psychology Frontiers in psychiatry * 2026 [...] Background Adolescents with depressive disorders are at elevated risk for adverse…",
+        "relevance_score": 0.67168593,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ]
+  },
+  {
+    "id": "d05w",
+    "claim": "The World Health Organization declared smallpox eradicated in 1980.",
+    "truth": "true",
+    "truth_reason": "The World Health Assembly declared eradication in May 1980.",
+    "source_counts": {
+      "web": 2,
+      "wikipedia": 0,
+      "fact_check": 0
+    },
+    "evidence_verdict": "INSUFFICIENT_INFORMATION",
+    "evidence_acceptable": [],
+    "source_labels": {},
+    "notes": "Derived from d05: every source scoring 0.70 or more removed; only weak sources remain (right answer, weak evidence). Added after the final review.",
+    "inventory": [
+      {
+        "source_name": "In May 1980, the World Health Organization officially declared that smallpox had been eradicated from human existence — a disease that had killed approximately 300 million people in the twentieth century alone and traced back at least 3,000 years to the smallpox pustules found on the head of the mummy of Pharaoh Ramses V",
+        "source_type": "web_search",
+        "url": "https://spacedaily.com/d-in-may-1980-the-world-health-organization-officially-declared-that-smallpox-had-been-eradicated-from-human-existence-a-disease-that-had-killed-approximately-300-million-people-in-the-twenti",
+        "snippet": "The final ten years of smallpox eradication followed a specific geographic sequence that has, in the subsequent 45 years, been the subject of substantial detailed epidemiological reconstruction. [...] As detailed in the US Centers for Disease Control’s official history of the global smallpox eradication programme, smallpox was eliminated from Brazil (and the rest of South America) in 1971, from Indonesia in 1972, from India (which had been one of the disease’s most substantial reservoirs, with an estimated 60,000 cases per year at the programme’s start) in 1975, from Bangladesh in 1975, and from Ethiopia in 1976. [...] certification of eradication was issued by the Global Commission on 9…",
+        "relevance_score": 0.8692713,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Satish Srivastava on Facebook: \"Smallpox was officially declared eradicated from the world on May 8, 1980, by the 33rd World Health …\"",
+        "source_type": "web_search",
+        "url": "https://www.facebook.com/groups/OneHealthApproachesForCorePublicHealthFunctions/posts/27862287273371321",
+        "snippet": "Smallpox was officially declared eradicated from the world on May 8, 1980, by the 33rd World Health Assembly, making it the only human disease to be completely wiped out. Following a successful 1967 World Health Organization (WHO) campaign, the last natural case occurred in 1977, and vaccination halted globally in 1979. Key Facts on Smallpox Eradication: [...] Final Case: The last naturally occurring case was diagnosed in Somalia in October 1977. Methodology: The WHO used mass vaccination and \"surveillance-containment\" strategies (finding cases and vaccinating contacts) to stop transmission. Only One Reservoir: Smallpox only infected humans, which was critical for its elimination. Why It…",
+        "relevance_score": 0.86083776,
+        "credibility_score": 0.5,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ]
+  }
+]

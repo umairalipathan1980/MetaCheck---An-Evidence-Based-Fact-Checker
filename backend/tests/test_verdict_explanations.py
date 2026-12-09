@@ -37,7 +37,7 @@ def test_failure_justifications_name_the_failure():
         "assessment_failed": "The sources were found, but the AI's assessment of them failed",
         "no_evidence": "No source found evidence about this claim",
         "search_failed": "All evidence searches failed",
-        "assessment_incomplete": "Not all credible sources were assessed",
+        "assessment_incomplete": "Not all sources needed for this verdict method were assessed",
     }
     for outcome, text in texts.items():
         items = [] if outcome in ("no_evidence", "search_failed") else [src("supports", 0.9)] * 2

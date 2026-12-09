@@ -4,9 +4,10 @@ MetaCheck Data Models
 All Pydantic models used throughout the MetaCheck system.
 """
 
+import re
 from datetime import datetime
 from typing import List, Optional, Literal, Dict
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 # ============================================================================
@@ -30,6 +31,14 @@ class Claim(BaseModel):
             "0.8-1.0: health or safety claims, causal claims, statistics, recent or disputed claims. "
             "0.5-0.7: historical facts, attributed statements, comparisons. "
             "0.3-0.4: well-known facts."
+        ),
+    )
+    wikipedia_query: str = Field(
+        default="",
+        description=(
+            "The title of the English Wikipedia article most likely to cover this claim's subject, "
+            "usually 1-4 words, for example 'Resin identification code', 'Food miles' or "
+            "'Remote work'. Name the subject, not the claim's conclusion."
         ),
     )
 
@@ -70,7 +79,8 @@ class MetacognitiveStep(BaseModel):
 class SearchStatus(BaseModel):
     """Status of a search operation - tracks success, failure, or no results"""
     tool: Literal["web_search", "wikipedia", "google_fact_check"]
-    status: Literal["success", "error", "no_api_key", "no_results"]
+    # "disabled": the source is switched off on the Settings page (not a failure)
+    status: Literal["success", "error", "no_api_key", "no_results", "disabled"]
     results_count: int = 0
     error_message: Optional[str] = None
     timestamp: datetime = Field(default_factory=datetime.now)
@@ -166,6 +176,8 @@ class SourceAssessment(BaseModel):
     stance: Literal["supports", "refutes", "neutral", "unclear"]
     stance_reasoning: str  # WHY this stance?
     key_quotes: List[str] = []  # Quotes that influenced stance determination
+    evidence_quality: Literal["strong", "limited", "unreliable", "unknown"] = "unknown"
+    evidence_quality_reasoning: str = ""
 
     # Credibility
     credibility_score: float = Field(ge=0.0, le=1.0)
@@ -254,6 +266,12 @@ class MetacognitiveDetail(BaseModel):
 # VERIFICATION RESULT MODELS
 # ============================================================================
 
+class SourceQuality(BaseModel):
+    """The AI's rating of how far one source's excerpt can be trusted as evidence"""
+    evidence_quality: Literal["strong", "limited", "unreliable", "unknown"] = "unknown"
+    reasoning: str = ""
+
+
 class VerificationResult(BaseModel):
     """Result of verifying a single claim - Enhanced with full metacognitive detail"""
     claim: str
@@ -266,6 +284,19 @@ class VerificationResult(BaseModel):
 
     # Enhanced metacognitive details for educational transparency
     metacognitive_detail: Optional[MetacognitiveDetail] = None
+
+    # Model verdict methods: "accepted", or the check the AI's
+    # proposed verdict failed (the rule's verdict was used). None for the rule.
+    verdict_check: Optional[str] = None
+    verdict_method: Optional[str] = None
+    proposed_verdict: Optional[str] = None
+    decisive_source_ids: List[str] = []
+    verification_seconds: Optional[float] = None
+    # Evidence-guided method: inconsistencies that lowered the confidence of an
+    # accepted verdict, as readable sentences (empty when there were none)
+    verdict_notes: List[str] = []
+    # The AI's quality rating of each assessed source, by source_id (every mode)
+    source_quality: Dict[str, SourceQuality] = {}
 
 
 class FinalAssessment(BaseModel):
@@ -290,9 +321,9 @@ class OrchestratorOutput(BaseModel):
 # ============================================================================
 # MODEL-FACING OUTPUT (what the orchestrator returns)
 # ============================================================================
-# These carry no links, snippets, scores, verdict or confidence. The model
-# judges sources by ID; the code builds the public objects above from the
-# claim's evidence record.
+# These carry no links, snippets or source credibility scores. The model judges
+# sources and proposes a verdict by ID; code builds the public source objects
+# above from the claim's evidence record and checks the proposal.
 
 class SourceJudgment(BaseModel):
     """The model's judgment of one source, referenced by its source_id"""
@@ -305,6 +336,8 @@ class SourceJudgment(BaseModel):
     stance_reasoning: str = ""
     key_quotes: List[str] = []  # Exact quotes from the source's snippet
     reject_reason: str = ""  # Why it does not address the claim, if it doesn't
+    evidence_quality: Literal["strong", "limited", "unreliable", "unknown"] = "unknown"
+    evidence_quality_reasoning: str = ""  # Authority, methods, directness and evidentiary limits
 
 
 class ReasoningStep(BaseModel):
@@ -313,14 +346,67 @@ class ReasoningStep(BaseModel):
     reasoning: str
 
 
+class SupersededSource(BaseModel):
+    """A source whose result another received source shows was withdrawn or corrected"""
+    source_id: str
+    corrected_by: str  # source_id of the source reporting the correction or later result
+
+
+class SourceConsideration(BaseModel):
+    """Why applicable opposing evidence does not settle the overall conclusion."""
+    source_id: str
+    reason: str = Field(min_length=1, max_length=400)
+
+
+# Longest model-written verdict reason kept: two whole sentences, at most this many
+# characters (a finding and its limitation usually take 250-400)
+VERDICT_REASON_MAX = 450
+_SENTENCE = re.compile(r"(?<=[.!?])\s+")
+
+
 class ClaimAssessment(BaseModel):
-    """Orchestrator output: one judgment per source plus stated limitations"""
+    """Orchestrator output: one judgment per source plus stated limitations.
+
+    The proposal fields are filled only when the verdict method is
+    a model verdict method; code checks the proposal before it is used.
+    """
     judgments: List[SourceJudgment]
     search_strategy_summary: str = ""
     ai_uncertainties: List[str] = []
     assumptions_made: List[str] = []
     potential_weaknesses: List[str] = []
     reasoning_steps: List[ReasoningStep] = []
+    proposed_verdict: Optional[Literal["SUPPORTED", "REFUTED", "INSUFFICIENT_INFORMATION", "CONFLICTING_EVIDENCE"]] = None
+    cited_source_ids: List[str] = []
+    superseded_sources: List[SupersededSource] = []
+    verdict_reasoning: str = ""
+    proposed_confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    opposing_sources_considered: List[SourceConsideration] = []
+    insufficiency_source_ids: List[str] = []
+    insufficiency_reason: str = ""
+
+    @field_validator("verdict_reasoning")
+    @classmethod
+    def _cap_reason(cls, text: str) -> str:
+        """Keep up to two whole sentences within VERDICT_REASON_MAX characters (never rejected).
+
+        A second sentence that does not fit is dropped rather than cut off; only a
+        first sentence longer than the cap is shortened, ending in "…".
+        """
+        sentences = _SENTENCE.split(" ".join((text or "").split()))[:2]
+        kept = sentences[0]
+        if len(kept) > VERDICT_REASON_MAX:
+            return kept[:VERDICT_REASON_MAX].rsplit(" ", 1)[0].rstrip() + "…"
+        if len(sentences) > 1 and len(kept) + 1 + len(sentences[1]) <= VERDICT_REASON_MAX:
+            kept += " " + sentences[1]
+        return kept
+
+
+class VerdictAssessment(ClaimAssessment):
+    """Model-led output must contain an explicit, non-null decision and confidence."""
+    proposed_verdict: Literal["SUPPORTED", "REFUTED", "INSUFFICIENT_INFORMATION", "CONFLICTING_EVIDENCE"]
+    proposed_confidence: float = Field(ge=0.0, le=1.0)
+    verdict_reasoning: str = Field(min_length=1)
 
 
 class ComparisonAnalysis(BaseModel):

@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Dict, List
 
 from app.core import tools, workflow
+from app.core.domain import classify_web_source
 from app.core.models import ClaimAssessment, Evidence, SearchStatus
 
 _current_claim: contextvars.ContextVar[str] = contextvars.ContextVar("replay_claim", default="")
@@ -28,17 +29,39 @@ def load_fixture(path) -> List[dict]:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def rescored(e: dict) -> Evidence:
+    """A saved source, with a web source re-scored by the current domain list."""
+    item = Evidence(**e)
+    if item.source_type == "web_search":
+        score = classify_web_source(item.url, item.source_name, item.snippet)["credibility_score"]
+        item = item.model_copy(update={"credibility_score": score})
+    return item
+
+
 def _fake_search(by_claim: Dict[str, List[dict]], source_type: str):
     async def search(*_, **__):
-        items = [Evidence(**e) for e in by_claim.get(_current_claim.get(), []) if e["source_type"] == source_type]
+        items = [rescored(e) for e in by_claim.get(_current_claim.get(), []) if e["source_type"] == source_type]
         status = "success" if items else "no_results"
         return items, SearchStatus(tool=_TOOLS[source_type], status=status, results_count=len(items))
     return search
 
 
 async def replay(fixture: List[dict], mode: str, repeats: int) -> List[dict]:
-    """Verify every fixture claim `repeats` times; one row per claim and repeat."""
-    by_claim = {item["claim"]: item["inventory"] for item in fixture}
+    """Verify every fixture item `repeats` times; one row per item and repeat.
+
+    The workflow identifies a claim by its text, so items that share a claim
+    text (e.g. a weak-evidence copy) run in separate passes, each with its own
+    sources. Rows carry the item's id when it has one.
+    """
+    passes: List[Dict[str, dict]] = []
+    batch_limit = int(workflow.load_tool_settings()["verification_scope"][mode]["max_claims_to_verify_per_run"])
+    for item in fixture:
+        free = next((p for p in passes if item["claim"] not in p and len(p) < batch_limit), None)
+        if free is None:
+            free = {}
+            passes.append(free)
+        free[item["claim"]] = item
+    by_claim: Dict[str, List[dict]] = {}  # the current pass's sources, read by the fake searches
     patched = [
         (tools.tavily_client, "search_async", "web_search"),
         (tools.wikipedia_client, "search_for_claim_async", "wikipedia"),
@@ -51,17 +74,29 @@ async def replay(fixture: List[dict], mode: str, repeats: int) -> List[dict]:
     async def run(agent, prompt, context=None, **kw):
         _current_claim.set(context.claim)
         start = time.time()
-        result = await runner(agent, prompt, context=context, **kw)
-        output = getattr(result, "final_output", None)
-        usage = getattr(getattr(result, "context_wrapper", None), "usage", None)
-        captured[context.claim] = {
-            "seconds": round(time.time() - start, 1),
-            "output_tokens": getattr(usage, "output_tokens", None),
-            "judgments": {j.source_id: (j.applies_to_claim, j.stance) for j in output.judgments}
-            if isinstance(output, ClaimAssessment) else {},
-            "record": {e.url: e.snippet for e in context.inventory},
-        }
-        return result
+        result = None
+        error = None
+        try:
+            result = await runner(agent, prompt, context=context, **kw)
+            return result
+        except Exception as exc:
+            error = type(exc).__name__
+            raise
+        finally:
+            output = getattr(result, "final_output", None)
+            usage = getattr(getattr(result, "context_wrapper", None), "usage", None)
+            assessed = isinstance(output, ClaimAssessment)
+            captured[context.claim] = {
+                "seconds": round(time.time() - start, 1),
+                "output_tokens": getattr(usage, "output_tokens", None) or 0,
+                "model_runs": 1,
+                "assessment_error": error,
+                "judgments": {j.source_id: (j.applies_to_claim, j.stance) for j in output.judgments} if assessed else {},
+                "record": {e.url: e.snippet for e in context.inventory},
+                "proposed": output.proposed_verdict if assessed else None,
+                "proposed_cited": list(output.cited_source_ids) if assessed else [],
+                "assessment": output.model_dump(mode="json") if assessed else None,
+            }
 
     rows = []
     try:
@@ -69,12 +104,26 @@ async def replay(fixture: List[dict], mode: str, repeats: int) -> List[dict]:
             setattr(obj, name, _fake_search(by_claim, source_type))
         workflow.Runner.run = run
         for repeat in range(repeats):
-            captured.clear()
-            result = await workflow.verify_claims("replay", mode=mode, selected_claim_texts=list(by_claim))
-            verdicts = {cr.claim: cr.verdict for cr in result.claim_results}
-            for claim in by_claim:
-                rows.append({"claim": claim, "mode": mode, "repeat": repeat,
-                             "verdict": verdicts.get(claim), **captured.get(claim, {})})
+            for items in passes:
+                by_claim.clear()
+                by_claim.update({claim: item["inventory"] for claim, item in items.items()})
+                captured.clear()
+                result = await workflow.verify_claims("replay", mode=mode, selected_claim_texts=list(items))
+                results = {cr.claim: cr for cr in result.claim_results}
+                for claim, item in items.items():
+                    cr = results.get(claim)
+                    row = {"claim": claim, "mode": mode, "repeat": repeat,
+                           "verdict": cr.verdict if cr else None, **captured.get(claim, {})}
+                    if "id" in item:
+                        row["id"] = item["id"]
+                    row["check"] = cr.verdict_check if cr else None
+                    row["model_seconds"] = row.get("seconds")
+                    row["seconds"] = getattr(cr, "verification_seconds", None) or row.get("seconds")
+                    row["result"] = cr.model_dump(mode="json") if cr else None
+                    # The model's citations count only when its verdict was the one used
+                    row.pop("proposed_cited", None)
+                    row["cited"] = list(cr.decisive_source_ids) if cr and row["check"] == "accepted" else []
+                    rows.append(row)
     finally:
         workflow.Runner.run = runner
         for obj, name, original in originals:
@@ -87,7 +136,7 @@ def agreement(rows_a: List[dict], rows_b: List[dict]) -> float:
     same = total = 0
     for a in rows_a:
         for b in rows_b:
-            if a is b or a["claim"] != b["claim"]:
+            if a is b or (a.get("id"), a["claim"]) != (b.get("id"), b["claim"]):
                 continue
             ja, jb = a.get("judgments", {}), b.get("judgments", {})
             for sid in set(ja) & set(jb):

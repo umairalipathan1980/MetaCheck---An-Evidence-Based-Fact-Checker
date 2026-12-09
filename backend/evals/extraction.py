@@ -9,8 +9,9 @@ Fixture format (JSON list), one item per text:
      "expected":  [{"id", "keys": [...], "must": [...]}],  # must be extracted
      "forbidden": [{"id", "keys": [...]}],                 # must not be extracted
      "optional":  [{"id", "keys": [...]}]}                 # either is acceptable
-A claim matches an entry when every key matches; a key may list alternatives
-separated by "|". "must" lists qualifiers the claim has to keep.
+A claim matches an entry when every key matches and no "not" key does; a key
+may list alternatives separated by "|". "must" lists qualifiers the claim has
+to keep.
 
 Usage, from backend/:
     python -m evals.extraction evals/fixtures/extraction-dev.json --runs 5 --limit 3
@@ -42,7 +43,9 @@ def _has(text: str, group: str) -> bool:
 
 
 def _matches(text: str, entry: dict) -> bool:
-    return all(_has(text, key) for key in entry["keys"])
+    """Every key present and no "not" key (which tells a resolved reference apart from its referent)."""
+    return (all(_has(text, key) for key in entry["keys"])
+            and not any(_has(text, key) for key in entry.get("not", [])))
 
 
 def _words(text: str) -> List[str]:

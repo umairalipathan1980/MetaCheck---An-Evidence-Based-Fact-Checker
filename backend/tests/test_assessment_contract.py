@@ -163,6 +163,10 @@ def test_missing_credible_ignores_weak_sources():
 
 @pytest.fixture
 def run_with(monkeypatch):
+    import copy
+    settings = copy.deepcopy(workflow.load_tool_settings())
+    settings["performance_cost_controls"]["verdict_method"] = "rule"
+    monkeypatch.setattr(workflow, "load_tool_settings", lambda: settings)
     def run(inventory, judgments, mode="basic", claim="claim"):
         calls = []
 
@@ -231,3 +235,40 @@ def test_applicability_instruction_is_direction_neutral():
     applies_line = next(line for line in text.splitlines() if "applies_to_claim:" in line)
     assert "same direction" not in applies_line and "opposite" not in applies_line
     assert "whether it confirms or contradicts the claim" in applies_line
+
+
+def _instructions():
+    from app.core.agents import orchestrator
+
+    return " ".join(orchestrator.instructions.split())
+
+
+def test_refutes_only_when_the_source_says_false_or_incompatible():
+    text = _instructions()
+    assert '"refutes" only when the source states that the claim is false, or states something incompatible with it' in text
+    assert "only fails to establish the claim" in text
+    assert "is \"unclear\", not \"refutes\"" in text
+
+
+def test_superseded_results_rules():
+    text = _instructions()
+    assert "later withdrawn, corrected or disproved" in text
+    assert "can refute a present-tense claim that repeats the withdrawn result" in text
+    assert "claim about the history" in text
+
+
+def test_different_outcome_or_population_does_not_apply():
+    text = _instructions()
+    assert "different outcome, population or period" in text
+
+
+def test_orchestrator_prompt_contains_no_verdict_set_claims():
+    import json
+
+    fixtures = Path(__file__).resolve().parents[1] / "evals" / "fixtures"
+    text = _instructions().casefold()
+    for name in ("verdict-dev.json", "verdict-check.json"):
+        for item in json.loads((fixtures / name).read_text(encoding="utf-8")):
+            words = item["claim"].casefold().rstrip(".").split()
+            for start in range(max(1, len(words) - 5)):
+                assert " ".join(words[start:start + 6]) not in text, (item["id"], words[start:start + 6])

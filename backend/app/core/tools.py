@@ -8,8 +8,8 @@ Evidence bundles carry the success/failure status of each search.
 import asyncio
 from agents import RunContextWrapper, function_tool
 
-from app.core.clients import google_fact_check_client, wikipedia_client, tavily_client
-from app.core.evidence import ClaimRunContext
+from app.core.clients import google_fact_check_client, query_with_topic, wikipedia_client, tavily_client
+from app.core.evidence import ClaimRunContext, combined_status
 from app.core.models import SearchStatus, EvidenceBundle, SearchStatusSummary
 
 
@@ -121,7 +121,13 @@ async def wiki_fact_evidence_tool(claim: str) -> EvidenceBundle:
 # COMPREHENSIVE EVIDENCE TOOL (Tavily + Wikipedia + Fact Check)
 # ============================================================================
 
-@function_tool
+def _evidence_search_available(ctx, _agent):
+    record = ctx.context
+    return not (isinstance(record, ClaimRunContext) and record.limit_initial_search
+                and record.initial_search_started)
+
+
+@function_tool(is_enabled=_evidence_search_available)
 async def comprehensive_evidence_tool(
     ctx: RunContextWrapper[ClaimRunContext], claim: str, mode: str = "basic"
 ) -> EvidenceBundle:
@@ -149,16 +155,27 @@ async def comprehensive_evidence_tool(
 
     # The claim's run context, not the model, owns the evidence
     record = ctx.context if isinstance(ctx.context, ClaimRunContext) else ClaimRunContext(claim=claim)
+    if record.limit_initial_search and record.initial_search_started:
+        return EvidenceBundle(evidence=list(record.inventory), search_status=combined_status(record))
+    record.initial_search_started = True
+    # Web and fact-check search need the text's topic when the claim does not name it;
+    # Wikipedia has the article title suggested at extraction
+    query = query_with_topic(claim, record.topic)
 
     # Each provider runs on its own: an error in one becomes that provider's
     # "error" status and never discards another provider's results.
+    # A source switched off on the Settings page is not searched and reports "disabled".
+    if mode_settings.get("wikipedia_enabled", True):
+        wiki_search = wikipedia_client.search_for_claim_async(
+            claim, max_results=max_wiki, topic=record.wikipedia_query)
+    else:
+        wiki_search = _disabled("wikipedia")
     tasks = [
         asyncio.ensure_future(_isolated("web_search", tavily_client.search_async(
-            claim, max_results=max_web, search_depth=tavily_depth))),
-        asyncio.ensure_future(_isolated("wikipedia", wikipedia_client.search_for_claim_async(
-            claim, max_results=max_wiki))),
+            query, max_results=max_web, search_depth=tavily_depth))),
+        asyncio.ensure_future(_isolated("wikipedia", wiki_search)),
         asyncio.ensure_future(_isolated("google_fact_check", google_fact_check_client.search_fact_checks_async(
-            claim, max_results=max_fact))),
+            query, max_results=max_fact))),
     ]
     try:
         results = await asyncio.gather(*tasks)
@@ -172,6 +189,10 @@ async def comprehensive_evidence_tool(
 
 
 _PROVIDERS = ("web_search", "wikipedia", "google_fact_check")
+
+
+async def _disabled(tool: str):
+    return [], SearchStatus(tool=tool, status="disabled", results_count=0)
 
 
 async def _isolated(tool: str, search):

@@ -15,6 +15,7 @@ from typing import Dict, List, Optional, Tuple
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
 from app.core.domain import classify_web_source, is_wikipedia_url
+from app.core.publication import same_work
 from app.core.models import (
     DomainClassification,
     Evidence,
@@ -29,7 +30,7 @@ from app.core.models import (
 TOOL_PRIORITY = {"fact_check": 0, "wikipedia": 1, "web_search": 2}
 PROVIDERS = ("web_search", "wikipedia", "google_fact_check")
 # Worst first: how a provider's statuses combine across a claim's tool calls.
-STATUS_ORDER = ("error", "no_api_key", "success", "no_results")
+STATUS_ORDER = ("error", "no_api_key", "success", "no_results", "disabled")
 
 
 def dedupe_key(url: str) -> str:
@@ -75,6 +76,12 @@ class ClaimRunContext:
     inventory: List[Evidence] = field(default_factory=list)
     statuses: List[SearchStatusSummary] = field(default_factory=list)
     outcome: str = "complete"
+    # Wikipedia article title suggested at extraction; empty when not known
+    wikipedia_query: str = ""
+    # Title of the text the claim comes from; empty when the text has none
+    topic: str = ""
+    limit_initial_search: bool = False
+    initial_search_started: bool = False
 
     def add_results(
         self,
@@ -144,7 +151,8 @@ def outcome_for(ctx: ClaimRunContext, error: Optional[BaseException], timed_out:
     if ctx.inventory:
         return "complete"
     statuses = combined_status(ctx)
-    if all(getattr(statuses, p).status in ("error", "no_api_key") for p in PROVIDERS):
+    searched = [getattr(statuses, p).status for p in PROVIDERS if getattr(statuses, p).status != "disabled"]
+    if searched and all(s in ("error", "no_api_key") for s in searched):
         return "search_failed"
     return "no_evidence"
 
@@ -162,15 +170,16 @@ _FIXED_CREDIBILITY_REASONS = {
 
 
 def attach_judgments(
-    inventory: List[Evidence], judgments: List[SourceJudgment]
+    inventory: List[Evidence], judgments: List[SourceJudgment], *, trust_fact_check_interpretation: bool = False,
 ) -> Dict[str, SourceJudgment]:
     """Key the model's judgments by source ID.
 
     Unknown IDs are dropped and the first judgment per ID wins. A fact-check's
     rating describes the assertion the fact-checker reviewed, which may be the
     opposite of the claim. It counts only when the model's own stance toward
-    the claim agrees with the rating; otherwise (opposite, neutral or unclear)
-    the fact-check is "unclear" and does not count.
+    the claim agrees with the rating in the legacy methods; otherwise the
+    fact-check is "unclear". Guided mode trusts the model's interpretation of
+    the reviewed statement's polarity, including negation, and checks its citations.
     """
     by_id = {e.source_id: e for e in inventory if e.source_id}
     judged: Dict[str, SourceJudgment] = {}
@@ -178,7 +187,7 @@ def attach_judgments(
         source = by_id.get(judgment.source_id)
         if source is None or judgment.source_id in judged:
             continue
-        if source.source_type == "fact_check":
+        if source.source_type == "fact_check" and not trust_fact_check_interpretation:
             rating = source.stance or "unclear"
             agrees = rating in ("supports", "refutes") and judgment.stance == rating
             judgment = judgment.model_copy(update={"stance": rating if agrees else "unclear"})
@@ -207,7 +216,7 @@ def _assessment(source: Evidence, judgment: SourceJudgment, stance: str) -> Sour
     classification = None
     credibility_reason = _FIXED_CREDIBILITY_REASONS.get(source.source_type, "")
     if source.source_type == "web_search":
-        found = classify_web_source(source.url)
+        found = classify_web_source(source.url, source.source_name, source.snippet)
         classification = DomainClassification(**found)
         credibility_reason = found["reasoning"]
     return SourceAssessment(
@@ -223,6 +232,8 @@ def _assessment(source: Evidence, judgment: SourceJudgment, stance: str) -> Sour
         stance=stance,
         stance_reasoning=judgment.stance_reasoning,
         key_quotes=verified_quotes(judgment.key_quotes, source.snippet),
+        evidence_quality=judgment.evidence_quality,
+        evidence_quality_reasoning=judgment.evidence_quality_reasoning,
         credibility_score=source.credibility_score,
         credibility_reasoning=credibility_reason,
         snippet=source.snippet,
@@ -291,8 +302,9 @@ def _id_number(source_id: str) -> int:
 def origin_groups(evidence: List[Evidence], judged: Dict[str, SourceJudgment]) -> Dict[str, str]:
     """Map each source ID to the root ID of its origin group.
 
-    Sources are grouped when they repeat the same text or come from the same
-    page; both rules are deterministic. Only sources with the same stance are
+    Sources are grouped when they repeat the same text, come from the same
+    page, or present the same publication (app.core.publication); all three
+    rules are deterministic. Only sources with the same stance are
     ever grouped, so grouping can lower a side's count but never remove the
     other side. The root is the group's lowest ID.
     """
@@ -317,6 +329,6 @@ def origin_groups(evidence: List[Evidence], judged: Dict[str, SourceJudgment]) -
     sources = [e for e in evidence if e.source_id]
     for a, b in combinations(sources, 2):
         same_page = bool(a.url.strip() and b.url.strip()) and page_key(a) == page_key(b)
-        if same_page or _same_text(a.snippet, b.snippet):
+        if same_page or same_work(a, b) or _same_text(a.snippet, b.snippet):
             union(a.source_id, b.source_id)
     return {sid: find(sid) for sid in parent}

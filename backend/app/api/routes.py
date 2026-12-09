@@ -16,10 +16,18 @@ from app.services.metacheck_service import (
     FinalAssessment,
     run_claim_extraction,
     run_verification,
+    unchecked_sentences,
 )
 from app.services.comparison_service import run_comparison_analysis
 from app.core.constants import MAX_TEXT_LENGTH
-from app.core.tool_settings import REASONING_LEVELS, load_tool_settings, save_tool_settings
+from app.core.tool_settings import (
+    DEFAULT_VERDICT_METHOD,
+    MAX_SOURCE_RESULTS,
+    REASONING_LEVELS,
+    VERDICT_METHODS,
+    load_tool_settings,
+    save_tool_settings,
+)
 
 router = APIRouter(prefix="/api", tags=["metacheck"])
 
@@ -44,6 +52,10 @@ class VerifyRequest(BaseModel):
         None,
         description="Optional list of pre-extracted claim texts selected for verification."
     )
+    wikipedia_queries: Optional[dict[str, str]] = Field(
+        None,
+        description="Optional Wikipedia article title for each selected claim text, as returned by /extract."
+    )
 
 
 class StudentClaim(BaseModel):
@@ -65,9 +77,10 @@ class CompareRequest(BaseModel):
 class ModeSettingsPayload(BaseModel):
     max_claims_to_verify_per_run: int = Field(..., ge=1, le=5)
     max_claims_to_extract: int = Field(..., ge=1, le=10)
-    max_web_sources: int = Field(..., ge=1, le=5)
-    max_wikipedia_sources: int = Field(..., ge=1, le=5)
-    max_fact_check_sources: int = Field(..., ge=1, le=5)
+    max_web_sources: int = Field(..., ge=1, le=MAX_SOURCE_RESULTS)
+    max_wikipedia_sources: int = Field(..., ge=1, le=MAX_SOURCE_RESULTS)
+    max_fact_check_sources: int = Field(..., ge=1, le=MAX_SOURCE_RESULTS)
+    wikipedia_enabled: bool = True
     low_priority_max: float = Field(0.5, ge=0.0, le=1.0)
 
 
@@ -76,6 +89,7 @@ class PerformanceSettingsPayload(BaseModel):
     reasoning_level: Literal["low", "medium", "high"] = "medium"
     per_claim_timeout_seconds: float = Field(..., gt=0)
     tavily_search_depth: str = Field(..., pattern="^(basic|advanced)$")
+    verdict_method: Optional[Literal["model_guided", "model_checked", "rule"]] = None
 
 
 class ToolSettingsUpdateRequest(BaseModel):
@@ -96,7 +110,7 @@ async def get_domain_config() -> dict[str, Any]:
     if not path.exists():
         raise HTTPException(status_code=500, detail="Domain config not found")
     try:
-        with path.open("r") as f:
+        with path.open("r", encoding="utf-8") as f:
             return json.load(f)
     except Exception as exc:  # pragma: no cover
         raise HTTPException(status_code=500, detail=f"Failed to load domain config: {exc}") from exc
@@ -114,14 +128,16 @@ async def get_tool_settings_config(settings=Depends(get_settings)) -> dict[str, 
     model_choice = perf.get("model_choice", settings.open_ai_model)
     tavily_search_depth = perf.get("tavily_search_depth", "basic")
     reasoning_level = perf.get("reasoning_level", "medium")
+    verdict_method = perf.get("verdict_method", DEFAULT_VERDICT_METHOD)
 
     return {
         "ranges": {
             "max_claims_to_verify_per_run": "1-5",
             "max_claims_to_extract": "1-10",
-            "max_sources": "1-5",
+            "max_sources": f"1-{MAX_SOURCE_RESULTS}",
             "low_priority_max": "0.0-1.0",
             "tavily_search_depth_options": ["basic", "advanced"],
+            "verdict_method_options": list(VERDICT_METHODS),
         },
         "basic": {
             "max_claims_to_verify_per_run": int(basic.get("max_claims_to_verify_per_run", 5)),
@@ -129,6 +145,7 @@ async def get_tool_settings_config(settings=Depends(get_settings)) -> dict[str, 
             "max_web_sources": int(basic.get("max_web_sources", 5)),
             "max_wikipedia_sources": int(basic.get("max_wikipedia_sources", 3)),
             "max_fact_check_sources": int(basic.get("max_fact_check_sources", 3)),
+            "wikipedia_enabled": bool(basic.get("wikipedia_enabled", True)),
             "low_priority_max": float(basic.get("low_priority_max", LOW_PRIORITY_MAX)),
             "model_choice_current": model_choice,
             "model_choices": allowed_models,
@@ -136,6 +153,7 @@ async def get_tool_settings_config(settings=Depends(get_settings)) -> dict[str, 
             "reasoning_levels": REASONING_LEVELS,
             "per_claim_timeout_seconds": timeout_seconds,
             "tavily_search_depth": tavily_search_depth,
+            "verdict_method": verdict_method,
         },
         "comprehensive": {
             "max_claims_to_verify_per_run": int(comprehensive.get("max_claims_to_verify_per_run", 5)),
@@ -143,6 +161,7 @@ async def get_tool_settings_config(settings=Depends(get_settings)) -> dict[str, 
             "max_web_sources": int(comprehensive.get("max_web_sources", 5)),
             "max_wikipedia_sources": int(comprehensive.get("max_wikipedia_sources", 3)),
             "max_fact_check_sources": int(comprehensive.get("max_fact_check_sources", 3)),
+            "wikipedia_enabled": bool(comprehensive.get("wikipedia_enabled", True)),
             "low_priority_max": float(comprehensive.get("low_priority_max", LOW_PRIORITY_MAX)),
             "model_choice_current": model_choice,
             "model_choices": allowed_models,
@@ -150,6 +169,7 @@ async def get_tool_settings_config(settings=Depends(get_settings)) -> dict[str, 
             "reasoning_levels": REASONING_LEVELS,
             "per_claim_timeout_seconds": timeout_seconds,
             "tavily_search_depth": tavily_search_depth,
+            "verdict_method": verdict_method,
         },
     }
 
@@ -192,6 +212,8 @@ async def update_tool_settings_config(
             "tavily_search_depth": request.performance_cost_controls.tavily_search_depth,
         },
     }
+    if request.performance_cost_controls.verdict_method is not None:
+        payload["performance_cost_controls"]["verdict_method"] = request.performance_cost_controls.verdict_method
     print(f"[SAVE] Payload to save: {json.dumps(payload, indent=2)}")
     try:
         saved = save_tool_settings(payload)
@@ -299,7 +321,10 @@ async def extract_claims_api(
         low_priority_max = float(mode_settings.get("low_priority_max", LOW_PRIORITY_MAX))
 
         return {
-            "claims": [{"text": c.text, "worthiness_score": c.worthiness_score} for c in claim_list.claims],
+            "claims": [{"text": c.text, "worthiness_score": c.worthiness_score,
+                        "wikipedia_query": c.wikipedia_query} for c in claim_list.claims],
+            # Sentences no claim came from (forecasts, opinions, ...), shown to the user as not checked
+            "skipped": [{"text": s} for s in unchecked_sentences(text, claim_list.claims)],
             "total_extracted": len(claim_list.claims),
             "max_verifiable": max_claims,
             "low_priority_max": low_priority_max,
@@ -375,6 +400,7 @@ async def verify_claims_api(
             mode=request.mode,
             selected_claim_indices=request.selected_claim_indices,
             selected_claim_texts=request.selected_claim_texts,
+            wikipedia_queries=request.wikipedia_queries,
         )
     except HTTPException:
         raise

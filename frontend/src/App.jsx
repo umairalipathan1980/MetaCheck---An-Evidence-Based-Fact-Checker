@@ -97,12 +97,20 @@ function AppContent() {
   const handleVerifySelected = async (selectedIndices, selectedClaimTexts = []) => {
     if (!text.trim() || !selectedIndices.length) return
 
+    // The Wikipedia article title suggested for each claim at extraction
+    const wikipediaQueries = Object.fromEntries(
+      (extractedClaims?.claims || [])
+        .filter((claim) => claim.wikipedia_query && selectedClaimTexts.includes(claim.text))
+        .map((claim) => [claim.text, claim.wikipedia_query])
+    )
+
     // Step 2: Verify selected claims
     await runVerify({
       text,
       mode,
       selected_claim_indices: selectedIndices,
       selected_claim_texts: selectedClaimTexts,
+      wikipedia_queries: wikipediaQueries,
     })
   }
 
@@ -382,7 +390,8 @@ function AppContent() {
                   )}
                 </Card>
 
-                {extractionStatus === 'success' && extractedClaims && extractedClaims.total_extracted > 0 && (
+                {extractionStatus === 'success' && extractedClaims &&
+                  (extractedClaims.total_extracted > 0 || extractedClaims.skipped?.length > 0) && (
                   <ClaimPreview
                     extractedData={extractedClaims}
                     onVerifySelected={handleVerifySelected}

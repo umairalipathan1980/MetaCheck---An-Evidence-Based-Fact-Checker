@@ -726,11 +726,11 @@ function SourcesTab({ categories }) {
                 <p className="font-semibold text-blue-900 text-sm mb-1.5">Credibility scoring:</p>
                 <div className="bg-white rounded p-3 text-sm text-blue-900">
                   <p className="leading-relaxed mb-2">
-                    Web sources receive <strong>variable credibility scores (0.50 - 0.85)</strong> based on domain classification.
-                    MetaCheck analyzes the URL domain to determine the source type and assigns credibility accordingly.
+                    Web sources receive <strong>variable credibility scores</strong> based on the site they come from.
+                    MetaCheck matches the address against its domain categories and assigns that category&apos;s score.
                   </p>
                   <p className="text-xs text-blue-800">
-                    See the <strong>Domain Categories</strong> section below for specific domain credibility ratings.
+                    See <strong>Domain Categories and Credibility</strong> below for every category and its current score.
                   </p>
                 </div>
               </div>
@@ -754,8 +754,12 @@ function SourcesTab({ categories }) {
               </div>
 
               <div className="bg-blue-100 rounded p-3 text-sm">
-                <p className="font-semibold text-blue-900 mb-1">Typical Results Per Mode:</p>
-                <p className="text-blue-900 text-xs">• Basic: 3 results • Comprehensive: 5 results</p>
+                <p className="font-semibold text-blue-900 mb-1">Results Per Claim:</p>
+                <p className="text-blue-900 text-xs">
+                  Up to 5 in both modes by default. Set from 1 to 10 per mode on the Settings page. Twice as many
+                  results are requested, so that copies of one text (the same article on several sites or language
+                  versions of a site) can be replaced by other results; each text is used once.
+                </p>
               </div>
             </div>
           </div>
@@ -820,8 +824,25 @@ function SourcesTab({ categories }) {
               </div>
 
               <div className="bg-indigo-100 rounded p-3 text-sm">
-                <p className="font-semibold text-indigo-900 mb-1">Typical Results Per Mode:</p>
-                <p className="text-indigo-900 text-xs">• Basic: 2 results • Comprehensive: 3 results</p>
+                <p className="font-semibold text-indigo-900 mb-1">Results Per Claim:</p>
+                <p className="text-indigo-900 text-xs">
+                  Up to 3 articles in both modes by default. Set from 1 to 10 per mode on the Settings page, where
+                  Wikipedia search can also be switched off for each mode. Switched off, it is not searched and its
+                  status is &quot;disabled&quot;; Wikipedia pages found by the web search are still used.
+                </p>
+              </div>
+
+              <div className="bg-indigo-100 rounded p-3 text-sm">
+                <p className="font-semibold text-indigo-900 mb-1">Which Articles Are Used:</p>
+                <p className="text-indigo-900 text-xs leading-relaxed">
+                  When claims are extracted, the AI also suggests the Wikipedia article most likely to cover each
+                  claim&apos;s subject (for example &quot;Resin identification code&quot;). Wikipedia is searched for that
+                  title and for the claim&apos;s key words. The suggested article (or Wikipedia&apos;s top result for
+                  it, which follows redirects) comes first; any other page is kept only when its title and short
+                  description share at least two different words with the claim, and pages sharing more words rank
+                  higher. Pages that are not about the claim are not used, even if that leaves fewer articles than the
+                  limit. No extra AI call is made.
+                </p>
               </div>
             </div>
           </div>
@@ -885,8 +906,10 @@ function SourcesTab({ categories }) {
               </div>
 
               <div className="bg-purple-100 rounded p-3 text-sm">
-                <p className="font-semibold text-purple-900 mb-1">Typical Results Per Mode:</p>
-                <p className="text-purple-900 text-xs">• Basic: 2 results • Comprehensive: 3 results</p>
+                <p className="font-semibold text-purple-900 mb-1">Results Per Claim:</p>
+                <p className="text-purple-900 text-xs">
+                  Up to 3 in both modes by default. Set from 1 to 10 per mode on the Settings page.
+                </p>
                 <p className="text-purple-800 text-xs mt-1">Note: Many claims return zero results (not previously fact-checked)</p>
               </div>
             </div>
@@ -894,336 +917,134 @@ function SourcesTab({ categories }) {
         </div>
       </CollapsibleSection>
 
-      <CollapsibleSection title="How Sources Are Weighted in Verdicts">
+      <CollapsibleSection title="How Sources Lead to a Verdict">
         <p className="leading-relaxed">
-          MetaCheck doesn't simply count sources or take a majority vote. Instead, it uses <strong>credibility-weighted
-          evidence synthesis</strong>, similar to how professional fact-checkers work.
+          MetaCheck does not take a vote or add up scores. For every source, the AI records whether it applies to the
+          claim as worded, which side it takes, how trustworthy its evidence is, and a passage copied from the source
+          that shows its stance. How the verdict is then decided depends on the <strong>verdict method</strong> chosen
+          on the Settings page.
         </p>
 
-        <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
-          <div>
-            <p className="font-semibold text-slate-900 mb-2">The Weighting Process:</p>
-            <ol className="ml-4 space-y-2 text-sm">
-              <li className="leading-relaxed">
-                <strong>1. Evidence Collection:</strong> All three sources search simultaneously and return results with snippets
-              </li>
-              <li className="leading-relaxed">
-                <strong>2. Credibility Assignment:</strong> Each piece of evidence gets a credibility score (0.50-0.95)
-                based on source type and domain
-              </li>
-              <li className="leading-relaxed">
-                <strong>3. Stance Determination:</strong> AI analyzes each snippet to determine if it supports, refutes,
-                or is neutral toward the claim
-              </li>
-              <li className="leading-relaxed">
-                <strong>4. Weight Calculation:</strong> Credibility scores are summed for supporting vs. refuting evidence
-              </li>
-              <li className="leading-relaxed">
-                <strong>5. Verdict Decision:</strong> The verdict is based on which side has higher credibility weight and
-                whether thresholds are met (e.g., sufficient credible sources ≥ 0.7)
-              </li>
-            </ol>
-          </div>
-
-          <div className="bg-white rounded p-3">
-            <p className="font-semibold text-slate-900 text-sm mb-2">Example Calculation:</p>
-            <div className="text-xs space-y-1 text-slate-700">
-              <p><strong>Claim:</strong> "Climate change is caused by human activity"</p>
-              <p className="mt-2"><strong>Supporting Evidence:</strong></p>
-              <ul className="ml-4">
-                <li>• Fact-checker (0.95): "True - scientific consensus"</li>
-                <li>• Wikipedia (0.80): Confirms with citations</li>
-                <li>• Government site .gov (0.85): Official climate data</li>
-                <li>• News article (0.75): Reports scientific findings</li>
-              </ul>
-              <p className="mt-1 font-medium">Total supporting weight: 3.35</p>
-
-              <p className="mt-2"><strong>Refuting Evidence:</strong></p>
-              <ul className="ml-4">
-                <li>• Blog post (0.55): Claims it's natural cycles</li>
-              </ul>
-              <p className="mt-1 font-medium">Total refuting weight: 0.55</p>
-
-              <p className="mt-2 text-emerald-700 font-semibold">
-                Verdict: SUPPORTED (3.35 vs 0.55 = clear high-credibility consensus, confidence: 0.92)
-              </p>
-            </div>
-          </div>
+        <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 space-y-2">
+          <p className="font-semibold text-emerald-900">AI, evidence-guided (default)</p>
+          <p className="text-sm text-emerald-900 leading-relaxed">
+            The AI weighs all the evidence and proposes the verdict, a confidence and a short explanation. Credibility
+            scores are guidance, not a cut-off: one usable source can be enough, and a low-scoring source can count if
+            its content is trustworthy. A source the AI judges to have no basis for trust (for example an anonymous
+            post or a generated answer page) should not decide a verdict. Limited evidence lowers the confidence
+            rather than forcing &quot;Insufficient Information&quot;.
+          </p>
+          <p className="text-sm text-emerald-900 leading-relaxed">
+            Code then checks the proposal. Every cited source must have been retrieved and must apply to the claim on
+            the verdict&apos;s side, and its quoted passage must really appear in the source. If one of these checks
+            fails, the result is <strong>Insufficient Information</strong> with confidence 0 and the reason is shown.
+          </p>
+          <p className="text-sm text-emerald-900 leading-relaxed">
+            Other inconsistencies keep the AI&apos;s verdict but <strong>lower its confidence</strong> (multiplied by
+            0.75 for each kind) and add a note naming the sources: a source the AI itself labelled as taking the other
+            side is not discussed; an Insufficient Information verdict does not explain the sources that take a side;
+            or every source the verdict rests on was rated as having unknown or unreliable quality. Each source shows
+            the AI&apos;s quality rating (strong, limited, unknown or unreliable) with its reason. These checks confirm
+            the evidence trail, not that the verdict is true.
+          </p>
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-slate-200 mt-4">
           <table className="w-full min-w-[700px] border-collapse text-left text-sm">
             <thead className="bg-slate-50">
               <tr>
-                <th className="border-b border-slate-200 px-4 py-3 font-semibold">Credibility Tier</th>
-                <th className="border-b border-slate-200 px-4 py-3 font-semibold">Score Range</th>
-                <th className="border-b border-slate-200 px-4 py-3 font-semibold">Decision Influence</th>
-                <th className="border-b border-slate-200 px-4 py-3 font-semibold">Example Sources</th>
+                <th className="border-b border-slate-200 px-4 py-3 font-semibold">Verdict method</th>
+                <th className="border-b border-slate-200 px-4 py-3 font-semibold">Who decides</th>
+                <th className="border-b border-slate-200 px-4 py-3 font-semibold">Sources scoring under 0.70</th>
+                <th className="border-b border-slate-200 px-4 py-3 font-semibold">If the checks fail</th>
               </tr>
             </thead>
             <tbody>
               <tr className="align-top">
-                <td className="border-b border-slate-100 px-4 py-3 font-medium text-purple-700">
-                  High Credibility
-                </td>
-                <td className="border-b border-slate-100 px-4 py-3">&gt; 0.80</td>
+                <td className="border-b border-slate-100 px-4 py-3 font-medium text-emerald-700">AI, evidence-guided (default)</td>
+                <td className="border-b border-slate-100 px-4 py-3">The AI, checked by code</td>
+                <td className="border-b border-slate-100 px-4 py-3">Can count, if the AI finds the content trustworthy</td>
                 <td className="border-b border-slate-100 px-4 py-3">
-                  <strong>Strongest weight</strong> — Can outweigh multiple lower-tier sources
-                </td>
-                <td className="border-b border-slate-100 px-4 py-3">
-                  Fact-checkers (0.95), Government sites (0.85-0.90), Major news (0.82-0.85), Wikipedia (0.80)
+                  Invented source or quote, or a citation that does not apply or takes the other side: Insufficient
+                  Information, confidence 0. Other inconsistencies: the AI&apos;s verdict at lower confidence, with a note
                 </td>
               </tr>
               <tr className="align-top">
-                <td className="border-b border-slate-100 px-4 py-3 font-medium text-blue-700">
-                  Credible
-                </td>
-                <td className="border-b border-slate-100 px-4 py-3">0.70 - 0.80</td>
+                <td className="border-b border-slate-100 px-4 py-3 font-medium text-blue-700">Legacy: AI, credibility threshold</td>
                 <td className="border-b border-slate-100 px-4 py-3">
-                  <strong>Primary threshold</strong> — Used to determine SUPPORTED/REFUTED/CONFLICTING
+                  The AI, checked by code. A Supported or Refuted verdict needs a cited source scoring 0.70 or more,
+                  and no credible source on the other side
                 </td>
-                <td className="border-b border-slate-100 px-4 py-3">
-                  Academic sites (0.75), Reputable news (0.72-0.78), Professional organizations (0.70-0.75)
-                </td>
+                <td className="border-b border-slate-100 px-4 py-3">Never decide a verdict</td>
+                <td className="border-b border-slate-100 px-4 py-3">The rule-only method decides instead</td>
               </tr>
               <tr className="align-top">
-                <td className="px-4 py-3 font-medium text-amber-700">
-                  Low Credibility
-                </td>
-                <td className="px-4 py-3">&lt; 0.70</td>
+                <td className="px-4 py-3 font-medium text-slate-700">Legacy: rule only</td>
                 <td className="px-4 py-3">
-                  <strong>Supporting context only</strong> — Not used to determine primary verdict
+                  Code: two independent credible sources (or one professional fact-check) on one side and none on the
+                  other; credible sources on both sides give Conflicting Evidence; anything else is Insufficient
+                  Information
                 </td>
-                <td className="px-4 py-3">
-                  General web (0.60), Blogs (0.55-0.60), Forums (0.50), User content (0.50)
-                </td>
+                <td className="px-4 py-3">Never decide a verdict</td>
+                <td className="px-4 py-3">Not applicable</td>
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 mt-4">
+          <p className="font-semibold text-slate-900 text-sm mb-2">What the scores mean in every method</p>
+          <ul className="ml-4 space-y-1 text-sm text-slate-700">
+            <li>• <strong>0.70 or more</strong> counts as a credible source</li>
+            <li>• <strong>Fixed scores:</strong> fact-check API results 0.95, Wikipedia 0.80</li>
+            <li>• <strong>Web results:</strong> the score of their domain category (see below)</li>
+            <li>• Several copies of the same work count once, so repeating a claim does not add support</li>
+          </ul>
         </div>
       </CollapsibleSection>
 
       <CollapsibleSection title="Domain Categories and Credibility">
         <p className="leading-relaxed">
-          Web search results are automatically classified based on their domain. MetaCheck uses a comprehensive taxonomy
-          that examines the URL structure (domain, TLD, subdomains) to determine the source type and assign appropriate
-          credibility scores.
+          Each web search result is scored by the site it comes from. MetaCheck looks up the address in its domain
+          configuration and gives the result the score of the first category that matches, checking the most specific
+          rule first:
+        </p>
+        <ol className="ml-4 space-y-1 text-sm">
+          <li>1. <strong>A section of a site</strong>, e.g. one site&apos;s uploaded study notes</li>
+          <li>2. <strong>A named site</strong> and its subdomains, e.g. a journal, agency or newspaper</li>
+          <li>3. <strong>A kind of address</strong>, e.g. any <code>.gov</code> or <code>.edu</code> site</li>
+          <li>4. <strong>Anything else</strong> gets the general web score</li>
+        </ol>
+        <p className="leading-relaxed text-sm">
+          A category can also leave out parts of a matching site. For example, blogs and personal pages on university
+          sites are scored as general web, because they are often marketing, student or personal writing rather than research.
         </p>
 
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
           <p className="text-sm text-blue-900 leading-relaxed">
-            <strong>💡 Why domain-based scoring?</strong> While not perfect, domain analysis provides a fast, transparent,
-            and consistent way to assess source credibility. A .gov site is generally more reliable than a random blog,
-            a .edu site is usually authoritative for its field, and fact-checking organizations have proven track records.
-            This method is used as a practical heuristic in the absence of deep content analysis.
+            <strong>💡 Why domain-based scoring?</strong> It is fast, transparent and consistent: the same site always
+            gets the same starting score, and every score has a written justification and limitations below. It says
+            who published a page, not whether that page is right, so the AI also judges each page&apos;s content.
           </p>
         </div>
 
-        <div className="space-y-4 mt-6">
-          <h4 className="font-semibold text-slate-900 text-base">Understanding Domain Categories</h4>
-          <p className="text-sm leading-relaxed text-slate-700">
-            MetaCheck automatically analyzes the URL of each web search result and assigns it to one of several domain
-            categories. Each category has a specific credibility score range based on the typical reliability of sources
-            in that category. Here's what each category means:
+        <div className="bg-slate-100 border border-slate-300 rounded-lg p-4">
+          <p className="text-sm text-slate-900 leading-relaxed">
+            <strong>⚠️ Important Notes:</strong>
           </p>
-
-          <div className="space-y-3">
-            <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4">
-              <h5 className="font-semibold text-emerald-900 mb-2 text-sm">🏛️ Government & Official Sources</h5>
-              <p className="text-sm text-emerald-900 leading-relaxed mb-2">
-                <strong>Credibility Range:</strong> 0.85 - 0.90 (Very High)
-              </p>
-              <p className="text-sm text-emerald-900 leading-relaxed mb-2">
-                Official government websites, regulatory agencies, and intergovernmental organizations. These sources
-                provide authoritative data, official statements, and verified information from public institutions.
-              </p>
-              <div className="bg-white rounded p-3 text-xs text-emerald-800">
-                <p className="font-semibold mb-1">Examples:</p>
-                <ul className="ml-4 space-y-0.5">
-                  <li>• <strong>cdc.gov</strong> - Centers for Disease Control and Prevention</li>
-                  <li>• <strong>nasa.gov</strong> - National Aeronautics and Space Administration</li>
-                  <li>• <strong>who.int</strong> - World Health Organization</li>
-                  <li>• <strong>europa.eu</strong> - European Union official sites</li>
-                  <li>• <strong>whitehouse.gov</strong> - Official White House communications</li>
-                  <li>• <strong>fda.gov</strong> - Food and Drug Administration</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <h5 className="font-semibold text-blue-900 mb-2 text-sm">🎓 Academic & Research Institutions</h5>
-              <p className="text-sm text-blue-900 leading-relaxed mb-2">
-                <strong>Credibility Range:</strong> 0.75 - 0.82 (High)
-              </p>
-              <p className="text-sm text-blue-900 leading-relaxed mb-2">
-                Universities, research centers, academic journals, and scholarly institutions. These sources provide
-                peer-reviewed research, expert analysis, and evidence-based information.
-              </p>
-              <div className="bg-white rounded p-3 text-xs text-blue-800">
-                <p className="font-semibold mb-1">Examples:</p>
-                <ul className="ml-4 space-y-0.5">
-                  <li>• <strong>harvard.edu</strong> - Harvard University</li>
-                  <li>• <strong>stanford.edu</strong> - Stanford University</li>
-                  <li>• <strong>ox.ac.uk</strong> - University of Oxford</li>
-                  <li>• <strong>nature.com</strong> - Nature journal (peer-reviewed)</li>
-                  <li>• <strong>sciencemag.org</strong> - Science journal</li>
-                  <li>• <strong>nih.gov</strong> - National Institutes of Health (research arm)</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-              <h5 className="font-semibold text-purple-900 mb-2 text-sm">✓ Fact-Checking Organizations</h5>
-              <p className="text-sm text-purple-900 leading-relaxed mb-2">
-                <strong>Credibility Range:</strong> 0.95 (Highest)
-              </p>
-              <p className="text-sm text-purple-900 leading-relaxed mb-2">
-                Professional fact-checking organizations that follow IFCN (International Fact-Checking Network) standards.
-                These are the most credible sources for claim verification, using rigorous methodologies and citing sources.
-              </p>
-              <div className="bg-white rounded p-3 text-xs text-purple-800">
-                <p className="font-semibold mb-1">Examples:</p>
-                <ul className="ml-4 space-y-0.5">
-                  <li>• <strong>politifact.com</strong> - PolitiFact (Pulitzer Prize winner)</li>
-                  <li>• <strong>snopes.com</strong> - Snopes</li>
-                  <li>• <strong>factcheck.org</strong> - FactCheck.org</li>
-                  <li>• <strong>fullfact.org</strong> - Full Fact (UK)</li>
-                  <li>• <strong>apnews.com/APFactCheck</strong> - Associated Press Fact Check</li>
-                  <li>• <strong>reuters.com/fact-check</strong> - Reuters Fact Check</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-4">
-              <h5 className="font-semibold text-indigo-900 mb-2 text-sm">📰 News & Media Organizations</h5>
-              <p className="text-sm text-indigo-900 leading-relaxed mb-2">
-                <strong>Credibility Range:</strong> 0.72 - 0.85 (Varies by reputation)
-              </p>
-              <p className="text-sm text-indigo-900 leading-relaxed mb-2">
-                Established news organizations with editorial standards, journalists, and fact-checking processes. Credibility
-                varies based on the outlet's reputation, editorial independence, and track record.
-              </p>
-              <div className="bg-white rounded p-3 text-xs text-indigo-800">
-                <p className="font-semibold mb-1">Examples (Higher credibility 0.82-0.85):</p>
-                <ul className="ml-4 space-y-0.5 mb-2">
-                  <li>• <strong>apnews.com</strong> - Associated Press</li>
-                  <li>• <strong>reuters.com</strong> - Reuters</li>
-                  <li>• <strong>bbc.com</strong> - BBC News</li>
-                  <li>• <strong>npr.org</strong> - NPR (National Public Radio)</li>
-                  <li>• <strong>theguardian.com</strong> - The Guardian</li>
-                </ul>
-                <p className="font-semibold mb-1">Examples (Standard credibility 0.72-0.78):</p>
-                <ul className="ml-4 space-y-0.5">
-                  <li>• <strong>nytimes.com</strong> - New York Times</li>
-                  <li>• <strong>washingtonpost.com</strong> - Washington Post</li>
-                  <li>• <strong>cnn.com</strong> - CNN</li>
-                  <li>• <strong>wsj.com</strong> - Wall Street Journal</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="bg-cyan-50 border border-cyan-200 rounded-lg p-4">
-              <h5 className="font-semibold text-cyan-900 mb-2 text-sm">🏢 Professional & Non-Profit Organizations</h5>
-              <p className="text-sm text-cyan-900 leading-relaxed mb-2">
-                <strong>Credibility Range:</strong> 0.70 - 0.78 (Credible)
-              </p>
-              <p className="text-sm text-cyan-900 leading-relaxed mb-2">
-                Established organizations, professional associations, and reputable non-profits that publish information
-                in their domain of expertise. Generally trustworthy but may have specific organizational perspectives.
-              </p>
-              <div className="bg-white rounded p-3 text-xs text-cyan-800">
-                <p className="font-semibold mb-1">Examples:</p>
-                <ul className="ml-4 space-y-0.5">
-                  <li>• <strong>redcross.org</strong> - American Red Cross</li>
-                  <li>• <strong>mayo.edu</strong> - Mayo Clinic</li>
-                  <li>• <strong>ama-assn.org</strong> - American Medical Association</li>
-                  <li>• <strong>aclu.org</strong> - American Civil Liberties Union</li>
-                  <li>• <strong>amnesty.org</strong> - Amnesty International</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="bg-teal-50 border border-teal-200 rounded-lg p-4">
-              <h5 className="font-semibold text-teal-900 mb-2 text-sm">📚 Reference & Information Sites</h5>
-              <p className="text-sm text-teal-900 leading-relaxed mb-2">
-                <strong>Credibility Range:</strong> 0.65 - 0.75 (Moderate to Credible)
-              </p>
-              <p className="text-sm text-teal-900 leading-relaxed mb-2">
-                Encyclopedias, dictionaries, and general reference sites. Useful for background information but may lack
-                depth or specialist expertise. Wikipedia is scored separately at 0.80 due to its extensive citation system.
-              </p>
-              <div className="bg-white rounded p-3 text-xs text-teal-800">
-                <p className="font-semibold mb-1">Examples:</p>
-                <ul className="ml-4 space-y-0.5">
-                  <li>• <strong>britannica.com</strong> - Encyclopaedia Britannica</li>
-                  <li>• <strong>dictionary.com</strong> - Dictionary.com</li>
-                  <li>• <strong>merriam-webster.com</strong> - Merriam-Webster</li>
-                  <li>• <strong>howstuffworks.com</strong> - HowStuffWorks</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
-              <h5 className="font-semibold text-amber-900 mb-2 text-sm">🌐 General Web Content</h5>
-              <p className="text-sm text-amber-900 leading-relaxed mb-2">
-                <strong>Credibility Range:</strong> 0.55 - 0.65 (Moderate to Low)
-              </p>
-              <p className="text-sm text-amber-900 leading-relaxed mb-2">
-                Commercial websites, general content sites, and online publications that don't fit into higher categories.
-                These may contain accurate information but lack institutional credibility or editorial oversight.
-              </p>
-              <div className="bg-white rounded p-3 text-xs text-amber-800">
-                <p className="font-semibold mb-1">Examples:</p>
-                <ul className="ml-4 space-y-0.5">
-                  <li>• <strong>healthline.com</strong> - Health information portal</li>
-                  <li>• <strong>webmd.com</strong> - Medical information site</li>
-                  <li>• <strong>investopedia.com</strong> - Financial education site</li>
-                  <li>• <strong>medium.com</strong> - User-generated content platform</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="bg-rose-50 border border-rose-200 rounded-lg p-4">
-              <h5 className="font-semibold text-rose-900 mb-2 text-sm">💬 Blogs, Forums & User-Generated Content</h5>
-              <p className="text-sm text-rose-900 leading-relaxed mb-2">
-                <strong>Credibility Range:</strong> 0.50 - 0.58 (Low)
-              </p>
-              <p className="text-sm text-rose-900 leading-relaxed mb-2">
-                Personal blogs, forums, social media content, and user-generated platforms. While these may contain
-                valuable insights, they typically lack editorial oversight, fact-checking, or institutional accountability.
-              </p>
-              <div className="bg-white rounded p-3 text-xs text-rose-800">
-                <p className="font-semibold mb-1">Examples:</p>
-                <ul className="ml-4 space-y-0.5">
-                  <li>• <strong>reddit.com</strong> - User discussion forums</li>
-                  <li>• <strong>quora.com</strong> - User Q&A platform</li>
-                  <li>• <strong>wordpress.com</strong> - Personal blogs</li>
-                  <li>• <strong>blogspot.com</strong> - Personal blogs</li>
-                  <li>• Individual author blogs and opinion sites</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-slate-100 border border-slate-300 rounded-lg p-4 mt-4">
-            <p className="text-sm text-slate-900 leading-relaxed">
-              <strong>⚠️ Important Notes:</strong>
-            </p>
-            <ul className="ml-4 space-y-1 text-sm text-slate-800 mt-2">
-              <li>• These scores are <strong>starting points</strong> based on domain type, not absolute judgments</li>
-              <li>• Content quality varies within categories — a .gov page with outdated info is less reliable than a current expert blog</li>
-              <li>• Context matters: a university website is highly credible for research, less so for current news events</li>
-              <li>• Domain scoring is a <strong>heuristic</strong> (practical shortcut), not a replacement for reading and evaluating content</li>
-              <li>• MetaCheck uses these scores as weights in evidence synthesis, not as final verdicts</li>
-            </ul>
-          </div>
+          <ul className="ml-4 space-y-1 text-sm text-slate-800 mt-2">
+            <li>• These scores are <strong>starting points</strong> based on who published a page, not judgments of the page itself</li>
+            <li>• Content quality varies within categories — a .gov page with outdated info is less reliable than a current expert source</li>
+            <li>• Context matters: a university website is highly credible for research, less so for current news events</li>
+            <li>• Domain scoring is a <strong>heuristic</strong> (practical shortcut), not a replacement for reading and evaluating content</li>
+          </ul>
         </div>
 
         <div className="mt-6">
-          <h4 className="font-semibold text-slate-900 text-base mb-3">Domain Categories Reference Table</h4>
+          <h4 className="font-semibold text-slate-900 text-base mb-3">All Domain Categories</h4>
           <p className="text-sm text-slate-600 mb-3">
-            Below is a complete reference showing all domain categories configured in MetaCheck, their credibility scores,
-            and brief descriptions. This table is dynamically loaded from the backend configuration.
+            Loaded from MetaCheck&apos;s domain configuration, so this list always shows the scores currently in use.
+            Highest score first.
           </p>
           <DomainLegend categories={categories} />
         </div>
@@ -1268,6 +1089,18 @@ function SourcesTab({ categories }) {
                 </td>
                 <td className="border-b border-slate-100 px-4 py-3">
                   None — this is normal for many claims (especially with Fact Check API)
+                </td>
+              </tr>
+              <tr className="align-top bg-slate-50">
+                <td className="border-b border-slate-100 px-4 py-3 font-medium text-slate-700">disabled</td>
+                <td className="border-b border-slate-100 px-4 py-3">
+                  The source is switched off on the Settings page and was not searched
+                </td>
+                <td className="border-b border-slate-100 px-4 py-3">
+                  No results from this source. It does not count as a failed search.
+                </td>
+                <td className="border-b border-slate-100 px-4 py-3">
+                  None — switch it on again on the Settings page if wanted
                 </td>
               </tr>
               <tr className="align-top bg-rose-50">
