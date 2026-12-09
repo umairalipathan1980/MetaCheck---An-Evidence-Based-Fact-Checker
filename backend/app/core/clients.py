@@ -783,8 +783,15 @@ def has_own_text(content: str, title: str) -> bool:
     return bool(re.search(r"\w", rest))
 
 
+_MINUS_STYLES = str.maketrans({"−": "-", "–": "-", "—": "-"})
+# Words, plus what changes a number's meaning: a sign right before it, or a comparison
+_COPY_TOKEN = re.compile(r"[-+](?=\d)|[<>≤≥]|\w+")
+
+
 def _copy_text(text: str) -> str:
-    return " ".join(re.sub(r"[^\w\s]", " ", (text or "").casefold()).split())
+    """The excerpt without case, punctuation or spacing differences, keeping the
+    signs and comparisons that change a number ("+25%" is not "-25%")."""
+    return " ".join(_COPY_TOKEN.findall((text or "").casefold().translate(_MINUS_STYLES)))
 
 
 def is_copy(a: str, b: str) -> bool:

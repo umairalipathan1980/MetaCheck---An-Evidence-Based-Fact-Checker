@@ -53,15 +53,20 @@ def _words(text: str) -> list[str]:
 
 
 def _key_words(sentence: str) -> set[str]:
-    """Words whose difference makes it another statement: numbers, names and
-    negations ("Norway joined in 1995" is not "Finland joined in 1995")."""
+    """Words whose difference makes it another statement: numbers and names
+    ("Norway joined in 1995" is not "Finland joined in 1995")."""
     keys = set()
-    for word in re.findall(r"\w+", _NOT.sub(" not", sentence)):
+    for word in re.findall(r"\w+", sentence):
         low = word.casefold()
-        if (any(ch.isdigit() for ch in word) or low in _NEGATIONS
-                or (len(word) > 1 and word[0].isupper() and low not in _QUERY_STOPWORDS)):
+        if any(ch.isdigit() for ch in word) or (len(word) > 1 and word[0].isupper() and low not in _QUERY_STOPWORDS):
             keys.add(low)
     return keys
+
+
+def _negated(text: str) -> bool:
+    """Whether the text is negated; "never" and "did not" count alike, so a reworded
+    claim keeps its sentence's polarity."""
+    return bool(_NEGATIONS.intersection(_words(text)))
 
 
 def unchecked_sentences(text: str, claims: list) -> list[str]:
@@ -70,12 +75,17 @@ def unchecked_sentences(text: str, claims: list) -> list[str]:
     Decided in code from each claim's source_sentence, not by the model. A sentence
     counts as covered when its words appear, almost all, in a claim's source sentence
     (or in the claim itself), so small copying differences and splits at
-    abbreviations do not list a sentence that was extracted. Its numbers, names and
-    negations must all be in that source sentence too, so a parallel sentence about
-    another country, year or figure, or its negation, is still listed. A line break
+    abbreviations do not list a sentence that was extracted. Its numbers and names must
+    all be in that source sentence too, and both must be negated or neither, so a
+    parallel sentence about another country, year or figure, or with the opposite
+    polarity, is still listed. A line break
     also ends a sentence, and the text's title line is not a statement, so it is not listed.
     """
-    sources = [set(_words(getattr(c, "source_sentence", "") or "")) | set(_words(c.text)) for c in claims]
+    sources = []
+    for c in claims:
+        source_sentence = getattr(c, "source_sentence", "") or ""
+        # Polarity from the sentence the claim came from, or the claim when it has none
+        sources.append((set(_words(source_sentence)) | set(_words(c.text)), _negated(source_sentence or c.text)))
     lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
     if lines and lines[0] == text_title(text):
         lines = lines[1:]
@@ -84,9 +94,9 @@ def unchecked_sentences(text: str, claims: list) -> list[str]:
         words = _words(sentence)
         if not words:
             continue
-        keys = _key_words(sentence)
+        keys, negated = _key_words(sentence), _negated(sentence)
         if not any(sum(w in source for w in words) >= COVERED_SHARE * len(words) and keys <= source
-                   for source in sources):
+                   and negated == source_negated for source, source_negated in sources):
             unchecked.append(sentence.strip())
     return unchecked
 

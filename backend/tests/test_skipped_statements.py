@@ -103,6 +103,20 @@ def test_a_negated_sentence_is_listed():
     assert unchecked_sentences(contracted, claims) == ["The new policy didn't reduce emissions in the city."]
 
 
+def test_an_affirmative_sentence_is_listed_when_only_its_negation_was_extracted():
+    text = "Finland did not join the EU in 1995. Finland did join the EU in 1995."
+    source = "Finland did not join the EU in 1995."
+    assert unchecked_sentences(text, [claim(source, source)]) == ["Finland did join the EU in 1995."]
+    # Without a source sentence, the claim text decides the polarity
+    assert unchecked_sentences(text, [claim(source)]) == ["Finland did join the EU in 1995."]
+
+
+def test_a_reworded_negation_still_covers_its_sentence():
+    text = "The comet never returned to the inner solar system after 1910."
+    claims = [claim("The comet did not return to the inner solar system after 1910.", text)]
+    assert unchecked_sentences(text, claims) == []
+
+
 def test_no_claims_lists_every_sentence():
     assert unchecked_sentences("Prices will fall. The park is lovely.", []) == ["Prices will fall.", "The park is lovely."]
 

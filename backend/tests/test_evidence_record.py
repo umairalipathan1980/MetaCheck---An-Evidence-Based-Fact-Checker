@@ -461,6 +461,26 @@ def test_a_version_with_a_different_ending_is_kept(monkeypatch):
     assert _tavily(monkeypatch, results) == ["https://a.example.org/report", "https://b.example.org/report"]
 
 
+SIGNED = ("The regional statistics office reported on Tuesday that, compared with the same quarter last year, "
+          "household energy use in the northern districts changed by {}25% after the new tariffs.")
+
+
+def test_excerpts_differing_only_in_a_sign_are_both_kept(monkeypatch):
+    for plus, minus in (("+", "−"), ("+", "-"), ("<", ">"), ("≤ ", "≥ ")):
+        results = [
+            {"title": "Up", "url": "https://a.example.org/up", "score": 0.9, "content": SIGNED.format(plus)},
+            {"title": "Down", "url": "https://b.example.org/down", "score": 0.8, "content": SIGNED.format(minus)},
+        ]
+        assert _tavily(monkeypatch, results) == ["https://a.example.org/up", "https://b.example.org/down"]
+
+
+def test_minus_sign_styles_and_hyphenated_words_still_match_as_copies():
+    text = ("Household energy use in the four-day pilot districts changed by {}25% after the new tariffs "
+            "were introduced this year, the regional statistics office said.")
+    assert clients.is_copy(text.format("−"), text.format("-"))
+    assert clients.is_copy(text.format("-"), text.format("-").replace("four-day", "four day"))
+
+
 def test_a_shorter_cut_of_the_same_text_counts_once(monkeypatch):
     full = OPENING + "Pollution fell by 12% overall."
     results = [
