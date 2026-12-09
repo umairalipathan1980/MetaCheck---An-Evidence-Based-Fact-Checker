@@ -63,6 +63,9 @@ VERDICT_RULES = {
     "single_source": "Only one credible source (0.70+) addresses this claim and it is not a fact-check of the same claim; at least two are needed, so the result is INSUFFICIENT_INFORMATION.",
     "both_sides": "Credible sources (0.70+) that address this claim disagree, so the result is CONFLICTING_EVIDENCE.",
     "not_complete": "The assessment did not complete, so the result is INSUFFICIENT_INFORMATION.",
+    "model_checked": "The AI proposed this verdict, and code checked it: its cited sources exist and their quotes match, a cited credible source (0.70+) that addresses this claim takes that side, and no credible source on the other side is left unexplained.",
+    "model_guided": "The model weighed the retrieved evidence; source reputation and counts were guidance. Code checked source IDs, quoted passages, stance consistency and consideration of opposing evidence. Weights describe applicable evidence and do not determine the verdict.",
+    "integrity_failed": "The model's assessment failed validation; no factual verdict was accepted. Source counts and weights are informational and cannot replace that assessment.",
 }
 
 VERDICT_CRITERIA = """
@@ -218,10 +221,12 @@ EXTRACT an assertion when it states something that is or was true or false and t
 - what laws, rules or agreements require, allow or forbid;
 - what studies, reports, people or organizations found, said or forecast (the fact that a forecast was made is a past fact);
 - negative facts: that something did not happen or is not the case;
-- well-known facts about the real world. Extract them as well; they are quick to check.
+- well-known facts about the real world. Extract them as well; they are quick to check;
+- a forecast presented as following from a fact or source given in the text ("this means that", "therefore", "as a result ... will"). The conclusion can be checked against the fact it relies on;
+- a forecast stated without exception ("every", "all", "always", "never", "no", "eliminate", "guarantee"). One case where it already fails refutes it.
 
 SKIP an assertion when it only:
-- forecasts what will or would happen, without saying who made the forecast;
+- forecasts what will or would happen, without saying who made the forecast (unless it is one of the two kinds of forecast listed above);
 - recommends or proposes what someone should do;
 - expresses an opinion or value judgment;
 - says that something is possible in general, without a specific outcome that evidence could confirm;
@@ -232,9 +237,11 @@ The test is whether checking the assertion needs evidence about the real world, 
 
 How to write each claim:
 - Use the text's own words. Do not paraphrase, soften or strengthen. Keep qualifiers, numbers, dates, negations, attributions and causal words exactly as written (for example "directly", "proven", "more than", "about", "did not", "according to").
-- The only allowed edits: drop a leading connector ("However,", "Also,"), leave out the parts of the sentence you skipped, and replace a pronoun or a phrase such as "the company" with the name it refers to, so the claim can be read on its own.
+- The only allowed edits: drop a leading connector ("However,", "Also,"), leave out the parts of the sentence you skipped, and resolve references as described next.
+- Each claim must be understandable on its own. When an assertion refers back to something earlier in the text, with a pronoun ("it", "they", "this", "these") or a phrase such as "the relationship", "this effect", "the study", "the rule", "the figure" or "the company", replace that phrase with what it refers to, using the words of the earlier sentence. This includes any phrase starting with "the", "this" or "these" that points back to something described earlier ("the ban", "the trial", "the law", "this figure"): write out which one, with the details that identify it (what it is, who or where, and when if given). Check which earlier thing is meant: it is not always the nearest noun. If you cannot tell what it refers to, skip the assertion rather than guess.
 - Split a sentence into separate claims only when it joins independent assertions, for example with "and", "while", "but", "whereas", "even though" or "because". Keep a result together with its context, and a cause together with its effect.
 - source_sentence: copy the full original sentence the claim comes from, exactly as it appears in the text.
+- wikipedia_query: the title of the English Wikipedia article most likely to cover the claim's subject, usually 1-4 words (for example "Resin identification code" for a claim about the numbers on plastic packaging, or "Food miles" for a claim about the emissions of transporting food). Name the subject the claim is about, not its conclusion, and prefer an established article title over a phrase from the text.
 - List the claims in the order they appear in the text. Never add a claim that is not in the text.
 
 The examples below illustrate the rules. They are not a complete list of claim types; apply the same rules to any topic.
@@ -254,9 +261,19 @@ EXTRACT:
 - "The Moon orbits Earth about once every 27 days." (well-known, but a fact about the real world)
 - "Water boils at 100 °C at sea level." (well-known, but a fact about the real world)
 - "The museum's visitor numbers rose by 30% in 2022." (a numerical assertion about actual events)
+- "A 2018 survey of 2,000 farmers measured soil erosion. It found that erosion doubled on fields without hedges."
+  -> "A 2018 survey of 2,000 farmers found that soil erosion doubled on fields without hedges." ("it" is the survey, not the farmers)
+- "The city opened a new tram line in 2015. The line carried 8 million passengers in its first year."
+  -> "The tram line the city opened in 2015 carried 8 million passengers in its first year." ("the line" resolved)
+- "The regional council introduced a plastic bag fee in 2016. The fee was later cut in half."
+  -> "The plastic bag fee introduced by the regional council in 2016 was later cut in half." (not "The fee was later cut in half.")
+- "A 2020 survey found that a quarter of farm tasks could be done by robots. This means that a quarter of farm workers will lose their jobs by 2030."
+  -> "A 2020 survey found that a quarter of farm tasks could be done by robots." and "The 2020 survey finding that a quarter of farm tasks could be done by robots means that a quarter of farm workers will lose their jobs by 2030." (a forecast drawn from a stated finding; "this" resolved)
+- "Electric ferries will be cheaper to run than diesel ferries on every route." (a forecast without exception)
 
 SKIP:
 - "Interest rates will rise next year." (forecast with no source)
+- "Electric ferries will become more popular." (forecast with no source and no absolute wording)
 - "Cities should invest more in cycling lanes." (recommendation)
 - "The film is a masterpiece." (opinion)
 - "Results may vary depending on many factors." (possibility with no specific outcome)
@@ -265,6 +282,8 @@ SKIP:
 - "Ten divided by two is five." (arithmetic)
 - "A square has four equal sides." (true by definition)
 - "Either the plan will work or it will not." (logical tautology)
+
+Score the two kinds of forecast you extract like causal claims (0.8-1.0): they are often the most misleading statements in a text.
 
 If the text contains nothing to extract, return an empty list.
 """

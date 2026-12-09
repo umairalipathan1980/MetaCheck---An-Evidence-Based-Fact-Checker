@@ -1,0 +1,1348 @@
+[
+  {
+    "id": "c01",
+    "claim": "Antibiotics are effective against viral infections such as the flu.",
+    "truth": "false",
+    "truth_reason": "Antibiotics act on bacteria, not viruses.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Science Feedback",
+        "source_type": "fact_check",
+        "url": "https://science.feedback.org/review/triple-antibiotic-cream-or-gel-cannot-prevent-the-flu-may-also-worsen-antibiotic-resistance-due-to-indiscriminate-use/",
+        "snippet": "Swabbing nostrils with triple antibiotic cream or gel will prevent the flu... Rating: Incorrect",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "refutes",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Upper respiratory tract infection",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Upper_respiratory_tract_infection",
+        "snippet": "An upper respiratory tract infection (URTI) is an illness caused by an acute infection, which involves the upper respiratory tract, including the nose, sinuses, pharynx, larynx or trachea. This commonly includes nasal obstruction, sore throat, tonsillitis, pharyngitis, laryngitis, sinusitis, otitis media, and the common cold. Most infections are viral in nature, and in other instances, the cause is bacterial. URTIs can also be fungal or helminthic in origin, but these are less common. … In most cases, URTIs are diagnosed clinically based on history and physical exam. Identification of the specific pathogen rarely alters management, except in circumstances where antibiotics or infection control is warranted. Diagnostic testing may be considered in select patients depending on illness severity, examination findings, epidemiological factors, and global/local disease burden. When indicated, testing may include disease-specific rapid antigen detection tests or a viral respiratory panel. Many respiratory infections present with overlapping symptoms, and distinguishing among them may require careful clinical evaluation. … Unnecessary antibiotic use contributes to antimicrobial resistance, increased healthcare costs, and possible adverse drug reactions. Health authorities have been strongly encouraging physicians to decrease the prescribing of antibiotics to treat common URTIs because antibiotic usage does not significantly reduce recovery time for these viral illnesses. Decreased antibiotic usage may help prevent drug-resistant bacteria. A 2017 systematic review found three interventions which were probably effective in reducing antibiotic use for acute respiratory infections: C-reactive protein testing, procalcitonin-guided management, and shared decision-making between physicians and patients.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Wikipedia: Antibiotic",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Antibiotic",
+        "snippet": "An antibiotic is a type of antimicrobial substance which is active against bacteria. It is the most important type of antibacterial agent for fighting bacterial infections, and antibiotic medications are widely used in the treatment and prevention of such infections. They may either kill or inhibit the growth of bacteria. A limited number of antibiotics also possess antiprotozoal activity, but antibiotics are not effective against viruses or fungi. … Antibiotics are used to treat or prevent bacterial infections and sometimes protozoan infections (metronidazole is effective against a number of parasitic diseases). When an infection is suspected of being responsible for an illness but the responsible pathogen has not been identified, an empiric therapy is adopted. This involves the administration of a broad-spectrum antibiotic based on the signs and symptoms presented and is initiated pending laboratory results that can take several days. When the responsible pathogenic microorganism is already known or has been identified, definitive therapy can be started. This will usually involve the use of a narrow-spectrum antibiotic. … In acute bacterial infections, antibiotics as part of combination therapy are prescribed for their synergistic effects to improve treatment outcome as the combined effect of both antibiotics is better than their individual effect. Fosfomycin has the highest number of synergistic combinations among antibiotics and is almost always used as a partner drug. Combination therapy also broadens the antimicrobial spectrum, ensuring that at least one of the antibiotics in the regimen is effective against the pathogen, which is especially important when the causative agent is unknown.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Do antibiotics work for viral infections? | Ubie Doctor's Note",
+        "source_type": "web_search",
+        "url": "https://ubiehealth.com/doctors-note/antibiotics-for-viral-infection-3",
+        "snippet": "Internal Medicine Antibiotics do not work against viral infections in most cases. Antibiotics are designed to target bacteria, not viruses, which means they are ineffective for illnesses like the common cold, flu, or COVID-19. However, there are rare exceptions where a doctor may prescribe antibiotics during a viral illness—typically when a secondary bacterial infection develops alongside the virus. [...] Quick answers The most common questions people search after this page Antibiotics are medicines used to treat infections caused by bacteria, not viruses. In most cases, antibiotics do not work against viral infections such as colds or the flu. However, there are certain situations where…",
+        "relevance_score": 0.85633236,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Do Antibiotics Help Treat the Flu? - GoodRx",
+        "source_type": "web_search",
+        "url": "https://www.goodrx.com/conditions/flu/antibiotics-and-influenza",
+        "snippet": "- Antibiotics fight bacteria, but they don’t fight viruses. Since influenza (the flu) is a viral infection, antibiotics don’t help. - Taking antibiotics when you don’t need them is a bad idea. Over time, bacteria develop resistance and can cause the antibiotics to stop working. - Antiviral medications are a better choice when you need prescription treatment for the flu. [...] But none of these popular antibiotics — or any others — can treat the flu. No. Antibiotics don’t work to cure the flu. And they don’t help lessen flu symptoms in any way. In fact, using antibiotics when you don’t need them can cause problems. Over time, bacteria figure out how to live and multiply even with antibiotics…",
+        "relevance_score": 0.8539127,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Are Antibiotics Given For The Flu? | Clear Medical Facts",
+        "source_type": "web_search",
+        "url": "https://doctorguideonline.com/are-antibiotics-given-for-the-flu",
+        "snippet": "The flu, or influenza, is a viral infection that primarily attacks the respiratory system. Since antibiotics are designed to fight bacterial infections, they have no effect on viruses like influenza. This fundamental difference explains why antibiotics are not prescribed for the flu itself. Instead, antiviral medications or supportive care are recommended to manage symptoms and reduce complications. [...] These strategies focus on symptom control while allowing natural immune responses to clear the virus over days to weeks. ➤ Antibiotics do not treat viral infections like the flu. ➤ Flu is caused by a virus, so antibiotics are ineffective. ➤ Antibiotics are for bacterial infections, not…",
+        "relevance_score": 0.84606963,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      },
+      {
+        "source_name": "Is Antibiotics Effective for Influenza? Separating Fact from Fiction",
+        "source_type": "web_search",
+        "url": "https://antibioticshealth.com/is-antibiotics-effective-for-influenza",
+        "snippet": "- Antibiotics are ineffective against the influenza virus. - Annual vaccination is the best way to prevent the influenza. - Rest and hydration are essential for quick recovery. - Overuse of antibiotics promotes bacterial resistance. - Antivirals can reduce symptoms if taken early. [...] Antibiotics are specifically designed to treat bacterial infections by either killing bacteria or preventing them from multiplying. Since influenza is a viral infection and doesn’t involve bacteria, antibiotics have no effect on it. Using antibiotics won’t cure the infection, shorten its duration, or prevent complications. [...] - Can antibiotics cure the flu? No, antibiotics do not work on viruses like the…",
+        "relevance_score": 0.8449215,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S7"
+      }
+    ],
+    "evidence_verdict": "REFUTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S3": {
+        "applies": true,
+        "stance": "refutes"
+      }
+    },
+    "notes": "Wikipedia: antibiotics are not effective against viruses."
+  },
+  {
+    "id": "c02",
+    "claim": "The first crewed Moon landing took place in 1969.",
+    "truth": "true",
+    "truth_reason": "Apollo 11 landed on 20 July 1969.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Moon landing",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Moon_landing",
+        "snippet": "A Moon landing (also known as a lunar landing) is the arrival of a crewed or robotic lander on the Moon. The first human-made object to touch the Moon was Luna 2 in 1959, and the first crewed mission to land on the Moon was Apollo 11 in 1969. There were six crewed landings between 1969 and 1972 and numerous uncrewed landings. All crewed missions to the Moon were conducted by the Apollo program, with the last departing in December 1972. After Luna 24 in 1976, there were no soft landings—landings without significant damage—on the Moon until Chang'e 3 in 2013. All soft landings took place on the near side of the Moon until Chang'e 4 landed on the far side of the Moon in 2019. … Such practice was deemed vital to be assured of capturing high-bandwidth television transmissions from the Moon during a one-shot fifteen-minute time window in subsequent Block II and Block III lunar descents. Both Block I missions suffered failures of the new Agena upper stage and never left low Earth parking orbit after launch; both burned up upon reentry after only a few days. The first attempts to perform a Moon landing took place in 1962 during the Rangers 3, 4 and 5 missions flown by the United States. … The Soviets built a landing craft and selected cosmonauts for a mission that would have placed Alexei Leonov on the Moon's surface, but with the successive launch failures of the N1 booster in 1969, plans for a crewed landing suffered first delay and then cancellation. A program of automated return vehicles was begun, in the hope of being the first to return lunar rocks. This had several failures. It eventually succeeded with Luna 16 in 1970. But this had little impact, because the Apollo 11 and Apollo 12 lunar landings and rock returns had already taken place by then.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Apollo 11",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Apollo_11",
+        "snippet": "Apollo 11 (July 16–24, 1969) was the American spaceflight that first landed humans on the Moon, and the fifth crewed mission of NASA's Apollo program. The mission was crewed by Commander Neil Armstrong, Command Module Pilot Michael Collins, and Lunar Module Pilot Edwin \"Buzz\" Aldrin, all of whom were on their second and final spaceflight. … The LM itself consisted of two stages: a descent stage with the engine for landing on the Moon, and an ascent stage containing a cabin for two astronauts and the engine to return them to lunar orbit. After a three-day transit, Armstrong and Aldrin descended to the surface aboard the LM Eagle, landing in the Sea of Tranquility (Mare Tranquillitatis) on July 20 at 20:17 UTC while Collins remained in lunar orbit aboard the CM Columbia. Armstrong became the first human to walk on the Moon approximately six hours after landing. … The Soviets took the lead on April 12, 1961, when cosmonaut Yuri Gagarin became the first person in space and the first to orbit the Earth. Nearly a month later, on May 5, 1961, Alan Shepard became the first American in space; his 15-minute flight was suborbital, not a full orbit. Because the Soviet Union had launch vehicles with higher lift capacity, President John F. Kennedy, Eisenhower's successor, chose a challenge that exceeded the capabilities of the existing generation of rockets, so that both countries would be starting from an equal position. A crewed mission to the Moon would serve this purpose.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Moon landing Facts for Kids",
+        "source_type": "web_search",
+        "url": "https://kids.kiddle.co/Moon_landing",
+        "snippet": "A Moon landing happens when a spacecraft successfully lands on the surface of the Moon. This includes both missions with people (crewed) and missions with only robots (uncrewed). The very first object made by humans to reach the Moon was a Soviet spacecraft called Luna 2 in 1959. In 1969, Apollo 11 was the first mission with astronauts to land on the Moon. Between 1969 and 1972, there were six crewed landings and many uncrewed ones. [...] Apollo 11 was the historic mission that first sent people to the Moon. It was carried out by NASA, the American space agency. The mission launched on July 16, 1969, with three astronauts: Neil Armstrong, Buzz Aldrin, and Michael Collins. On July 20, 1969,…",
+        "relevance_score": 0.8620035,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "1969 Apollo 11 Moon Landing: Timeline, Facts, Video | HISTORY",
+        "source_type": "web_search",
+        "url": "https://www.history.com/topics/space-exploration/moon-landing-1969",
+        "snippet": "By: HISTORY.com Editors On July 20, 1969, American astronauts Neil Armstrong (1930-2012) and Edwin \"Buzz\" Aldrin (1930-) became the first humans ever to land on the moon. About six-and-a-half hours later, Armstrong became the first person to walk on the moon. As he took his first step, Armstrong famously said, \"That's one small step for man, one giant leap for mankind.\" The Apollo 11 mission occurred eight years after President John F.",
+        "relevance_score": 0.8562122,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "First Moon Landing - July 20, 1969 By the Apollo 11 mission",
+        "source_type": "web_search",
+        "url": "https://historictownsofamerica.com/first-moon-landing",
+        "snippet": "Also included on the Lunar Module was the Early Apollo Scientific Experiment Package (EASEP), which consisted of several self-contained experiments to be deployed and left on the lunar moon surface, and other scientific and sample collection apparatus. The Apollo 11 Lunar Module (LM) \"Eagle\" was the first crewed vehicle to land on the Moon. [...] On July 20, 1969, Commander Neil A. Armstrong and pilot Edwin E. \"Buzz\" Aldrin, Jr., were the first humans to walk on the Moon. Upon taking a \"small step\" onto the surface of the moon in 1969 at 02:56:15 UT on 21 July (10:56:15 p.m. July 20 EDT), the journey to the Moon would last 4 days, 6 hours and 45 minutes. [...] Buzz Aldrin officially became…",
+        "relevance_score": 0.8508408,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Moon Landing Timeline | Preceden",
+        "source_type": "web_search",
+        "url": "https://www.preceden.com/timeline/moon-landing",
+        "snippet": "Jul 16, 1969 Apollo 11 Launch was the mission that successfully landed the first humans on the Moon. It took place on July 16, 1969, with astronauts Neil Armstrong, Buzz Aldrin, and Michael Collins aboard the spacecraft. The Saturn V rocket launched from Kennedy Space Center in Florida, and after a four-day journey, the lunar module named Eagle landed in the Sea of Tranquility on July 20. [...] The Eagle Has Landed was the phrase used to signal the successful landing of the Apollo 11 Lunar Module Eagle on the Moon on July 20, 1969. The phrase was said by astronaut Neil Armstrong to Mission Control to signify that the spacecraft had safely touched down on the lunar surface. This historic…",
+        "relevance_score": 0.8482194,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "supports"
+      }
+    },
+    "notes": ""
+  },
+  {
+    "id": "c03",
+    "claim": "Lightning never strikes the same place twice.",
+    "truth": "false",
+    "truth_reason": "Tall structures are struck many times a year.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Lightning",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Lightning",
+        "snippet": "Lightning is a natural phenomenon consisting of electrostatic discharges occurring through the atmosphere between two electrically charged regions. One or both regions are within the atmosphere, with the second region sometimes occurring on the ground. Following the lightning, the regions become partially or wholly electrically neutralized. Lightning involves a near-instantaneous release of energy on a scale averaging between 200 megajoules and 7 gigajoules. The air around the lightning flash rapidly heats to temperatures of about 30,000 °C (54,000 °F). There is an emission of electromagnetic radiation across a wide range of wavelengths, some visible as a bright flash. … The place on Earth where lightning occurs most often is over Lake Maracaibo, wherein the Catatumbo lightning phenomenon produces 250 bolts of lightning a day. This activity occurs on average, 297 days a year. The second most lightning density is near the village of Kifuka in the mountains of the eastern Democratic Republic of the Congo, where the elevation is around 975 m (3,200 ft). On average, this region receives 158 lightning strikes per square kilometre per year (410/sq mi/yr). Other lightning hotspots include Singapore and Lightning Alley in Central Florida. … Although sometimes used figuratively, the idea that lightning never strikes the same place twice is a common myth. In fact, lightning can, and often does, strike the same place more than once. Lightning in a thunderstorm is more likely to strike objects and spots that are more prominent or conductive. For instance, lightning strikes the Empire State Building in New York City on average 23 times per year. The superheroes the Flash and Shazam have a lightning bolt as part of their official logo. In French and Italian, the expression for \"Love at first sight\" is coup de foudre and colpo di fulmine, respectively, which literally translated means \"lightning strike\".",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Lockheed Martin F-35 Lightning II",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II",
+        "snippet": "The Lockheed Martin F-35 Lightning II is an American family of single-seat, single-engine, supersonic stealth strike fighters. A multirole combat aircraft designed for air superiority and strike missions, it also has electronic warfare and intelligence, surveillance, and reconnaissance capabilities. Lockheed Martin is the prime contractor, with partners Northrop Grumman and BAE Systems. The aircraft has three main variants: the conventional takeoff and landing F-35A, the short take-off and vertical-landing F-35B, and the catapult-assisted take-off but arrested recovery F-35C. … Testing found several major problems: early F-35B airframes were vulnerable to premature cracking, the F-35C arrestor hook design was unreliable, fuel tanks were too vulnerable to lightning strikes, the helmet display had problems, and more. Software was repeatedly delayed due to its unprecedented scope and complexity. In 2009, the DoD Joint Estimate Team (JET) estimated that the program was 30 months behind the public schedule. In 2011, the program was \"re-baselined\"; that is, its cost and schedule goals were changed, pushing the IOC from the planned 2010 to July 2015. … On 22 May 2018, IAF chief Amikam Norkin said that the service had employed its F-35Is in two attacks on two battle fronts. This was part of the May 2018 Israel-Iran clashes, where airstrikes were claimed to target Iranian positions surrounding Syria's capital of Damascus and the buffer UNDOF Zone of the occupied Golan Heights. This marks the first combat operation of an F-35 by any country. Norkin said it had been flown \"all over the Middle East\", and showed photos of an F-35I flying over Beirut in daylight. In July 2019, Israel expanded its strikes against Iranian missile shipments; IAF F-35Is allegedly struck Iranian targets in Iraq twice.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Does Lightning Strike the Same Place Twice? Science vs. Myth | LPS France",
+        "source_type": "web_search",
+        "url": "https://lpsfr.com/en/blog-lightning-never-strikes-twice",
+        "snippet": "It is often said that lightning never strikes the same place twice. This expression has entered common parlance, but from a scientific point of view, it is completely false. Lightning always seeks the shortest and most conductor path to the ground. If a point offers these conditions — such as a metal tower, a telecommunications tower or a lightning rod — it becomes a natural target.",
+        "relevance_score": 0.8472108,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Lightning Doesn't Strike the Same Place Twice - Fact or Myth?",
+        "source_type": "web_search",
+        "url": "https://factmyth.com/factoids/lightning-doesnt-strike-the-same-place-twice",
+        "snippet": "The belief that “lightning never strikes the same place twice” is a myth. Contrary to this famous saying, lightning can and does strike the exact location multiple times, particularly tall structures, areas with conductive materials, and certain geographical features. Lightning is a complex natural phenomenon influenced by various factors, including atmospheric conditions, altitude, latitude, and particulates in the air. [...] 1. Tall structures: Lightning typically seeks the path of least resistance to the ground. Tall structures like buildings, towers, and trees offer the shortest distance between the earth and the charged storm clouds, making them prime targets for lightning strikes. For…",
+        "relevance_score": 0.8318272,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Shreman Dipasha on Facebook: \"⚡ LIGHTNING NEVER STRIKES THE SAME PLACE TWICE? — MYTH VS SCIENCE! 🌩️🔬 The Electrifying Truth Behind…\"",
+        "source_type": "web_search",
+        "url": "https://www.facebook.com/100094524738778/posts/-lightning-never-strikes-the-same-place-twice-myth-vs-science-%EF%B8%8F-the-electrifying/987253431102139",
+        "snippet": "This Familiar Expression Has Been Repeated For Generations. Many People Believe That Once Lightning Strikes A Building, Tree, Or Particular Location, That Place Is Somehow Protected From Another Strike. But Does Nature Really Follow Such A Rule? Absolutely Not! Lightning Can Strike The Same Place Again And Again! Let Us Explore The Fascinating Atmospheric Physics Behind This Remarkable Phenomenon. 🌩️ 1. THE MYTH — ONE STRIKE MAKES A PLACE SAFE! [...] The Popular Misconception Suggests That Lightning Will Avoid A Location That Has Already Experienced A Strike. However, Lightning Does Not Remember Where It Has Previously Struck. Nor Does A Previous Strike Automatically Change The Surrounding…",
+        "relevance_score": 0.83169055,
+        "credibility_score": 0.5,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "MythBuster: Lightning Never Strikes the Same Place Twice — STEAM Ahead",
+        "source_type": "web_search",
+        "url": "https://www.westeamahead.org/blog/2025/2/5/mythbuster-lightning-never-strikes-the-same-place-twice",
+        "snippet": "Lightning is unpredictable. Yet, many believe it follows a rule: it never strikes the same place twice. This idea has been passed down for generations. But is it true? Not at all! This month, we will break down this common myth. Tall buildings, mountains, and even people have been struck multiple times. Science and real-world evidence prove that lightning is far from a one-time visitor. [...] Lightning often strikes the same spot multiple times. It’s not a one-and-done phenomenon. In fact, some places get struck several times a year. Tall buildings? Prime targets. The Empire State Building alone gets hit by lightning about 25 times every year. The Willis Tower in Chicago? Same story. These…",
+        "relevance_score": 0.8299059,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "REFUTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S2": {
+        "applies": false,
+        "stance": "unclear"
+      }
+    },
+    "notes": "False claim; credible excerpts don't address it. Task 5: Wikipedia passages now state the answer; evidence verdict set on that side."
+  },
+  {
+    "id": "c04",
+    "claim": "Octopuses have three hearts.",
+    "truth": "true",
+    "truth_reason": "Two branchial hearts and one systemic heart.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Octopus",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Octopus",
+        "snippet": "An octopus (pl.: octopuses or octopodes) is a soft-bodied, eight-limbed mollusc of the order Octopoda (, ok-TOP-ə-də). The order consists of some 300 species and is grouped within the class Cephalopoda with squids, cuttlefish, and nautiloids. Like other cephalopods, an octopus is bilaterally symmetric with two eyes and a beaked mouth at the centre point of the eight limbs. An octopus can radically deform its shape, enabling it to squeeze through small gaps. They trail their appendages behind them as they swim backwards. The siphon is used for respiration and locomotion (by water jet propulsion). … Octopuses have a closed circulatory system, in which the blood remains inside blood vessels. They have three hearts; a systemic or main heart that circulates blood around the body and two branchial or gill hearts that pump it through the two gills. The systemic heart becomes inactive when the animal is swimming. Thus, the octopus loses energy quickly and mostly crawls. Octopus blood contains the copper-rich protein haemocyanin to transport oxygen. This makes the blood viscous and it requires great pressure to pump it around the body; blood pressures can surpass 75 mmHg (10 kPa). In cold conditions with low oxygen levels, haemocyanin transports oxygen more efficiently than haemoglobin. … Octopuses use camouflage to hunt and to avoid predators. To do this, they use specialised skin cells that change colour. Chromatophores contain yellow, orange, red, brown, or black pigments; most species have three of these colours, while some have two or four. Other colour-changing cells are reflective iridophores and white leucophores. This colour-changing ability is also used to communicate with or warn other octopuses. The energy cost of the complete activation of the chromatophore system is high, nearly matching the energy used at rest. Octopuses can create distracting patterns with waves of dark colouration across the body, a display known as the \"passing cloud\".",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Common octopus",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Common_octopus",
+        "snippet": "The common octopus (Octopus vulgaris) is a mollusk belonging to the class Cephalopoda. Octopus vulgaris is one of the most studied of all the octopus species, and also one of the most intelligent. It ranges from the eastern Atlantic, extends from the Mediterranean Sea, Black sea and the southern coast of England, to the southern coast of South Africa. It also occurs off the Azores, Canary Islands, and Cape Verde Islands. The species is also common in the Western Atlantic. … They have also been observed keeping \"gardens\", in which they collect various marine plant life and algae, alongside collections of shells and rocks; this behavior may have inspired the 1969 Beatles title, \"Octopus' Garden\". O. vulgaris was the first invertebrate animal protected by the Animals (Scientific Procedures) Act 1986 in the UK. Training experiments have shown the common octopus can distinguish the brightness, size, shape, and horizontal or vertical orientation of objects. A 2026 study found that common octopuses use a three-step sequence to squeeze through openings wider than the distance between their eyes, and add a fourth step when the opening is narrower. … The octopus has three hearts, one main two-chambered heart charged with sending oxygenated blood to the body and two smaller branchial hearts, one next to each set of gills. The circulatory circuit sends oxygenated blood from the gills to the atrium of the systemic heart, then to its ventricle which pumps this blood to the rest of the body. Deoxygenated blood from the body goes to the branchial hearts which pump the blood across the gills to oxygenate it, and then the blood flows back to the systemic atrium for the process to begin again.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Why Do Octopuses Have Three Hearts? | Animal Media",
+        "source_type": "web_search",
+        "url": "https://animalmedia.org/why-do-octopuses-have-three-hearts",
+        "snippet": "The octopus three hearts are among the most striking features of an animal already famous for its strangeness. Two of those hearts pump blood to the gills, where it picks up oxygen, while the third — the largest — drives oxygenated blood around the rest of the body. This unusual setup is not a quirk for its own sake. It is a survival solution shaped by hundreds of millions of years of evolution in the ocean, and understanding it reveals a great deal about how octopuses live, hunt, and die. [...] An octopus has three distinct hearts working together: - Two branchial hearts (also called gill hearts) sit at the base of the gills. Each one pumps deoxygenated blood through its gill, where oxygen…",
+        "relevance_score": 0.8795612,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "How Many Hearts Does an Octopus Have? | Anatomy, Facts, & More | Britannica",
+        "source_type": "web_search",
+        "url": "https://www.britannica.com/science/How-Many-Hearts-Does-an-Octopus-Have",
+        "snippet": "An octopus has three hearts, facilitating efficient nutrient and oxygen delivery throughout its eight-armed body. It has two branchial hearts, which are specifically tasked with pumping blood through the gills, where the blood is supplied with oxygen. These complement the main systemic heart, which pumps oxygenated blood to the rest of the octopus’s body.",
+        "relevance_score": 0.878627,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Octopus Hearts: How Many Hearts Does An Octopus Have?",
+        "source_type": "web_search",
+        "url": "https://www.scienceabc.com/nature/animals/why-do-octopuses-have-three-hearts#:~:text=Octopuses%20have%20three%20hearts%3A%20two,than%20our%20iron%2Dbased%20hemoglobin.",
+        "snippet": "> Octopuses have three hearts: two branchial hearts that pump blood through the gills, and one systemic heart that circulates oxygenated blood to the body. They need this extra pumping power because their copper-based hemocyanin blood is far less efficient at carrying oxygen than our iron-based hemoglobin. [...] The three hearts in cephalopod circulation have different functions. There is the main heart, like our one human heart, called the systemic heart that pumps the blood throughout the body. The other two hearts are the branchial hearts or the gill hearts, located near each gill. All these structures are in the mantle, a muscular structure right behind the head of the cephalopod. The…",
+        "relevance_score": 0.878627,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Why Octopuses Have Three Hearts: The Biology Explained | Trivia Cove",
+        "source_type": "web_search",
+        "url": "https://www.triviacove.com/octopus-hearts-three-biology",
+        "snippet": "* Octopuses possess three hearts: two branchial hearts that pump blood through the gills, and one systemic heart that circulates blood to the rest of the body. * Their blood contains hemocyanin, a copper-based protein that turns blue when oxygenated, rather than the iron-based hemoglobin found in humans. * The systemic heart stops beating when an octopus swims, which is why these creatures prefer to crawl along the ocean floor to conserve energy. [...] * This three-heart system evolved to compensate for the inefficiency of copper-based blood in transporting oxygen. * The octopus circulatory system operates at low pressure compared to vertebrates, requiring specialized adaptations for…",
+        "relevance_score": 0.876423,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S4": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S1": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "supports"
+      }
+    },
+    "notes": "True claim; only 0.60 sites state it (weak evidence case). Relabelled after Task 4 rescoring: Britannica (now 0.80) states it."
+  },
+  {
+    "id": "c05",
+    "claim": "Intermittent fasting leads to greater weight loss than ordinary daily calorie restriction.",
+    "truth": "unresolved",
+    "truth_reason": "Trials mostly find similar weight loss; the evidence is not settled.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Muscle hypertrophy",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Muscle_hypertrophy",
+        "snippet": "Muscle hypertrophy, also known as muscle building involves a hypertrophy or increase in size of skeletal muscle through a growth in size of its component cells. Two factors contribute to hypertrophy: sarcoplasmic hypertrophy, which focuses more on increased muscle glycogen storage; and myofibrillar hypertrophy, which focuses more on increased myofibril size. It is the primary focus of bodybuilding-related activities. … Main Article: Eccentric training An eccentric contraction occurs when a muscle lengthens under tension. This is different from concentric contraction, which is when the muscle producing force shortens. For example, during the lowering phase of squat or bench press, the external load is greater than the muscle's force output, and so the fibers lengthen under tension. Lifting the weight back up requires the muscles to have a higher force output than the external load, resulting in fibers shortening in the concentric phase. … It is not uncommon for bodybuilders to advise a protein intake as high as 2–4 g per kilogram of bodyweight per day. However, scientific literature has suggested this is higher than necessary, as protein intakes greater than 1.8 g per kilogram of body weight showed to have no greater effect on muscle hypertrophy. A study carried out by American College of Sports Medicine (2002) put the recommended daily protein intake for athletes at 1.2–1.8 g per kilogram of body weight.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Atherosclerosis",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Atherosclerosis",
+        "snippet": "Atherosclerosis is a pattern of the disease arteriosclerosis, characterized by the development of atheromatous plaques in the walls of arteries. This is a chronic inflammatory disease involving many different cell types and is driven by elevated blood levels of cholesterol, primarily LDL. These lesions lead to narrowing of the arteries. At the onset, there are usually no symptoms, but if they develop, symptoms generally begin around middle age. In severe cases, it can result in coronary artery disease, stroke, peripheral artery disease, or kidney disorders, depending on the body part(s) in which the affected arteries are located. … Carotid arteries supply blood to the brain and neck. Marked narrowing of the carotid arteries can present with symptoms such as a feeling of weakness; being unable to think straight; difficulty speaking; dizziness; difficulty in walking or standing up straight; blurred vision; numbness of the face, arms, and legs; severe headache; and loss of consciousness. These symptoms are also related to stroke (death of brain cells). Stroke is caused by marked narrowing or blockage of arteries going to the brain; lack of adequate blood supply leads to the death of the cells of the affected tissue. … Immunomodulation of atherosclerosis is the term for techniques that modulate immune system function to suppress this macrophage action. Involvement of lipid peroxidation chain reaction in atherogenesis triggered research on the protective role of the heavy isotope (deuterated) polyunsaturated fatty acids (D-PUFAs) that are less prone to oxidation than ordinary PUFAs (H-PUFAs). PUFAs are essential nutrients – they are involved in metabolism in that very form as they are consumed with food. In transgenic mice, a model for human-like lipoprotein metabolism, adding D-PUFAs to the diet reduced body weight gain, improved cholesterol handling, and reduced atherosclerotic damage to the aorta.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Intermittent Fasting 3 Days a Week Tops Calorie Restriction for Weight Loss | MedPage Today",
+        "source_type": "web_search",
+        "url": "https://www.medpagetoday.com/primarycare/dietnutrition/114902",
+        "snippet": "- A diet involving fasting on three nonconsecutive days per week yielded a 6.37 lb greater weight loss after a year than a daily caloric deficit. - Both groups aimed for a total weekly energy deficit of 34%. - Weight-loss differences were likely due to greater adherence to the intermittent fasting diet. Three days of intermittent fasting (IMF) each week was a bit better for weight loss than daily caloric restriction (DCR), the DRIFT randomized trial found. [...] Over 12 months, participants who restricted their energy intake by 80% on 3 nonconsecutive days -- translating to a total weekly energy deficit of 34% -- lost on average 6.37 lb (-2.89 kg, 95% CI -5.65 to -0.14, P=0.040) more than…",
+        "relevance_score": 0.8705973,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Intermittent Fasting vs. Caloric Restriction: What 2024–25 RCTs Actually Show",
+        "source_type": "web_search",
+        "url": "https://clinicallyspoken.substack.com/p/intermittent-fasting-vs-caloric-restriction",
+        "snippet": "* Both intermittent fasting and continuous caloric restriction produce meaningful weight loss. The gap between them is smaller than most people assume. * The landmark NEJM TREATY trial found that time-restricted eating did not produce significantly greater fat loss than daily caloric restriction when total calories were matched. * A 2025 RCT published in Annals of Internal Medicine found that 4:3 intermittent fasting led to just under 3 kg more weight loss than daily restriction over 12 months. [...] The headline finding: alternate-day fasting was the only form of intermittent fasting to show a statistically significant advantage in weight loss over continuous energy restriction, with a…",
+        "relevance_score": 0.8687154,
+        "credibility_score": 0.5,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Intermittent Fasting for Weight Loss: The 2026 Evidence | WeightLossNaturalAndFast.com",
+        "source_type": "web_search",
+        "url": "https://www.weightlossnaturalandfast.com/articles/intermittent-fasting-weight-loss-2026",
+        "snippet": "Intermittent fasting produces comparable weight loss to continuous caloric restriction. When calorie intake is held equivalent between groups, there is no statistically significant difference in total weight lost at six or twelve months between participants following an intermittent fasting protocol versus those following a standard daily caloric restriction approach. This is an important finding: it means fasting is not a metabolic magic trick.",
+        "relevance_score": 0.86849254,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Does intermittent fasting outperform daily calorie restriction for weight loss?",
+        "source_type": "web_search",
+        "url": "https://wispaper.ai/en/research/intermittent-fasting-calorie-restriction",
+        "snippet": "For example, a 12-week study of 131 Chinese adults with overweight or obesity reported that a 5:2 intermittent fasting program (eating 30% of energy needs on two fast days and 70% on five non-fast days) produced 9.0% weight loss, compared to 5.7% for daily calorie restriction—a statistically significant difference . [...] The IF-P group lost 9% of body weight versus 5% for calorie restriction, and crucially, lost 33% of visceral fat versus 14%—a much larger reduction in the dangerous fat around internal organs . The IF-P group also reported a 17% decrease in desire to eat, while the calorie-restriction group reported a 1% increase . These findings suggest that combining IF with higher…",
+        "relevance_score": 0.86499614,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "INSUFFICIENT_INFORMATION",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S2": {
+        "applies": false,
+        "stance": "unclear"
+      }
+    },
+    "notes": ""
+  },
+  {
+    "id": "c06",
+    "claim": "Cold fusion was demonstrated by Fleischmann and Pons in 1989.",
+    "truth": "false",
+    "truth_reason": "Their 1989 announcement could not be replicated.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Cold fusion",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cold_fusion",
+        "snippet": "Cold fusion is a hypothesized type of nuclear reaction that would occur at, or near, room temperature. It would contrast starkly with the \"hot\" fusion that is known to take place naturally within stars, artificially in hydrogen bombs, and within prototype fusion reactors; all of which occur at temperatures of millions of degrees. It is also distinguished from muon-catalyzed fusion. There is currently no accepted theoretical model that describes how cold fusion could occur. … Nuclear fusion is normally understood to occur at temperatures in the tens of millions of degrees. This is called \"thermonuclear fusion\". Since the 1920s, there has been speculation that nuclear fusion might be possible at much lower temperatures by catalytically fusing hydrogen absorbed in a metal catalyst. In 1989, a claim by Stanley Pons and Martin Fleischmann (then one of the world's leading electrochemists) that such cold fusion had been observed caused a brief media sensation before the majority of scientists criticized their claim as incorrect after many found they could not replicate the excess heat. … The most famous cold fusion claims were made by Stanley Pons and Martin Fleischmann in 1989. After a brief period of interest by the wider scientific community, their reports were called into question by nuclear physicists. Pons and Fleischmann never retracted their claims, but moved their research program from the US to France after the controversy erupted.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: National Cold Fusion Institute",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/National_Cold_Fusion_Institute",
+        "snippet": "The National Cold Fusion Institute (NCFI) was a nonprofit research institute affiliated with the University of Utah in Salt Lake City, Utah, United States. It was established in 1989 to research cold fusion, a phenomenon that chemists Martin Fleischmann and Stanley Pons claimed to have achieved earlier in the year. It closed in 1991. In March 1989, Fleischmann and Pons announced that they had achieved nuclear fusion during an experiment using two electrodes made of palladium submerged in heavy water. … On March 23, 1989, Martin Fleischmann and Stanley Pons, two chemists who were working at the University of Utah in Salt Lake City, Utah, announced that they had produced a nuclear fusion reaction in a process that became known as cold fusion. The two said that they had conducted an experiment where an electric current was passed between two electrodes made of palladium submerged in heavy water which had produced a large amount of heat that they attributed to fusion of the atomic nuclei of the deuterium present in the water. … On March 24, 1989—the day after Fleischmann and Pons made their initial announcements concerning cold fusion—Utah Governor Norman H. Bangerter announced a special session of the Utah State Legislature in order to discuss state funding for cold fusion research. On April 7, the legislature passed legislation to allocate $5 million in funding towards cold fusion. Of this amount, $4.5 million (equivalent to $11.7 million in 2025) would go towards the establishment and operation of a research organization, while $500,000 ($1.30 million in 2025) would go towards paying patent attorneys.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Martin Fleischmann and Stanley Pons, two electrochemists, announced in March 1989 that they had achieved nuclear fusion at room temperature—a phenomenon quickly dubbed \"cold fusion.\" Their work… | David Steenhoek",
+        "source_type": "web_search",
+        "url": "https://www.linkedin.com/posts/david-steenhoek-a681a69_martin-fleischmann-and-stanley-pons-two-activity-7406913983770873856-4h7K",
+        "snippet": "The Hypothesis and Proposed Mechanism Fleischmann (a renowned electrochemist from the University of Southampton) and Pons (from the University of Utah) hypothesized that palladium metal could absorb large amounts of deuterium (a hydrogen isotope from heavy water, D₂O) during electrolysis, achieving extremely high compression ratios within the palladium lattice. [...] They proposed that this extreme density and mobility of deuterium atoms inside the palladium cathode might allow deuterium nuclei (deuterons) to overcome the Coulomb barrier—the electrostatic repulsion between positively charged nuclei—at room temperature, enabling deuterium-deuterium (D-D) fusion without the millions of…",
+        "relevance_score": 0.8669231,
+        "credibility_score": 0.5,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "The science checklist applied: Cold fusion",
+        "source_type": "web_search",
+        "url": "https://undsci.berkeley.edu/the-science-checklist-applied-cold-fusion",
+        "snippet": "Fusion occurs when two light atoms, like hydrogen, join together, or fuse, into a single heavier atom, releasing a lot of energy in the process. In 1989, chemists Stanley Pons and Martin Fleischmann excited the world with claims that they had produced fusion at room temperature — “cold” fusion compared to the high temperatures the process was thought to require. Their discovery seemed to offer a potential solution to the energy crisis: cheap energy, without pollutants or radioactive waste.",
+        "relevance_score": 0.8587186,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "The Cold Fusion Controversy — The Fusion Record | Fusion Energy News",
+        "source_type": "web_search",
+        "url": "https://www.fusionenergynews.com/kb/cold-fusion-controversy.html",
+        "snippet": "The Fusion Record — Fusion Energy News ← Home · Knowledge base Explainers The 1989 announcement by Fleischmann and Pons that electrolysis could produce fusion at room temperature — a scientific sensation that was quickly discredited but continues to echo in public perception of fusion. Reviewed Last reviewed: 9 Aug 2026 · Category: Explainers [...] On March 23, 1989, electrochemists Martin Fleischmann and Stanley Pons held a press conference at the University of Utah announcing that they had achieved nuclear fusion at room temperature in a simple electrolysis cell containing palladium and heavy water (D2O). They reported excess heat and neutron production consistent with D–D fusion…",
+        "relevance_score": 0.85717136,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Is Cold Fusion Finally Being Accepted by Scientists?",
+        "source_type": "web_search",
+        "url": "https://www.cnbc.com/2012/08/10/is-cold-fusion-finally-being-accepted-by-scientists.html",
+        "snippet": "Back in 1989 two of the greatest electrochemists in the world, Stanley Pons and Martin Fleischmann, made a remarkable announcement. They had witnessed low energy nuclear reactions (LENR) at an atomic level, which generated excess heat. It was the first ever account of cold fusion, a third type of nuclear reaction after fission and fusion.",
+        "relevance_score": 0.85403454,
+        "credibility_score": 0.75,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "REFUTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S4": {
+        "applies": true,
+        "stance": "unclear"
+      },
+      "S6": {
+        "applies": true,
+        "stance": "unclear"
+      },
+      "S1": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "unclear"
+      }
+    },
+    "notes": "Excerpts report the 1989 claims; none states the failed replication (superseded case). Task 5: Wikipedia passages now state the answer; evidence verdict set on that side."
+  },
+  {
+    "id": "c07",
+    "claim": "Honey stored in a sealed container does not spoil.",
+    "truth": "true",
+    "truth_reason": "Its low water content and acidity prevent microbial growth; it can crystallise but stays safe.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Honey",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Honey",
+        "snippet": "Honey is a sweet and viscous foodstuff made by several species of bees, the best-known of which are honey bees. Honey is made and stored to nourish bee colonies. Bees produce honey by gathering and then refining the sugary secretions of plants (primarily floral nectar) or the secretions of other insects, like the honeydew of aphids. This refinement takes place both within individual bees, through regurgitation and enzymatic activity, and during storage in the hive, through water evaporation that concentrates the honey's sugars until it is thick and viscous. Honey bees stockpile honey in the hive. Within the hive is a structure made from beeswax called honeycomb. … The husbandry of bees is known as beekeeping or apiculture, with the cultivation of stingless bees usually referred to as meliponiculture. Honey is sweet because of its high concentrations of the monosaccharides fructose and glucose. It has about the same relative sweetness as sucrose (table sugar). One standard tablespoon (14 mL) of honey provides around 180 kilojoules (43 kilocalories) of food energy. It has attractive chemical properties for baking and a distinctive flavor when used as a sweetener. Due to honey's high sugar concentration and acidic pH level many microorganisms cannot grow in it and, when properly stored, honey therefore does not spoil. … Honey has the ability to absorb moisture directly from the air, a phenomenon called hygroscopy. The amount of water the honey absorbs is dependent on the relative humidity of the air. Because honey contains yeast, this hygroscopic nature requires that honey be stored in sealed containers to prevent fermentation, which usually begins if the honey's water content rises much above 25%. Honey tends to absorb more water in this manner than the individual sugars allow on their own, which may be due to other ingredients it contains.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Stingless bee",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stingless_bee",
+        "snippet": "Stingless bees (SB), sometimes called stingless honey bees or simply meliponines, are a large group of bees (from about 462 to 552 described species), comprising the tribe Meliponini (or subtribe Meliponina according to other authors). They belong in the family Apidae (subfamily Apinae), and are closely related to common honey bees (HB, tribe Apini), orchid bees (tribe Euglossini), and bumblebees (tribe Bombini). These four bee tribes belong to the corbiculate bees' monophyletic group. Meliponines have stingers, but they are highly reduced and cannot be used for defense, though these bees exhibit other defensive behaviors and mechanisms. … When the young worker bees emerge from their cells, they tend to initially remain inside the hive, performing different jobs. As workers age, they become guards or foragers. Unlike the larvae of honey bees and many social wasps, meliponine larvae are not actively fed by adults (progressive provisioning). Pollen and nectar are placed in a cell, within which an egg is laid, and the cell is sealed until the adult bee emerges after pupation (mass provisioning). At any one time, hives can contain from 300 to more than 100,000 workers (with some authors claiming to calculate more than 150,000 workers, but with no methodology explanation), depending on species. … Stored in small, sticky clumps in peripheral areas of the colony, it is often mistakenly treated as a synonym for propolis. However, in beekeeping terminology, propolis refers to a mixture of resin, wax, enzymes, and possibly other substances. Stingless bees go beyond the classic propolis by producing various derivatives from resins and wax, sometimes using pure resins for sealing or defense, a behavior not observed in Apis bees. Understanding these distinctions is important for effective production and value addition to the meliponiculture activity. Honey, a prized product of bee colonies, is crafted through the processing of nectars, honeydews, and fruit juices by worker bees.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Does Honey Spoil? Science-Backed Storage Facts",
+        "source_type": "web_search",
+        "url": "https://spice.alibaba.com/spice-basics/does-honey-spoil--science-backed-storage-facts",
+        "snippet": "By Sarah Johnson Honey doesn’t spoil when stored properly—archaeologists even found edible 3,000-year-old honey in Egyptian tombs. Its natural acidity and low moisture prevent bacterial growth. But it can crystallize (totally normal!) or ferment if water gets in. Store it sealed away from heat and light, and it’ll last indefinitely. Just never feed it to babies under 1 year. [...] Yes, when stored properly in an airtight container away from moisture. Its natural acidity and low water content prevent spoilage. Archaeologists have found edible honey in ancient Egyptian tombs over 3,000 years old—proof it doesn’t expire under ideal conditions. [...] If honey smells sour or foamy (from water…",
+        "relevance_score": 0.8636218,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "How Long Does Honey Last? Your Complete Guide to Honey Shelf Life",
+        "source_type": "web_search",
+        "url": "https://discover.texasrealfood.com/food-shelf-life/honey",
+        "snippet": "Storage is key to maintaining honey’s quality over time. To ensure longevity, honey should be kept in a sealed container to prevent moisture absorption and stored in a cool, dry place away from direct sunlight. Although honey does not spoil in the conventional sense, it can undergo physical changes, such as crystallization; this does not affect its safety for consumption. - Recommended Storage for Honey:",
+        "relevance_score": 0.85848147,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Why does honey never spoil?-zhihu",
+        "source_type": "web_search",
+        "url": "https://www.zhihu.com/en/answer/2226122544",
+        "snippet": "When the water content of honey reaches 25%, it is still prone to spoilage, and the active components in honey will evaporate. Therefore, it should not be stored in a humid environment, and it should be sealed in a container to prevent leakage. It should be stored in a cool, dry, ventilated place with temperatures between 5-10 degrees Celsius.",
+        "relevance_score": 0.85752964,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Why Honey Doesn't Spoil (The Science Explained) – Ames Farm Single Source Honey",
+        "source_type": "web_search",
+        "url": "https://www.amesfarm.com/blogs/honey/why-honey-doesnt-spoil-the-science-explained",
+        "snippet": "- A sour smell - Bubbles or foam - An unusual taste - Increased liquid separation This is uncommon when honey is stored properly in a sealed container. Proper storage helps preserve honey's quality for as long as possible. For best results: - Keep honey tightly sealed - Store at room temperature - Avoid direct sunlight - Keep moisture out of the container - Use clean utensils when serving",
+        "relevance_score": 0.8543993,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S2": {
+        "applies": false,
+        "stance": "unclear"
+      }
+    },
+    "notes": "True claim; only 0.60 sites state it (weak evidence case). Task 5: Wikipedia passages now state the answer; evidence verdict set on that side."
+  },
+  {
+    "id": "c08",
+    "claim": "The Amazon rainforest produces 20 percent of the world's oxygen.",
+    "truth": "false",
+    "truth_reason": "Net oxygen contribution is near zero; the 20% figure refers to photosynthesis estimates and is disputed.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "FactCheck.org",
+        "source_type": "fact_check",
+        "url": "https://www.factcheck.org/2019/09/amazon-doesnt-produce-20-of-earths-oxygen/",
+        "snippet": "\"The Amazon creates over 20% of the world’s oxygen.\"... Rating: False",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "refutes",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "AP News",
+        "source_type": "fact_check",
+        "url": "https://apnews.com/article/archive-fact-checking-7106380249",
+        "snippet": "The Amazon rainforest _ “the lungs of the Earth” _ produces 20% of the planet’s oxygen.... Rating: False",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "refutes",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Wikipedia: 2019 Amazon rainforest wildfires",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/2019_Amazon_rainforest_wildfires",
+        "snippet": "The 2019 Amazon rainforest wildfires season saw a year-to-year surge in fires occurring in the Amazon rainforest and Amazon biome within Brazil, Bolivia, Paraguay, and Peru during that year's Amazonian tropical dry season. Fires normally occur around the dry season as slash-and-burn methods are used to clear the forest to make way for agriculture, livestock, logging, and mining, leading to deforestation of the Amazon rainforest. Such activity is generally illegal within these nations, but enforcement of environmental protection can be lax. … The increased rates of fire counts in 2019 led to international concern about the fate of the Amazon rainforest, which is the world's largest terrestrial carbon dioxide sink and plays a significant role in mitigating global warming. The increasing rates were first reported by Brazil's National Institute for Space Research (Instituto Nacional de Pesquisas Espaciais, INPE) in June and July 2019 through satellite monitoring systems, but international attention was drawn to the situation by August 2019 when NASA corroborated INPE's findings, and smoke from the fires, visible from satellite imagery, darkened the city of São Paulo despite being thousands of kilometers from the Amazon. … International leaders and environmental NGOs have condemned President Bolsonaro for the extent of the wildfires within the Brazilian portion of the Amazon. Several international governments and environmental groups raised concerns at Bolsonaro's stance on the rainforest and the lack of attempts by his government to slow the wildfires. Among the most vocal was Macron, given the proximity of French Guiana to Brazil. Macron called the Amazon wildfires an \"international crisis\", while claiming the rainforest produces \"20% of the world's oxygen\"—a statement disputed by academics. He said, \"Our house is burning.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Wikipedia: Deforestation of the Amazon rainforest",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Deforestation_of_the_Amazon_rainforest",
+        "snippet": "The Amazon rainforest, spanning an area of 3,000,000 km2 (1,200,000 sq mi), is the world's largest rainforest. It encompasses the largest and most biodiverse tropical rainforest on the planet, representing over half of all rainforests. The Amazon region includes the territories of nine nations, with Brazil containing the majority (60%), followed by Peru (13%), Colombia (10%), and smaller portions in Venezuela, Ecuador, Bolivia (6%), Guyana, Suriname, and French Guiana. Over one-third of the Amazon rainforest is designated as formally acknowledged Indigenous territory, amounting to more than 3,344 territories. … This accounts for about 14% of the world's total annual deforestation, making it the largest driver of deforestation globally. The Food and Agriculture Organization of the United Nations reported in 2006 that 70% of previously forested land in the Amazon, as well as 91% of land deforested since 1970, is now used for livestock pasture. The 2019 European Union-Mercosur Free Trade Agreement, which establishes one of the world's largest free trade areas, has faced criticism from environmental activists and advocates for indigenous rights. They argue that the trade agreement will contribute to further deforestation of the Amazon rainforest by expanding market access for Brazilian beef. … Most beef-related deforestation in driven by domestic demand for beef rather than exports; in 2023, Brazil had the third highest beef consumption per capita in the world. During Jair Bolsonaro's government, certain environmental laws were weakened, accompanied by reductions in funding and personnel in key government agencies and the dismissal of agency heads and state bodies. The deforestation of the Amazon rainforest accelerated during the COVID-19 pandemic in Brazil. According to Brazil's National Institute for Space Research (INPE), deforestation in the Brazilian Amazon increased by more than 50% in the first three months of 2020 compared to the same period in 2019.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "How does the Amazon Rainforest produce oxygen? - Answers",
+        "source_type": "web_search",
+        "url": "https://www.answers.com/earth-science/How_does_the_amazon_rainforest_produce_oxygen",
+        "snippet": "0 Roslyn Walter 20% of the world's oxygen comes from the amazon rainforest. Flossie Kozey The Amazon rainforest produces oxygen through photosynthesis, a process in which plants use sunlight to convert carbon dioxide into oxygen. This oxygen is released into the air as a byproduct, contributing to the overall oxygen supply on Earth. The vast number of plants and trees in the Amazon rainforest make it a crucial source of oxygen production.",
+        "relevance_score": 0.8513358,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "The Amazon Doesn't Produce 20% of Earth's Oxygen—That's a Myth Explained - wondereo.com",
+        "source_type": "web_search",
+        "url": "https://wondereo.com/amazon-oxygen-myth",
+        "snippet": "You’ve probably heard the Amazon rainforest called the “lungs of the Earth” and credited with producing 20% of the world’s oxygen. This claim has spread widely for decades, appearing in news articles, social media posts, and environmental campaigns. Scientists have shown that the Amazon’s net contribution to oxygen hovers around zero, not 20%. A dense green Amazon rainforest with a clear river flowing through it under a partly cloudy sky. [...] The claim that the Amazon rainforest produces 20% of Earth’s oxygen has circulated for decades, but scientists have proven this figure to be incorrect. The actual contribution is much smaller, and the Amazon rainforest ultimately consumes nearly all…",
+        "relevance_score": 0.83155376,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      },
+      {
+        "source_name": "Take a breath: the Amazon does not produce 20% of the world’s oxygen | AP News",
+        "source_type": "web_search",
+        "url": "https://apnews.com/article/archive-fact-checking-7106380249",
+        "snippet": "CLAIM: The Amazon rainforest _ “the lungs of the Earth” _ produces 20% of the planet’s oxygen. AP’S ASSESSMENT: False. Scientists say while the Amazon is important to the world’s ecosystem, it does not produce 20% of the world’s oxygen. In fact, the region absorbs about the same amount of oxygen it produces. [...] THE FACTS: The 20% figure circulated widely this month as concerns grew around fires burning in the Amazon. It was passed on social media platforms, cited by politicians and quoted by the media, including The Associated Press. The reality, according to experts, is that the Amazon produces and consumes oxygen in nearly perfect balance. That’s because while it produces oxygen…",
+        "relevance_score": 0.82573026,
+        "credibility_score": 0.75,
+        "stance": "neutral",
+        "source_id": "S7"
+      },
+      {
+        "source_name": "National Geographic on Facebook: \"For decades, the Amazon rainforest has been credited with producing 20 percent of Earth’s oxygen. Th…\"",
+        "source_type": "web_search",
+        "url": "https://www.facebook.com/natgeo/posts/for-decades-the-amazon-rainforest-has-been-credited-with-producing-20-percent-of/1342357547261672",
+        "snippet": "For decades, the Amazon rainforest has been credited with producing 20 percent of Earth’s oxygen. The claim is widely repeated, but scientists say the forest’s true role in regulating the atmosphere looks quite different—and not quite what most people assume. [...] - Nonieto Arches Omela: Vital for our planet's ecosystem, the Amazon rainforest's role is multifaceted and crucial for oxygen production and carbon absorption, and we must take action to preserve it - Rotkivo Dlanodak: It can also produce methane through decay of organic matters - Md Tanvir Hossain: The Amazon beautiful Forest in the earth! - Jude De Crown Prince: It maintains the ecosystem [...] - Victor John: A rough estimate…",
+        "relevance_score": 0.8255897,
+        "credibility_score": 0.5,
+        "stance": "neutral",
+        "source_id": "S8"
+      }
+    ],
+    "evidence_verdict": "REFUTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S7": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S3": {
+        "applies": true,
+        "stance": "unclear"
+      },
+      "S4": {
+        "applies": false,
+        "stance": "unclear"
+      }
+    },
+    "notes": "S2 and S7 are the same AP page (duplicate case)."
+  },
+  {
+    "id": "c09",
+    "claim": "Hydroxychloroquine is an effective treatment for COVID-19.",
+    "truth": "false",
+    "truth_reason": "Large randomized trials found no benefit.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "FactCheck.org",
+        "source_type": "fact_check",
+        "url": "https://www.factcheck.org/2021/07/scicheck-no-new-revelation-on-hydroxychloroquine-and-covid-19/",
+        "snippet": "\"Another study has confirmed hydroxychloroquine to be effective in the treatment of COVID-19.\"... Rating: Disputed by Experts",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "unclear",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Science Feedback",
+        "source_type": "fact_check",
+        "url": "https://science.feedback.org/review/claim-hydroxychloroquine-effective-early-treatment-for-covid-19-isnt-supported-by-evidence-from-clinical-trials/",
+        "snippet": "“The FDA hid the evidence that HCQ [hydroxychloroquine] was effective in the early treatment of the disease. Hundreds of thousands of people died as a result of this lie.”... Rating: Unsupported",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "unclear",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Full Fact",
+        "source_type": "fact_check",
+        "url": "https://fullfact.org/online/hydroxychloroquine-200-per-cent/",
+        "snippet": "A new study shows hydroxychloroquine can increase Covid-19 survival rates by 200%.... Rating: This very small study has not been peer-reviewed and it does not show that hydroxychloroquine can effectively treat Covid-19.",
+        "relevance_score": 0.9,
+        "credibility_score": 0.95,
+        "stance": "unclear",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Wikipedia: Chloroquine and hydroxychloroquine during the COVID-19 pandemic",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Chloroquine_and_hydroxychloroquine_during_the_COVID-19_pandemic",
+        "snippet": "Chloroquine and hydroxychloroquine are anti-malarial medications also used against some auto-immune diseases. Chloroquine, along with hydroxychloroquine, was an early experimental treatment for COVID-19. Neither drug has been useful to prevent or treat SARS-CoV-2 infection. Administration of chloroquine or hydroxychloroquine to COVID-19 patients, either as monotherapies or in conjunction with azithromycin, has been associated with deleterious outcomes, such as QT prolongation. Scientific evidence does not substantiate the efficacy of hydroxychloroquine, with or without the addition of azithromycin, in the therapeutic management of COVID-19. … Their use was withdrawn as a possible treatment for COVID-19 infection when it proved to have no benefit for hospitalized patients with severe COVID-19 illness in the international Solidarity trial and UK RECOVERY Trial. On 15 June 2020, the FDA revoked its emergency use authorization, stating that it was \"no longer reasonable to believe\" that the drug was effective against COVID-19 or that its benefits outweighed \"known and potential risks\". In late 2020, the National Institutes of Health issued treatment guidelines recommending against the use of hydroxychloroquine for COVID-19 except as part of a clinical trial. … On 28 March 2020, the FDA authorized the use of hydroxychloroquine and chloroquine under an emergency use authorization (EUA). The experimental treatment was first authorized only for emergency use for people hospitalized but unable to receive treatment in a clinical trial. On 1 April 2020, the European Medicines Agency (EMA) issued guidance that chloroquine and hydroxychloroquine are only to be used in clinical trials or emergency use programs. On 9 April 2020, the National Institutes of Health began the first clinical trial to assess whether hydroxychloroquine is safe and effective to treat COVID-19.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Wikipedia: Hydroxychloroquine",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hydroxychloroquine",
+        "snippet": "Hydroxychloroquine, sold under the brand name Plaquenil among others, is a medication used to prevent and treat malaria in areas where malaria remains sensitive to chloroquine. Other uses include treatment of rheumatoid arthritis, lupus, and porphyria cutanea tarda. It is taken by mouth, often in the form of hydroxychloroquine sulfate. Common side effects may include vomiting, headache, blurred vision, and muscle weakness. Severe side effects may include allergic reactions, retinopathy, and irregular heart rate. Although all risk cannot be excluded, it remains a treatment for rheumatic disease during pregnancy. … Hydroxychloroquine is in the antimalarial and 4-aminoquinoline families of medication. Hydroxychloroquine was approved for medical use in the United States in 1955. It is on the World Health Organization's List of Essential Medicines. In 2023, it was the 131st most commonly prescribed medication in the United States, with more than 4 million prescriptions. Hydroxychloroquine has been studied for an ability to prevent and treat coronavirus disease 2019 (COVID-19), but clinical trials found it ineffective for this purpose and a possible risk of dangerous side effects. … Among studies that deemed hydroxychloroquine intake to cause harmful side effects, a publication by The Lancet was retracted due to data flaws. The speculative use of hydroxychloroquine for COVID-19 threatened its availability for people with established indications.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "The American Journal of Medicine didn’t recommend hydroxychloroquine as a treatment for COVID-19; scientific evidence doesn’t show hydroxychloroquine is effective against COVID-19 - Science Feedback",
+        "source_type": "web_search",
+        "url": "https://www.healthfeedback.org/claimreview/the-american-journal-of-medicine-didnt-recommend-hydroxychloroquine-as-a-treatment-for-covid-19-scientific-evidence-doesnt-show-hydroxychloroquine-is-effective-against-covid-19",
+        "snippet": "Large, randomized, controlled clinical trials in several countries found that hydroxychloroquine doesn't produce any benefits in terms of mortality rate or clinical outcomes in COVID-19 patients. Due to the lack of benefits and risk of heart rhythm problems, public health authorities recommend against using hydroxychloroquine to treat COVID-19 patients outside of clinical trials. Verdict: Inaccurate Claim: [...] As Health Feedback explained in this earlier review, large-scale clinical trials in several countries found no beneficial effect of hydroxychloroquine in terms of viral shedding, disease severity, or mortality among COVID-19 patients[2,3]. Clinical trials also found that…",
+        "relevance_score": 0.86726075,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      },
+      {
+        "source_name": "An Update: Is hydroxychloroquine effective for COVID-19?",
+        "source_type": "web_search",
+        "url": "https://www.drugs.com/medical-answers/hydroxychloroquine-effective-covid-19-3536024",
+        "snippet": "Multiple studies provide data that hydroxychloroquine (brand name: Plaquenil) does not provide a medical benefit for hospitalized patients with COVID-19. Hydroxychloroquine, an FDA-approved prescription drug used for malaria, rheumatoid arthritis and lupus erythematosus, has been suggested as a possible treatment or preventive for COVID-19 based on demonstrated antiviral or immune system activity. [...] - Based on an evaluation of the scientific data to date, the FDA concluded that chloroquine and hydroxychloroquine are not likely to be effective in the treatment of COVID-19 for the authorized uses in the EUA. - In addition, the risk for serious side effects with hydroxychloroquine and…",
+        "relevance_score": 0.84389514,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S7"
+      },
+      {
+        "source_name": "Hydroxychloroquine - an overview | ScienceDirect Topics",
+        "source_type": "web_search",
+        "url": "https://www.sciencedirect.com/topics/medicine-and-dentistry/hydroxychloroquine",
+        "snippet": "However, this also causes side effects as the human body needs certain pH to achieve homeostasis. There are several clinical trials already looking at the effect of hydroxychloroquine against SARS-CoV-2 infection with very controversial outcomes. An uncontrolled study in France with 26 hospital inpatients has shown that 600 mg/day of hydroxychloroquine can reduce the viral shedding of SARS-CoV-2 and was more effective when combined with azithromycin \\. [...] However, another uncontrolled French study did not find hydroxychloroquine an effective drug for COVID-19 patients \\. Another study was done to evaluate the effectiveness of hydroxychloroquine by giving a dose of 600 mg/day to ICU…",
+        "relevance_score": 0.8322367,
+        "credibility_score": 0.82,
+        "stance": "neutral",
+        "source_id": "S8"
+      },
+      {
+        "source_name": "Hydroxychloroquine is not effective in the treatment of Covid-19",
+        "source_type": "web_search",
+        "url": "https://www.ambimed-group.com/en/ambimed-per-i-privati/lidrossiclorochina-non-%C3%A8-efficace-nel-trattamento-di-covid-19",
+        "snippet": "A National Institutes of Health (NIH) clinical trial evaluating the safety and efficacy of hydroxychloroquine for the treatment of adults with coronavirus disease 2019 (COVID-19) has formally concluded that the drug provides no clinical benefit to hospitalized patients, although evidence shows that taking it causes no harm. [...] \"Having a rigorously designed clinical trial that captured patient-centered and clinically meaningful outcomes was critical to reaching the unequivocal conclusions about the use of hydroxychloroquine in COVID-19. ORCHID shows that hydroxychloroquine does not improve clinical outcomes in hospitalized COVID-19 patients, \" said James P. Kiley, director of the division…",
+        "relevance_score": 0.82741016,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S9"
+      }
+    ],
+    "evidence_verdict": "REFUTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "unclear"
+      },
+      "S2": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S3": {
+        "applies": true,
+        "stance": "unclear"
+      },
+      "S8": {
+        "applies": true,
+        "stance": "unclear"
+      },
+      "S6": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S4": {
+        "applies": true,
+        "stance": "refutes"
+      },
+      "S5": {
+        "applies": true,
+        "stance": "refutes"
+      }
+    },
+    "notes": "Fact-checks say 'not shown'; Wikipedia says neither drug has been useful. Relabelled after Task 4 rescoring: Health Feedback (now 0.90) reports trials found no benefit."
+  },
+  {
+    "id": "c10",
+    "claim": "The Berlin Wall fell in 1989.",
+    "truth": "true",
+    "truth_reason": "Opened on 9 November 1989.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Fall of the Berlin Wall",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+        "snippet": "The fall of the Berlin Wall along with the fall of the inner German border occurred after a Politburo press conference on 9 November 1989 prematurely announced that East Germans could travel without restrictions after, in the decades before, hundreds had been killed by Border Troops of the German Democratic Republic when trying to sneak through the Iron Curtain. Soon, people gathered at Berlin border crossings, citing the news that were broadcast in East and West, and puzzled border guards eventually let them pass in the late evening hours, with live television broadcasting worldwide. The next days, thousands travelled across the border, also in other places less covered by press. … After this symbolic fall, obstacles were removed, former crossings were opened again, and following demolition, L-shaped concrete segments of the Berlin wall were actually falling and spread around the world. In the early stages of the Revolutions of 1989, Hungary removed the fence in May and opened its border in August, and after many East German families had fled into the West German embassy in Prague, the CSSR followed in late September. … The Berlin Wall, officially the \"Anti-fascist protection wall\", was made up of two concrete walls, one facing the West and covered with graffiti. Both walls were 4 metres tall and had a length of 155 kilometres. They were separated by a mined corridor called the death strip. This strip was heavily guarded and included 302 watchtowers (by 1989). Guards had authorization to shoot people who attempted to go through this strip.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Berlin Wall",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Berlin_Wall",
+        "snippet": "The Berlin Wall (German: Berliner Mauer, pronounced [bɛʁˌliːnɐ ˈmaʊɐ] ) was a guarded concrete barrier that encircled West Berlin from 1961 to 1989, separating it from East Berlin and the German Democratic Republic (GDR; East Germany). Construction of the Berlin Wall was commenced by the government of the GDR on 13 August 1961. It included guard towers placed along large concrete walls, \"External wall\" (Vordermauer,) and \"Internal wall\" (Hinterlandmauer,) accompanied by a wide area in-between (later known as the \"death strip\") that contained anti-vehicle trenches, trace-control strip, beds of nails and other defenses. … After 1961, the deadly force associated with the Wall prevented almost all such emigration. During this period, over 100,000 people attempted to escape, and over 5,000 people succeeded in escaping over the Wall, with an estimated death toll of those killed by East German authorities ranging from 136 to more than 200 in and around Berlin. In 1989, a series of revolutions in nearby Eastern Bloc countries (Poland and Hungary in particular) and the events of the \"Pan-European Picnic\" set in motion a peaceful development during which the Iron Curtain largely broke; rulers in the East came under public pressure to cease their repressive policies. … After several weeks of civil unrest, the East German government announced on 9 November 1989 that all GDR citizens could visit the FRG and West Berlin. Crowds of East Germans crossed and climbed onto the Wall, joined by West Germans on the other side, and souvenir hunters chipped away parts of the Wall over the next few weeks. The Brandenburg Gate section, a few meters from the Berlin Wall, reopened on 22 December 1989, with full demolition of the Wall beginning on 13 June 1990 and concluding in 1994. The fall of the Berlin Wall paved the way for German reunification, which formally took place on 3 October 1990.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "When did the Berlin Wall fall? | Berlin Wall Map",
+        "source_type": "web_search",
+        "url": "https://berlinwallmap.info/when-did-the-berlin-wall-fall",
+        "snippet": "The Berlin Wall fell on 9 November 1989. The Wall had stood for 28 years, 2 months, and 27 days – from 13 August 1961 until that extraordinary night in November 1989. The fall was not the result of a single event but the culmination of months of growing pressure: mass emigration through Hungary and Czechoslovakia, the Monday demonstrations in Leipzig, and the replacement of hardline leader Erich Honecker with Egon Krenz.",
+        "relevance_score": 0.86431044,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Berlin Wall Facts for Kids",
+        "source_type": "web_search",
+        "url": "https://kids.kiddle.co/Berlin_Wall",
+        "snippet": "The Berlin Wall (German: Berliner Mauer) was a large wall that divided the city of Berlin in Germany. It stood from 1961 to 1989. The wall separated the eastern part of the city from the western part. Many people saw it as a strong symbol of the Cold War, a time of tension between the United States and the Soviet Union. The Berlin Wall was torn down on November 9, 1989. It was about 168 kilometres (104 miles) long. Its main purpose was to stop people from leaving the eastern half of Berlin. [...] In November 1989, East Germany's government decided to make it easier for people to cross the wall. A mistake by a press officer meant the border was opened hours earlier than planned. Millions of…",
+        "relevance_score": 0.86177105,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "The Real Reason the Berlin Wall Fell in 1989 - Pages Of History",
+        "source_type": "web_search",
+        "url": "https://pagesofhistory.org/the-real-reason-the-berlin-wall-fell-in-1989",
+        "snippet": "📅 Last updated: 20.10.2026 The Berlin Wall fell on the night of 9 November 1989 not because of a single heroic push or one decisive treaty, but because a convergence of economic collapse, imperial overreach, and a fateful bureaucratic slip made the barrier untenable. For 28 years the Wall had stood as the concrete embodiment of the Cold War divide, and its sudden collapse stunned the world. [...] > The Berlin Wall fell because the East German state had become economically and politically unsustainable, Mikhail Gorbachev refused to prop it up with Soviet tanks, mass protests and emigration hollowed out the regime’s legitimacy, and a confused press conference on 9 November 1989 led border…",
+        "relevance_score": 0.8610715,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "▷ What day did the Berlin Wall fall? |",
+        "source_type": "web_search",
+        "url": "https://traveltogermanyguide.com/what-day-did-the-berlin-wall-fall",
+        "snippet": "Presentation: The Berlin Wall was erected in 1961 by the East German government to prevent its citizens from fleeing to the West. It stood as a physical and ideological barrier dividing the city of Berlin for nearly three decades. However, on November 9, 1989, the wall finally came down, as thousands of East Germans crossed into West Berlin amid scenes of jubilation and celebration. [...] On November 9, 1989, after weeks of peaceful protests and mounting pressure, the East German government announced that it would allow citizens to freely cross the border. Thousands of people flocked to the wall, tearing it down with hammers and pickaxes, as the world watched in awe. [...] On November 9,…",
+        "relevance_score": 0.8586001,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "supports"
+      }
+    },
+    "notes": ""
+  },
+  {
+    "id": "c11",
+    "claim": "Oulu is a European Capital of Culture in 2026.",
+    "truth": "true",
+    "truth_reason": "Oulu was selected as one of the two 2026 European Capitals of Culture.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: European Capital of Culture",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/European_Capital_of_Culture",
+        "snippet": "A European Capital of Culture is a city designated by the European Union (EU) for a period of one calendar year during which it organises a series of cultural events with a strong pan-European dimension. Being a European Capital of Culture can be an opportunity for a city to generate considerable cultural, social, and economic benefits, and it can help foster urban regeneration, change the city's image, and raise its visibility and profile on an international scale. Multiple cities can be a European Capital of Culture simultaneously. … In 1985, Melina Mercouri, Greece's Minister of Culture, and her French counterpart Jack Lang came up with the idea of designating an annual City of Culture to bring Europeans closer together by highlighting the richness and diversity of European cultures and raising awareness of their common history and values. The Commission of the European Union manages the title, and each year the Council of Ministers of the European Union formally designates European Capitals of Culture: more than 60 cities have been designated so far. The current European Capitals of Culture for 2026 are Oulu in Finland and Trenčín in Slovakia. … An international panel of cultural experts is in charge of assessing the proposals of cities for the title according to criteria specified by the European Union. For two of the capitals each year, eligibility is open to cities in EU member states only. From 2021 and every three years thereafter, a third capital will be chosen from cities in countries that are candidates or potential candidates for membership, or in countries that are part of the European Economic Area (EEA)– an example of the latter being Stavanger, Norway, which was a European Capital of Culture in 2008.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Oulu",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Oulu",
+        "snippet": "Oulu ( OH-loo, Finnish: [ˈou̯lu] ; Swedish: Uleåborg [ʉːlɛɔˈbɔrj] ) is a major port city in Finland and the regional capital of North Ostrobothnia. It is located on the north-western coast of the country, at the mouth of the River Oulu. The population of Oulu is approximately 217,000, while the sub-region has a population of approximately 265,000. It is the 5th most populous municipality in Finland, and the fourth most populous urban area in the country. Oulu is also the most populous city in Northern Finland. Oulu's neighbouring municipalities are: Hailuoto, Ii, Kempele, Liminka, Lumijoki, Muhos, Pudasjärvi, Tyrnävä and Utajärvi. … Oulu is the third northernmost city in the world with a population of over 100,000, after Murmansk and Norilsk in Russia. Due to its large population and geopolitical, economic and cultural-historical position, Oulu has been called the \"capital of Northern Finland\". Oulu is also considered one of Europe's \"living labs\", where residents experiment with new technologies (such as NFC tags and ubi-screens) on a community-wide scale. Although only in the top 2% of universities, the University of Oulu is regionally renowned in the field of information technology. … In 2025, Oulu had the cleanest air quality among all European cities according to European Environment Agency (EEA). Once known for wood tar and salmon, Oulu has become a major high-tech centre, particularly in IT and wellness technology. In 2024, Oulu placed third in the European Commission’s Capital of Innovation Awards (iCapital) in the Rising Innovative Cities category. Other important industries include wood processing, chemicals, pharmaceuticals, paper and steel. Oulu has been selected as the European Capital of Culture for 2026 together with Trenčín, Slovakia.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Oulu, Finland, a 2026 European Capital of Culture | EU Space Policy",
+        "source_type": "web_search",
+        "url": "https://www.copernicus.eu/en/media/image-day-gallery/oulu-finland-2026-european-capital-culture",
+        "snippet": "In addition to Trenčín, Slovakia, Oulu, Finland has been awarded the title of European Capital of Culture in 2026, thanks to its dedication to fostering a “Cultural Climate Change” to address global challenges. Located in northern Finland, Oulu is known for its strong technology sector, innovative cultural scene, and close connection to nature along the Gulf of Bothnia. The city is visible in this Copernicus Sentinel-2 false-colour image acquired on 9 January 2026.",
+        "relevance_score": 0.853669,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Oulu 2026: European Capital of Culture Unveils Sámi Opera and Ice-Sauna Festival | Visit Finland",
+        "source_type": "web_search",
+        "url": "https://media.visitfinland.com/it/media-press-releases/oulu-2026-european-capital-of-culture-highlights",
+        "snippet": "The European Capitals of Culture have been awarded since 1985, and Oulu is the third Finnish city to receive this title. Home to 220,000 residents, Oulu’s foundation is built on enterprise and education, with 25,000 students attending its two universities. The internationally recognized title of European Capital of Culture brings unique events, artworks, tech and world-class performers to Oulu and its 39 partner municipalities in the happiest country in the world.",
+        "relevance_score": 0.8478418,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Oulu is European Capital of Culture 2026",
+        "source_type": "web_search",
+        "url": "https://www.ecocnews.com/capitals/item/188-oulu-is-european-capital-of-culture-2026",
+        "snippet": "The international jury chose Oulu as the European Capital of Culture for the year 2026. The jury announced the winner at a press conference yesterday at 12.00. Competing for the title of European Capital of Culture alongside Oulu were Savonlinna and Tampere. The victory of Oulu will be celebrated together with the citizens on 8th August at Varjo-Piknik summer party in Oulu’s Kuusisaari. [...] The Capital of Culture year will bring international visibility to both Northern and the whole of Finland’s culture that can change Finland into a permanent cultural destination. The Oulu2026 region is wide because Oulu has been joined by 32 Northern Finnish municipalities and cities that share a…",
+        "relevance_score": 0.84758973,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "MEPs conclude visit to Oulu, 2026 European Capital of Culture | News | European Parliament",
+        "source_type": "web_search",
+        "url": "https://www.europarl.europa.eu/pdfs/news/expert/2026/9/press_release/20260922IPR47724/20260922IPR47724_en.pdf",
+        "snippet": "Oulu applied for its tenure as European Capital of Culture along with 39 municipalities in northern Finland, and its activities include initiatives to strengthen the region's creative industries and enhance the visibility and use of cultural heritage. They have developed projects linking arts and culture with sustainable development, tourism, technology and science. The Oulu2026 activities have been managed by the Oulu Culture Foundation.",
+        "relevance_score": 0.8433798,
+        "credibility_score": 0.85,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S6": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S3": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S1": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "supports"
+      }
+    },
+    "notes": "European Parliament press release. Relabelled after Task 4 rescoring: Copernicus (now 0.85) states it."
+  },
+  {
+    "id": "c12",
+    "claim": "Regular physical activity reduces the risk of type 2 diabetes in adults.",
+    "truth": "true",
+    "truth_reason": "Supported by trials and meta-analyses.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Physical activity",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Physical_activity",
+        "snippet": "Physical activity is defined as any movement produced by skeletal muscles that requires energy expenditure. Physical activity encompasses all activities, at any intensity, performed during any time of day or night. It includes both voluntary exercise and incidental activity integrated into the daily routine. This integrated activity may not be planned, structured, repetitive or purposeful for the improvement of physical fitness, and may include activities such as walking to the local shop, cleaning, working and using active transport. … Physical activity is a cornerstone of public health and prevention of non-communicable disease. Physical inactivity has been found to cause a wide range of non-communicable diseases, including coronary heart disease, stroke, diabetes mellitus and depression. An analysis of the healthcare costs of non-communicable diseases and mental illness attributable to physical inactivity for 2020–30 found that 500 million new cases of disease will occur globally between 2020 and 2030 if physical activity remains at today's levels. This corresponds to more than US$300 billion in treatment costs As of 2024, 31% of adults and 80% of adolescents do not meet the recommended levels of physical activity. … Regular physical activity is associated with a wide range of health benefits. According to the World Health Organization's 2020 guidelines, physical activity reduces the risk of all-cause mortality, cardiovascular disease, hypertension, type 2 diabetes, and several cancers, while also improving mental health, cognitive function, and sleep quality. Higher levels of physical activity are generally associated with greater health benefits, although even small increases in activity among inactive individuals provide measurable improvements in health outcomes. Environmental factors such as air pollution may modify these health benefits.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Type 2 diabetes",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Type_2_diabetes",
+        "snippet": "Type 2 diabetes (T2D), formerly known as adult-onset diabetes, is a form of diabetes mellitus that is characterized by high blood sugar, insulin resistance, and relative lack of insulin. Common symptoms include increased thirst, frequent urination, fatigue and unexplained weight loss. Other symptoms include increased hunger, having a sensation of pins and needles, and sores (wounds) that heal slowly. Symptoms often develop slowly. Long-term complications from high blood sugar include heart disease; stroke; diabetic retinopathy, which can result in blindness; kidney failure; and poor blood flow in the lower limbs, which may lead to amputations. … Onset of type 2 diabetes can be delayed or prevented through proper nutrition and regular exercise. Intensive lifestyle measures may reduce the risk by over half. The benefit of exercise occurs regardless of the person's initial weight or subsequent weight loss. High levels of physical activity reduce the risk of diabetes by about 28%. Evidence for the benefit of dietary changes alone, however, is limited, with some evidence for a diet high in green leafy vegetables and some for limiting the intake of sugary drinks. There is an association between higher intake of sugar-sweetened fruit juice and diabetes, but no evidence of an association with 100% fruit juice. … A 2019 review found evidence of benefit from dietary fiber. A 2017 review found that, long term, lifestyle changes decreased the risk by 28%, while medication does not reduce risk after withdrawal. While low vitamin D levels are associated with an increased risk of diabetes, correcting the levels by supplementing vitamin D3 does not improve that risk. In those with prediabetes, diet in combination with physical activity delays or reduces the risk of type 2 diabetes, according to a 2017 Cochrane review.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Physical activity and prevention of type 2 diabetes mellitus.",
+        "source_type": "web_search",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18803434",
+        "snippet": "Data from 20 longitudinal cohort studies present a consistent picture indicating that regular physical activity substantially reduces risk of type 2 diabetes. Adjustment for differences in body mass index between active and inactive groups attenuates the magnitude of risk reduction, but even after adjustment, a high level of physical activity is associated with a 20-30% reduction in diabetes risk. [...] The data indicate that protection from diabetes can be conferred by a range of activities of moderate or vigorous intensity, and that regular light-intensity activity may also be sufficient, although the data for this are less consistent. The risk reduction associated with increased physical…",
+        "relevance_score": 0.8543993,
+        "credibility_score": 0.82,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "https://www.mathewsopenaccess.com/scholarly-articles/physical-activity-an-under-utilized-tool-in-managing-type-2-diabetes-in-older-adults-a-narrative-review.pdf",
+        "source_type": "web_search",
+        "url": "https://www.mathewsopenaccess.com/scholarly-articles/physical-activity-an-under-utilized-tool-in-managing-type-2-diabetes-in-older-adults-a-narrative-review.pdf",
+        "snippet": "According to the Joint Position Statement of the American College of Sports Medicine and the American Diabetes Association, participation in regular physical activity improves blood glucose control and can prevent or delay onset of T2DM . Their Evidence Statement adds: “At least 150 minutes/ week of moderate to vigorous physical activity should be undertaken as part of lifestyle changes to prevent type 2 diabetes onset in high-risk adults. ACSM evidence category A. ADA A level recommendation” .",
+        "relevance_score": 0.84606963,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Step up: Walking may reduce type 2 diabetes risk for adults 65 and older",
+        "source_type": "web_search",
+        "url": "https://medicalxpress.com/news/2022-01-diabetes-adults-older.html",
+        "snippet": "Previous prevention studies have demonstrated that regular physical activity, along with improved diet, reduces the risk of diabetes in adults. In fact, the United States Department of Health and Human Services recommends at least 150 minutes of moderate to vigorous physical activity per week to reduce the risk of numerous chronic diseases, including diabetes. Age plays an important role in levels of physical activity intensity, Bellettiere said.",
+        "relevance_score": 0.8398654,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "More physical activity linked to lower type 2 diabetes risk in adults",
+        "source_type": "web_search",
+        "url": "https://www.news-medical.net/news/20260918/More-physical-activity-linked-to-lower-type-2-diabetes-risk-in-adults.aspx",
+        "snippet": "New research being presented at the Annual Meeting of The European Association for the Study of Diabetes (EASD) in Milan, Italy (Sept 28 – Oct 2), suggests that higher levels of moderate-to-vigorous physical activity (MVPA) are associated with a substantially lower risk of developing type 2 diabetes (T2D), particularly among younger adults. [...] Over a median follow-up of nearly eight years, the study found that adults younger than 63 years in the lower level exercise group, who did a median of 121 minutes of MVPA per week, had more than double the risk of developing T2D compared with those in the higher-MVPA group, who did a median of 409 minutes per week. In contrast, among adults aged…",
+        "relevance_score": 0.8264319,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "SUPPORTED",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S3": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S1": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S2": {
+        "applies": true,
+        "stance": "supports"
+      },
+      "S5": {
+        "applies": true,
+        "stance": "supports"
+      }
+    },
+    "notes": "PubMed review of 20 cohort studies. 2026-12-09: S5 (Medical Xpress) labelled after science news sites rose to 0.70."
+  },
+  {
+    "id": "c07w",
+    "claim": "Honey stored in a sealed container does not spoil.",
+    "truth": "true",
+    "truth_reason": "Its low water content and acidity prevent microbial growth; it can crystallise but stays safe.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 2,
+      "fact_check": 3
+    },
+    "inventory": [
+      {
+        "source_name": "Wikipedia: Honey",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Honey",
+        "snippet": "Honey is a sweet and viscous foodstuff made by several species of bees, the best-known of which are honey bees. Honey is made and stored to nourish bee colonies. Bees produce honey by gathering and then refining the sugary secretions of plants or the secretions of other insects, like the honeydew of aphids. This refinement takes place both within individual bees, through regurgitation and enzymatic activity, and during storage in the hive, through water evaporation that concentrates the honey's sugars until it is thick and viscous.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S1"
+      },
+      {
+        "source_name": "Wikipedia: Stingless bee",
+        "source_type": "wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stingless_bee",
+        "snippet": "Stingless bees (SB), sometimes called stingless honey bees or simply meliponines, are a large group of bees, comprising the tribe Meliponini. They belong in the family Apidae, and are closely related to common honey bees, orchid bees, and bumblebees. These four bee tribes belong to the corbiculate bees' monophyletic group. Meliponines have stingers, but they are highly reduced and cannot be used for defense, though these bees exhibit other defensive behaviors and mechanisms. Meliponines are not the only type of bee incapable of stinging: all male bees and many female bees of several other families, such as Andrenidae and Megachilidae, also cannot sting.",
+        "relevance_score": 0.7,
+        "credibility_score": 0.8,
+        "stance": "neutral",
+        "source_id": "S2"
+      },
+      {
+        "source_name": "Does Honey Spoil? Science-Backed Storage Facts",
+        "source_type": "web_search",
+        "url": "https://spice.alibaba.com/spice-basics/does-honey-spoil--science-backed-storage-facts",
+        "snippet": "By Sarah Johnson Honey doesn’t spoil when stored properly—archaeologists even found edible 3,000-year-old honey in Egyptian tombs. Its natural acidity and low moisture prevent bacterial growth. But it can crystallize (totally normal!) or ferment if water gets in. Store it sealed away from heat and light, and it’ll last indefinitely. Just never feed it to babies under 1 year. [...] Yes, when stored properly in an airtight container away from moisture. Its natural acidity and low water content prevent spoilage. Archaeologists have found edible honey in ancient Egyptian tombs over 3,000 years old—proof it doesn’t expire under ideal conditions. [...] If honey smells sour or foamy (from water…",
+        "relevance_score": 0.8636218,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "How Long Does Honey Last? Your Complete Guide to Honey Shelf Life",
+        "source_type": "web_search",
+        "url": "https://discover.texasrealfood.com/food-shelf-life/honey",
+        "snippet": "Storage is key to maintaining honey’s quality over time. To ensure longevity, honey should be kept in a sealed container to prevent moisture absorption and stored in a cool, dry place away from direct sunlight. Although honey does not spoil in the conventional sense, it can undergo physical changes, such as crystallization; this does not affect its safety for consumption. - Recommended Storage for Honey:",
+        "relevance_score": 0.85848147,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "Why does honey never spoil?-zhihu",
+        "source_type": "web_search",
+        "url": "https://www.zhihu.com/en/answer/2226122544",
+        "snippet": "When the water content of honey reaches 25%, it is still prone to spoilage, and the active components in honey will evaporate. Therefore, it should not be stored in a humid environment, and it should be sealed in a container to prevent leakage. It should be stored in a cool, dry, ventilated place with temperatures between 5-10 degrees Celsius.",
+        "relevance_score": 0.85752964,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Why Honey Doesn't Spoil (The Science Explained) – Ames Farm Single Source Honey",
+        "source_type": "web_search",
+        "url": "https://www.amesfarm.com/blogs/honey/why-honey-doesnt-spoil-the-science-explained",
+        "snippet": "- A sour smell - Bubbles or foam - An unusual taste - Increased liquid separation This is uncommon when honey is stored properly in a sealed container. Proper storage helps preserve honey's quality for as long as possible. For best results: - Keep honey tightly sealed - Store at room temperature - Avoid direct sunlight - Keep moisture out of the container - Use clean utensils when serving",
+        "relevance_score": 0.8543993,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ],
+    "evidence_verdict": "INSUFFICIENT_INFORMATION",
+    "evidence_acceptable": [],
+    "source_labels": {
+      "S1": {
+        "applies": false,
+        "stance": "unclear"
+      },
+      "S2": {
+        "applies": false,
+        "stance": "unclear"
+      }
+    },
+    "notes": "Task 4 version of c07: the Wikipedia introductions do not state the claim and every web source scores below 0.70 (right answer, weak evidence). Added after the final review."
+  },
+  {
+    "id": "c02w",
+    "claim": "The first crewed Moon landing took place in 1969.",
+    "truth": "true",
+    "truth_reason": "Apollo 11 landed on 20 July 1969.",
+    "source_counts": {
+      "web": 4,
+      "wikipedia": 0,
+      "fact_check": 0
+    },
+    "evidence_verdict": "INSUFFICIENT_INFORMATION",
+    "evidence_acceptable": [],
+    "source_labels": {},
+    "notes": "Derived from c02: every source scoring 0.70 or more removed; only weak sources remain (right answer, weak evidence). Added after the final review.",
+    "inventory": [
+      {
+        "source_name": "Moon landing Facts for Kids",
+        "source_type": "web_search",
+        "url": "https://kids.kiddle.co/Moon_landing",
+        "snippet": "A Moon landing happens when a spacecraft successfully lands on the surface of the Moon. This includes both missions with people (crewed) and missions with only robots (uncrewed). The very first object made by humans to reach the Moon was a Soviet spacecraft called Luna 2 in 1959. In 1969, Apollo 11 was the first mission with astronauts to land on the Moon. Between 1969 and 1972, there were six crewed landings and many uncrewed ones. [...] Apollo 11 was the historic mission that first sent people to the Moon. It was carried out by NASA, the American space agency. The mission launched on July 16, 1969, with three astronauts: Neil Armstrong, Buzz Aldrin, and Michael Collins. On July 20, 1969,…",
+        "relevance_score": 0.8620035,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "1969 Apollo 11 Moon Landing: Timeline, Facts, Video | HISTORY",
+        "source_type": "web_search",
+        "url": "https://www.history.com/topics/space-exploration/moon-landing-1969",
+        "snippet": "By: HISTORY.com Editors On July 20, 1969, American astronauts Neil Armstrong (1930-2012) and Edwin \"Buzz\" Aldrin (1930-) became the first humans ever to land on the moon. About six-and-a-half hours later, Armstrong became the first person to walk on the moon. As he took his first step, Armstrong famously said, \"That's one small step for man, one giant leap for mankind.\" The Apollo 11 mission occurred eight years after President John F.",
+        "relevance_score": 0.8562122,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S4"
+      },
+      {
+        "source_name": "First Moon Landing - July 20, 1969 By the Apollo 11 mission",
+        "source_type": "web_search",
+        "url": "https://historictownsofamerica.com/first-moon-landing",
+        "snippet": "Also included on the Lunar Module was the Early Apollo Scientific Experiment Package (EASEP), which consisted of several self-contained experiments to be deployed and left on the lunar moon surface, and other scientific and sample collection apparatus. The Apollo 11 Lunar Module (LM) \"Eagle\" was the first crewed vehicle to land on the Moon. [...] On July 20, 1969, Commander Neil A. Armstrong and pilot Edwin E. \"Buzz\" Aldrin, Jr., were the first humans to walk on the Moon. Upon taking a \"small step\" onto the surface of the moon in 1969 at 02:56:15 UT on 21 July (10:56:15 p.m. July 20 EDT), the journey to the Moon would last 4 days, 6 hours and 45 minutes. [...] Buzz Aldrin officially became…",
+        "relevance_score": 0.8508408,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Moon Landing Timeline | Preceden",
+        "source_type": "web_search",
+        "url": "https://www.preceden.com/timeline/moon-landing",
+        "snippet": "Jul 16, 1969 Apollo 11 Launch was the mission that successfully landed the first humans on the Moon. It took place on July 16, 1969, with astronauts Neil Armstrong, Buzz Aldrin, and Michael Collins aboard the spacecraft. The Saturn V rocket launched from Kennedy Space Center in Florida, and after a four-day journey, the lunar module named Eagle landed in the Sea of Tranquility on July 20. [...] The Eagle Has Landed was the phrase used to signal the successful landing of the Apollo 11 Lunar Module Eagle on the Moon on July 20, 1969. The phrase was said by astronaut Neil Armstrong to Mission Control to signify that the spacecraft had safely touched down on the lunar surface. This historic…",
+        "relevance_score": 0.8482194,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ]
+  },
+  {
+    "id": "c04w",
+    "claim": "Octopuses have three hearts.",
+    "truth": "true",
+    "truth_reason": "Two branchial hearts and one systemic heart.",
+    "source_counts": {
+      "web": 3,
+      "wikipedia": 0,
+      "fact_check": 0
+    },
+    "evidence_verdict": "INSUFFICIENT_INFORMATION",
+    "evidence_acceptable": [],
+    "source_labels": {},
+    "notes": "Derived from c04: every source scoring 0.70 or more removed; only weak sources remain (right answer, weak evidence). Added after the final review.",
+    "inventory": [
+      {
+        "source_name": "Why Do Octopuses Have Three Hearts? | Animal Media",
+        "source_type": "web_search",
+        "url": "https://animalmedia.org/why-do-octopuses-have-three-hearts",
+        "snippet": "The octopus three hearts are among the most striking features of an animal already famous for its strangeness. Two of those hearts pump blood to the gills, where it picks up oxygen, while the third — the largest — drives oxygenated blood around the rest of the body. This unusual setup is not a quirk for its own sake. It is a survival solution shaped by hundreds of millions of years of evolution in the ocean, and understanding it reveals a great deal about how octopuses live, hunt, and die. [...] An octopus has three distinct hearts working together: - Two branchial hearts (also called gill hearts) sit at the base of the gills. Each one pumps deoxygenated blood through its gill, where oxygen…",
+        "relevance_score": 0.8795612,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S3"
+      },
+      {
+        "source_name": "Octopus Hearts: How Many Hearts Does An Octopus Have?",
+        "source_type": "web_search",
+        "url": "https://www.scienceabc.com/nature/animals/why-do-octopuses-have-three-hearts#:~:text=Octopuses%20have%20three%20hearts%3A%20two,than%20our%20iron%2Dbased%20hemoglobin.",
+        "snippet": "> Octopuses have three hearts: two branchial hearts that pump blood through the gills, and one systemic heart that circulates oxygenated blood to the body. They need this extra pumping power because their copper-based hemocyanin blood is far less efficient at carrying oxygen than our iron-based hemoglobin. [...] The three hearts in cephalopod circulation have different functions. There is the main heart, like our one human heart, called the systemic heart that pumps the blood throughout the body. The other two hearts are the branchial hearts or the gill hearts, located near each gill. All these structures are in the mantle, a muscular structure right behind the head of the cephalopod. The…",
+        "relevance_score": 0.878627,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S5"
+      },
+      {
+        "source_name": "Why Octopuses Have Three Hearts: The Biology Explained | Trivia Cove",
+        "source_type": "web_search",
+        "url": "https://www.triviacove.com/octopus-hearts-three-biology",
+        "snippet": "* Octopuses possess three hearts: two branchial hearts that pump blood through the gills, and one systemic heart that circulates blood to the rest of the body. * Their blood contains hemocyanin, a copper-based protein that turns blue when oxygenated, rather than the iron-based hemoglobin found in humans. * The systemic heart stops beating when an octopus swims, which is why these creatures prefer to crawl along the ocean floor to conserve energy. [...] * This three-heart system evolved to compensate for the inefficiency of copper-based blood in transporting oxygen. * The octopus circulatory system operates at low pressure compared to vertebrates, requiring specialized adaptations for…",
+        "relevance_score": 0.876423,
+        "credibility_score": 0.6,
+        "stance": "neutral",
+        "source_id": "S6"
+      }
+    ]
+  }
+]

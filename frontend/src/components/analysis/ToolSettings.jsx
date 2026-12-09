@@ -6,6 +6,9 @@ import { Input } from '../ui/input'
 import { postReloadSettings } from '../../lib/api'
 import { cn } from '../../lib/utils'
 
+// Most results asked from each evidence source per claim (same as the backend)
+const MAX_SOURCE_RESULTS = 10
+
 function ModeSettingsTable({ modeLabel, values, ranges, onChange, disabled = false }) {
   return (
     <Card className="border-slate-200">
@@ -88,14 +91,33 @@ function ModeSettingsTable({ modeLabel, values, ranges, onChange, disabled = fal
                   <Input
                     type="number"
                     min={1}
-                    max={5}
+                    max={MAX_SOURCE_RESULTS}
                     value={values.max_web_sources}
                     onChange={(event) => onChange('max_web_sources', Number(event.target.value))}
                     disabled={disabled}
                     className={cn("h-9 rounded-lg px-3 text-sm", disabled && "bg-slate-100 cursor-not-allowed")}
                   />
                 </td>
-                <td className="border-b border-slate-100 px-3 py-2">{ranges?.max_sources || '1-5'}</td>
+                <td className="border-b border-slate-100 px-3 py-2">{ranges?.max_sources || `1-${MAX_SOURCE_RESULTS}`}</td>
+              </tr>
+              <tr className="align-top">
+                <td className="border-b border-slate-100 px-3 py-2">Evidence sources</td>
+                <td className="border-b border-slate-100 px-3 py-2">Wikipedia search</td>
+                <td className="border-b border-slate-100 px-3 py-2">
+                  <select
+                    aria-label={`${modeLabel} Wikipedia search`}
+                    value={values.wikipedia_enabled ? 'on' : 'off'}
+                    onChange={(event) => onChange('wikipedia_enabled', event.target.value === 'on')}
+                    disabled={disabled}
+                    className={cn("h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white", disabled && "bg-slate-100 cursor-not-allowed")}
+                  >
+                    <option value="on">On</option>
+                    <option value="off">Off</option>
+                  </select>
+                </td>
+                <td className="border-b border-slate-100 px-3 py-2">
+                  On | Off. Off: Wikipedia is not searched; Wikipedia pages found by the web search are still used.
+                </td>
               </tr>
               <tr className="align-top">
                 <td className="border-b border-slate-100 px-3 py-2">Evidence sources</td>
@@ -104,14 +126,14 @@ function ModeSettingsTable({ modeLabel, values, ranges, onChange, disabled = fal
                   <Input
                     type="number"
                     min={1}
-                    max={5}
+                    max={MAX_SOURCE_RESULTS}
                     value={values.max_wikipedia_sources}
                     onChange={(event) => onChange('max_wikipedia_sources', Number(event.target.value))}
-                    disabled={disabled}
-                    className={cn("h-9 rounded-lg px-3 text-sm", disabled && "bg-slate-100 cursor-not-allowed")}
+                    disabled={disabled || !values.wikipedia_enabled}
+                    className={cn("h-9 rounded-lg px-3 text-sm", (disabled || !values.wikipedia_enabled) && "bg-slate-100 cursor-not-allowed")}
                   />
                 </td>
-                <td className="border-b border-slate-100 px-3 py-2">{ranges?.max_sources || '1-5'}</td>
+                <td className="border-b border-slate-100 px-3 py-2">{ranges?.max_sources || `1-${MAX_SOURCE_RESULTS}`}</td>
               </tr>
               <tr className="align-top">
                 <td className="px-3 py-2">Evidence sources</td>
@@ -120,14 +142,14 @@ function ModeSettingsTable({ modeLabel, values, ranges, onChange, disabled = fal
                   <Input
                     type="number"
                     min={1}
-                    max={5}
+                    max={MAX_SOURCE_RESULTS}
                     value={values.max_fact_check_sources}
                     onChange={(event) => onChange('max_fact_check_sources', Number(event.target.value))}
                     disabled={disabled}
                     className={cn("h-9 rounded-lg px-3 text-sm", disabled && "bg-slate-100 cursor-not-allowed")}
                   />
                 </td>
-                <td className="px-3 py-2">{ranges?.max_sources || '1-5'}</td>
+                <td className="px-3 py-2">{ranges?.max_sources || `1-${MAX_SOURCE_RESULTS}`}</td>
               </tr>
             </tbody>
           </table>
@@ -151,6 +173,7 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
         max_web_sources: settingsConfig.basic?.max_web_sources ?? 5,
         max_wikipedia_sources: settingsConfig.basic?.max_wikipedia_sources ?? 3,
         max_fact_check_sources: settingsConfig.basic?.max_fact_check_sources ?? 3,
+        wikipedia_enabled: settingsConfig.basic?.wikipedia_enabled ?? true,
         low_priority_max: settingsConfig.basic?.low_priority_max ?? 0.5,
       },
       comprehensive: {
@@ -159,6 +182,7 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
         max_web_sources: settingsConfig.comprehensive?.max_web_sources ?? 5,
         max_wikipedia_sources: settingsConfig.comprehensive?.max_wikipedia_sources ?? 3,
         max_fact_check_sources: settingsConfig.comprehensive?.max_fact_check_sources ?? 3,
+        wikipedia_enabled: settingsConfig.comprehensive?.wikipedia_enabled ?? true,
         low_priority_max: settingsConfig.comprehensive?.low_priority_max ?? 0.5,
       },
       performance_cost_controls: {
@@ -166,6 +190,7 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
         reasoning_level: settingsConfig.basic?.reasoning_level_current || 'medium',
         per_claim_timeout_seconds: settingsConfig.basic?.per_claim_timeout_seconds ?? 90,
         tavily_search_depth: settingsConfig.basic?.tavily_search_depth || 'basic',
+        verdict_method: settingsConfig.basic?.verdict_method || 'model_guided',
       },
     })
     setStatus('idle')
@@ -223,19 +248,12 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
       setError('Number of claims must be at least 1')
       return
     }
-    // Validate source limits are >= 1 and <= 5
-    if (form.basic.max_web_sources < 1 || form.basic.max_web_sources > 5 ||
-        form.basic.max_wikipedia_sources < 1 || form.basic.max_wikipedia_sources > 5 ||
-        form.basic.max_fact_check_sources < 1 || form.basic.max_fact_check_sources > 5) {
+    // Validate source limits are between 1 and MAX_SOURCE_RESULTS
+    const validLimit = (value) => Number.isInteger(value) && value >= 1 && value <= MAX_SOURCE_RESULTS
+    const sourceKeys = ['max_web_sources', 'max_wikipedia_sources', 'max_fact_check_sources']
+    if (!['basic', 'comprehensive'].every((mode) => sourceKeys.every((key) => validLimit(form[mode][key])))) {
       setStatus('error')
-      setError('Source limits must be between 1 and 5')
-      return
-    }
-    if (form.comprehensive.max_web_sources < 1 || form.comprehensive.max_web_sources > 5 ||
-        form.comprehensive.max_wikipedia_sources < 1 || form.comprehensive.max_wikipedia_sources > 5 ||
-        form.comprehensive.max_fact_check_sources < 1 || form.comprehensive.max_fact_check_sources > 5) {
-      setStatus('error')
-      setError('Source limits must be between 1 and 5')
+      setError(`Source limits must be between 1 and ${MAX_SOURCE_RESULTS}`)
       return
     }
     const validCutoff = (value) => Number.isFinite(value) && value >= 0 && value <= 1
@@ -368,6 +386,28 @@ export function ToolSettings({ settingsConfig, onSave, isAdmin = false }) {
                     </select>
                   </td>
                   <td className="border-b border-slate-100 px-3 py-2">basic | advanced</td>
+                </tr>
+                <tr className="align-top">
+                  <td className="border-b border-slate-100 px-3 py-2">Verdict method</td>
+                  <td className="border-b border-slate-100 px-3 py-2">
+                    <select
+                      aria-label="Verdict method"
+                      value={form.performance_cost_controls.verdict_method}
+                      onChange={(event) => setPerfField('verdict_method', event.target.value)}
+                      disabled={!isAdmin}
+                      className={cn("h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white", !isAdmin && "bg-slate-100 cursor-not-allowed")}
+                    >
+                      <option value="model_guided">AI, evidence-guided (default)</option>
+                      <option value="model_checked">Legacy: AI, credibility threshold</option>
+                      <option value="rule">Legacy: rule only</option>
+                    </select>
+                  </td>
+                  <td
+                    className="border-b border-slate-100 px-3 py-2"
+                    title="Evidence-guided: the AI judges evidence quality and sufficiency; scores are guidance. Source IDs, quotations and consistency are checked. Validation failure cannot trigger a source-count verdict. Legacy methods reproduce earlier behavior."
+                  >
+                    Evidence-guided | Credibility threshold | Rule only
+                  </td>
                 </tr>
                 <tr className="align-top">
                   <td className="px-3 py-2">Per-claim timeout (seconds)</td>

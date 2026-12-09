@@ -128,5 +128,18 @@
   }
  ],
  "optional": []
-}
+},
+ {
+  "id": "backrefs_ferries",
+  "text": "In 2019, Norway's parliament passed a law requiring all new ferries to run on low-emission fuel. It applies to every ferry route tendered after 2023. The rule was criticised by several shipping companies. A separate report by the Maritime Authority counted 21 serious ferry accidents in 2020. This figure was the lowest in a decade.",
+  "expected": [
+   {"id": "law", "keys": ["2019", "ferries", "low-emission"], "not": ["tendered", "criticised|criticized"]},
+   {"id": "scope", "keys": ["ferry route", "2023"], "must": ["law|low-emission"]},
+   {"id": "criticism", "keys": ["criticised|criticized", "shipping companies"], "must": ["ferr|low-emission|2019"]},
+   {"id": "accidents", "keys": ["21", "accidents", "2020"], "not": ["lowest"]},
+   {"id": "lowest", "keys": ["lowest", "decade"], "must": ["accident"]}
+  ],
+  "forbidden": [],
+  "optional": []
+ }
 ]

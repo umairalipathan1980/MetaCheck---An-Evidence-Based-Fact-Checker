@@ -8,7 +8,13 @@ export function useVerify() {
   const [elapsedMs, setElapsedMs] = useState(0)
 
   const runVerify = useCallback(
-    async ({ text, mode = 'basic', selected_claim_indices = null, selected_claim_texts = null }) => {
+    async ({
+      text,
+      mode = 'basic',
+      selected_claim_indices = null,
+      selected_claim_texts = null,
+      wikipedia_queries = null,
+    }) => {
     const start = performance.now()
     setStatus('loading')
     setError(null)
@@ -19,6 +25,9 @@ export function useVerify() {
       }
       if (selected_claim_texts !== null) {
         payload.selected_claim_texts = selected_claim_texts
+      }
+      if (wikipedia_queries && Object.keys(wikipedia_queries).length) {
+        payload.wikipedia_queries = wikipedia_queries
       }
       const data = await postVerify(payload)
       setAssessment(data)

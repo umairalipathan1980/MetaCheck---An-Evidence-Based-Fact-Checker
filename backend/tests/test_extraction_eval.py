@@ -61,6 +61,19 @@ def test_problems_are_detected():
     assert run["strengthened"] == [("studies", "proven")]
 
 
+def test_not_keys_keep_a_resolved_reference_from_matching_its_referent():
+    item = {
+        "id": "r", "text": "A 2021 trial tested an inhaler on 400 adults. The study was funded by the maker.",
+        "expected": [{"id": "trial", "keys": ["2021", "400"], "not": ["funded"]},
+                     {"id": "funding", "keys": ["funded"], "must": ["2021"]}],
+        "forbidden": [], "optional": [],
+    }
+    run = score_run(item, [claim("A 2021 trial tested an inhaler on 400 adults."),
+                           claim("The 2021 trial that tested an inhaler on 400 adults was funded by the maker.")])
+    assert run["matched"] == ["trial", "funding"]
+    assert run["merged"] == [] and run["duplicates"] == [] and run["qualifier_lost"] == []
+
+
 def test_missing_and_duplicates():
     run = score_run(ITEM, [claim("Venus is the hottest planet."), claim("Venus is the hottest planet in the system.")])
     assert run["missing"] == ["studies", "three_hours", "mercury"]
@@ -78,7 +91,8 @@ def test_fixture_labels_match_their_own_text():
         for item in items:
             text = _norm(item["text"])
             for entry in item["expected"] + item["forbidden"] + item["optional"]:
-                assert _matches(text, entry), (name, item["id"], entry["id"])
+                keys_only = {"keys": entry["keys"]}  # "not" keys exclude other claims, not the text
+                assert _matches(text, keys_only), (name, item["id"], entry["id"])
             for entry in item["expected"]:
                 for must in entry.get("must", []):
                     assert _has(text, must), (name, item["id"], entry["id"], must)
@@ -100,6 +114,8 @@ def test_extraction_prompt_states_meaning_rules():
     assert "the fact that a forecast was made is a past fact" in flat
     assert "pure arithmetic, a logical tautology, or something true by definition" in flat
     assert "needs evidence about the real world, not how obvious it seems" in flat
+    assert "replace that phrase with what it refers to" in flat
+    assert "If you cannot tell what it refers to, skip the assertion rather than guess" in flat
     assert "Would a fact-checking organization" not in flat
     assert "OUTPUT FORMAT" not in flat
 

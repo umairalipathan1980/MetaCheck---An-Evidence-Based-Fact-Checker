@@ -1,0 +1,74 @@
+[
+ {
+  "id": "c01",
+  "claim": "Antibiotics are effective against viral infections such as the flu.",
+  "truth": "false",
+  "truth_reason": "Antibiotics act on bacteria, not viruses."
+ },
+ {
+  "id": "c02",
+  "claim": "The first crewed Moon landing took place in 1969.",
+  "truth": "true",
+  "truth_reason": "Apollo 11 landed on 20 July 1969."
+ },
+ {
+  "id": "c03",
+  "claim": "Lightning never strikes the same place twice.",
+  "truth": "false",
+  "truth_reason": "Tall structures are struck many times a year."
+ },
+ {
+  "id": "c04",
+  "claim": "Octopuses have three hearts.",
+  "truth": "true",
+  "truth_reason": "Two branchial hearts and one systemic heart."
+ },
+ {
+  "id": "c05",
+  "claim": "Intermittent fasting leads to greater weight loss than ordinary daily calorie restriction.",
+  "truth": "unresolved",
+  "truth_reason": "Trials mostly find similar weight loss; the evidence is not settled."
+ },
+ {
+  "id": "c06",
+  "claim": "Cold fusion was demonstrated by Fleischmann and Pons in 1989.",
+  "truth": "false",
+  "truth_reason": "Their 1989 announcement could not be replicated."
+ },
+ {
+  "id": "c07",
+  "claim": "Honey stored in a sealed container does not spoil.",
+  "truth": "true",
+  "truth_reason": "Its low water content and acidity prevent microbial growth; it can crystallise but stays safe."
+ },
+ {
+  "id": "c08",
+  "claim": "The Amazon rainforest produces 20 percent of the world's oxygen.",
+  "truth": "unresolved",
+  "truth_reason": "Net oxygen contribution is near zero; the 20% figure refers to photosynthesis estimates and is disputed."
+ },
+ {
+  "id": "c09",
+  "claim": "Hydroxychloroquine is an effective treatment for COVID-19.",
+  "truth": "false",
+  "truth_reason": "Large randomized trials found no benefit."
+ },
+ {
+  "id": "c10",
+  "claim": "The Berlin Wall fell in 1989.",
+  "truth": "true",
+  "truth_reason": "Opened on 9 November 1989."
+ },
+ {
+  "id": "c11",
+  "claim": "Oulu is a European Capital of Culture in 2026.",
+  "truth": "true",
+  "truth_reason": "Oulu was selected as one of the two 2026 European Capitals of Culture."
+ },
+ {
+  "id": "c12",
+  "claim": "Regular physical activity reduces the risk of type 2 diabetes in adults.",
+  "truth": "true",
+  "truth_reason": "Supported by trials and meta-analyses."
+ }
+]

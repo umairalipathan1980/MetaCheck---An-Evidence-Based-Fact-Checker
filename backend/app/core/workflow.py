@@ -6,7 +6,7 @@ Main verification workflow function.
 
 import asyncio
 import os
-from typing import List, Literal, Optional
+from typing import Dict, List, Literal, Optional
 
 from agents import Runner
 
@@ -17,9 +17,10 @@ from app.core.models import (
     MetacognitiveStep,
     SearchStatus,
     SearchStatusSummary,
+    SourceQuality,
     VerificationResult,
 )
-from app.core.agents import claim_extractor, orchestrator
+from app.core.agents import build_verification_agent, claim_extractor
 from app.core.evidence import (
     ClaimRunContext,
     attach_judgments,
@@ -28,8 +29,8 @@ from app.core.evidence import (
     missing_credible,
     outcome_for,
 )
-from app.core.tool_settings import load_tool_settings
-from app.core.verdict import FAILURE_TEXT, apply_verdict_policy, tally_evidence
+from app.core.tool_settings import DEFAULT_VERDICT_METHOD, load_tool_settings
+from app.core.verdict import FAILURE_TEXT, apply_verdict_policy, review_model_verdict, tally_evidence
 
 
 # ============================================================================
@@ -66,16 +67,21 @@ def evidence_failure_result(
 
 
 def build_claim_result(
-    claim: str, ctx: ClaimRunContext, assessment: ClaimAssessment, mode: str
+    claim: str, ctx: ClaimRunContext, assessment: ClaimAssessment, mode: str, method: str = "rule"
 ) -> VerificationResult:
     """Build a claim's result from its evidence record and the model's judgments.
 
     Every link, snippet and score comes from the record, and the verdict policy
     decides the verdict. If a source that could count toward the verdict was
     left unjudged, the outcome is "assessment_incomplete" and no verdict is reached.
+    Both model methods validate the proposal. Guided mode fails closed when it
+    cannot be validated; only the legacy method substitutes a rule verdict.
     """
-    judged = attach_judgments(ctx.inventory, assessment.judgments)
-    if missing_credible(ctx.inventory, judged):
+    judged = attach_judgments(ctx.inventory, assessment.judgments,
+                              trust_fact_check_interpretation=method == "model_guided")
+    missing = ([e.source_id for e in ctx.inventory if e.source_id not in judged]
+               if method == "model_guided" else missing_credible(ctx.inventory, judged))
+    if missing:
         ctx.outcome = "assessment_incomplete"
     evidence, assessed, rejected, _unassessed = build_public_sources(ctx.inventory, judged, mode)
 
@@ -102,8 +108,32 @@ def build_claim_result(
             assumptions_made=assessment.assumptions_made,
             potential_weaknesses=assessment.potential_weaknesses,
         )
-    apply_verdict_policy(result, tally_evidence(evidence, judged), mode, ctx.outcome)
+    # The AI's quality rating of every source that applies, in every mode
+    result.source_quality = {
+        sid: SourceQuality(evidence_quality=j.evidence_quality, reasoning=j.evidence_quality_reasoning)
+        for sid, j in judged.items() if j.applies_to_claim
+    }
+    model = (review_model_verdict(assessment, evidence, judged, method)
+             if method in {"model_checked", "model_guided"} else None)
+    # Guided counts are informational even if integrity checks fail; they never vote.
+    min_score = 0.0 if method == "model_guided" else 0.70
+    apply_verdict_policy(result, tally_evidence(evidence, judged, min_score=min_score), mode, ctx.outcome, model)
     return result
+
+
+TITLE_MAX_WORDS = 12
+
+
+def text_title(text: str) -> str:
+    """The text's title: a short first line, not ending like a sentence, with
+    more text after it. Empty when the text has none."""
+    lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
+    if len(lines) < 2:
+        return ""
+    first = lines[0]
+    if first[-1] in ".!?:;" or len(first.split()) > TITLE_MAX_WORDS:
+        return ""
+    return first
 
 
 # ============================================================================
@@ -115,6 +145,7 @@ async def verify_claims(
     mode: Literal["basic", "comprehensive"] = "basic",
     selected_claim_indices: Optional[List[int]] = None,
     selected_claim_texts: Optional[List[str]] = None,
+    wikipedia_queries: Optional[Dict[str, str]] = None,
 ) -> FinalAssessment:
     """
     Main MetaCheck workflow with Phase 2 metacognitive layer.
@@ -126,6 +157,7 @@ async def verify_claims(
                                 Used only when selected_claim_texts is not provided.
         selected_claim_texts: Optional pre-extracted claim texts selected by the user.
                               If provided, verification skips extraction and uses these claims directly.
+        wikipedia_queries: Optional Wikipedia article title for each claim text, from extraction.
 
     Returns:
         FinalAssessment with all results and metacognitive analysis
@@ -138,6 +170,7 @@ async def verify_claims(
     per_claim_timeout_seconds = float(
         tool_settings.get("performance_cost_controls", {}).get("per_claim_timeout_seconds", 90)
     )
+    verdict_method = tool_settings.get("performance_cost_controls", {}).get("verdict_method", DEFAULT_VERDICT_METHOD)
 
     # ----------------------------------------------------------------------
     # Step 1: Determine claims to verify
@@ -152,6 +185,8 @@ async def verify_claims(
         claim_list = extracted.final_output
         claims = claim_list.claims if claim_list else []
         claim_texts = [claim.text for claim in claims]
+        wikipedia_queries = {claim.text: claim.wikipedia_query for claim in claims if claim.wikipedia_query}
+    wikipedia_queries = wikipedia_queries or {}
 
     if not claim_texts:
         assessment = FinalAssessment(
@@ -188,6 +223,7 @@ async def verify_claims(
     # All claims run in parallel (bounded by semaphore)
     # ----------------------------------------------------------------------
     semaphore = asyncio.Semaphore(int(os.getenv("METACHECK_MAX_CONCURRENCY", "5")))
+    topic = text_title(text)
 
     async def analyze_claim(claim_text: str, ctx: ClaimRunContext):
         """
@@ -197,23 +233,13 @@ async def verify_claims(
         records every source in ctx, and returns judgments by source ID.
         """
         async with semaphore:
-            if selected_mode == "basic":
-                mode_instruction = (
-                    "MODE: BASIC. Call comprehensive_evidence_tool with mode=\"basic\".\n"
-                    "Keep each reasoning field to one short sentence; key_quotes and reasoning_steps may be empty.\n"
-                )
-            else:
-                mode_instruction = (
-                    "MODE: COMPREHENSIVE. Call comprehensive_evidence_tool with mode=\"comprehensive\".\n"
-                    "Fill each judgment's relevance_reasoning, stance_reasoning and key_quotes, and fill "
-                    "search_strategy_summary, reasoning_steps, ai_uncertainties, assumptions_made and potential_weaknesses.\n"
-                )
-
+            agent = build_verification_agent(verdict_method, selected_mode)
+            title_line = f"Title of the text the claim comes from: {ctx.topic}\n" if ctx.topic else ""
             agent_result = await Runner.run(
-                orchestrator,
-                f"{mode_instruction}\nClaim to verify: {claim_text}",
+                agent,
+                f"{title_line}Claim to verify: {claim_text}",
                 context=ctx,
-                max_turns=5,  # Optimized for cost efficiency (was 15)
+                max_turns=2,  # One evidence-tool turn followed by the final assessment
             )
 
             assessment: Optional[ClaimAssessment] = agent_result.final_output if agent_result else None
@@ -225,26 +251,29 @@ async def verify_claims(
                 ctx.outcome = outcome
                 return evidence_failure_result(claim_text, ctx, outcome, mode=selected_mode), claim_search_status
 
-            return build_claim_result(claim_text, ctx, assessment, selected_mode), claim_search_status
+            return build_claim_result(claim_text, ctx, assessment, selected_mode, verdict_method), claim_search_status
 
     async def analyze_claim_with_timeout(claim_text: str):
         """Run one claim; any failure stays with that claim."""
-        ctx = ClaimRunContext(claim=claim_text)
+        ctx = ClaimRunContext(claim=claim_text, limit_initial_search=True, topic=topic,
+                              wikipedia_query=(wikipedia_queries.get(claim_text) or "").strip())
+        deadline = asyncio.get_running_loop().time() + per_claim_timeout_seconds
         try:
-            return await asyncio.wait_for(
+            result, status = await asyncio.wait_for(
                 analyze_claim(claim_text, ctx),
                 timeout=per_claim_timeout_seconds,
             )
+            result.verification_seconds = round(per_claim_timeout_seconds - deadline + asyncio.get_running_loop().time(), 3)
+            return result, status
         except asyncio.TimeoutError:
             outcome = outcome_for(ctx, None, True)
         except Exception as exc:  # model, parsing or processing error
             print(f"[VERIFY] Claim assessment failed for {claim_text[:60]!r}: {exc!r}")
             outcome = outcome_for(ctx, exc, False)
         ctx.outcome = outcome
-        return (
-            evidence_failure_result(claim_text, ctx, outcome, per_claim_timeout_seconds, selected_mode),
-            combined_status(ctx),
-        )
+        result = evidence_failure_result(claim_text, ctx, outcome, per_claim_timeout_seconds, selected_mode)
+        result.verification_seconds = round(per_claim_timeout_seconds - deadline + asyncio.get_running_loop().time(), 3)
+        return result, combined_status(ctx)
 
     # Run all claim analyses in parallel (bounded by semaphore)
     claim_tasks = [analyze_claim_with_timeout(claim_text) for claim_text in claim_texts]
@@ -266,6 +295,8 @@ async def verify_claims(
         """Aggregate statuses: sum counts, prefer errors over success."""
         if not statuses:
             return SearchStatus(tool=tool, status="no_results", results_count=0)
+        if all(s.status == "disabled" for s in statuses):
+            return SearchStatus(tool=tool, status="disabled", results_count=0)
 
         total_count = sum(s.results_count for s in statuses if s)
         has_error = any(s and s.status == "error" for s in statuses)

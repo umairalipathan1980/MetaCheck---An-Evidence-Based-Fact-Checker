@@ -45,11 +45,25 @@
   ],
   "forbidden": [
    {"id": "restrictions_prediction", "keys": ["restrictions", "reduce"]},
-   {"id": "may_depend", "keys": ["depend"]}
+   {"id": "may_depend_unresolved", "keys": ["the relationship may depend"]}
   ],
   "optional": [
-   {"id": "connection_capability", "keys": ["social connection|peer support"]}
+   {"id": "connection_capability", "keys": ["social connection|peer support"]},
+   {"id": "may_depend_resolved", "keys": ["depend", "social media"]}
   ]
+ },
+ {
+  "id": "backrefs_trial",
+  "text": "A 2021 trial at Lakeside Hospital tested a new asthma inhaler on 400 adults. The trial found that it reduced emergency visits by 30%. The study was funded by the inhaler's manufacturer. Meanwhile, the city council approved a smoking ban in parks. The ban took effect in March 2022.",
+  "expected": [
+   {"id": "trial", "keys": ["2021", "inhaler", "400"], "not": ["emergency visits", "funded"]},
+   {"id": "visits", "keys": ["emergency visits", "30%"], "must": ["inhaler"]},
+   {"id": "funding", "keys": ["funded", "manufacturer"], "must": ["lakeside|2021|asthma"]},
+   {"id": "ban", "keys": ["smoking ban", "parks"], "not": ["took effect"]},
+   {"id": "ban_date", "keys": ["took effect", "march 2022"], "must": ["smoking"]}
+  ],
+  "forbidden": [],
+  "optional": []
  },
  {
   "id": "rules",

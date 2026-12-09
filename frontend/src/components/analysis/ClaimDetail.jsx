@@ -1,7 +1,33 @@
+import { useState } from 'react'
 import { Badge } from '../ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
 import { verdictColors, verdictLabel, stanceColors } from '../../lib/types'
 import { cn } from '../../lib/utils'
+
+// Excerpts longer than this start collapsed to three lines
+const SNIPPET_COLLAPSE_CHARS = 300
+
+function Snippet({ text }) {
+  const [expanded, setExpanded] = useState(false)
+  if (!text) return null
+  const long = text.length > SNIPPET_COLLAPSE_CHARS
+  return (
+    <div className="mt-2">
+      <p className="text-xs uppercase text-slate-500">Snippet</p>
+      <p className={cn('text-sm text-slate-700', long && !expanded && 'line-clamp-3')}>{text}</p>
+      {long ? (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="mt-1 text-xs font-semibold text-emerald-700 hover:underline"
+        >
+          {expanded ? 'Show less' : 'Show full excerpt'}
+        </button>
+      ) : null}
+    </div>
+  )
+}
 
 function KeySources({ sources }) {
   if (!sources?.length) return null
@@ -38,7 +64,15 @@ function KeySources({ sources }) {
   )
 }
 
-function EvidenceList({ evidence, sourcesAssessed, mode = 'basic' }) {
+// Colour of the AI's evidence-quality rating
+const qualityColors = {
+  strong: 'bg-emerald-50 text-emerald-700',
+  limited: 'bg-sky-50 text-sky-700',
+  unknown: 'bg-amber-50 text-amber-800',
+  unreliable: 'bg-rose-50 text-rose-700',
+}
+
+function EvidenceList({ evidence, sourcesAssessed, sourceQuality = {}, mode = 'basic' }) {
   if (!evidence?.length) return <p className="text-sm text-slate-600">No evidence listed.</p>
 
   const isComprehensive = mode === 'comprehensive'
@@ -72,6 +106,16 @@ function EvidenceList({ evidence, sourcesAssessed, mode = 'basic' }) {
               <span className="rounded-lg bg-white px-2 py-1 text-xs text-slate-600">
                 Relevance: {(ev.relevance_score ?? 0).toFixed(2)}
               </span>
+              {sourceQuality[ev.source_id] ? (
+                <span
+                  className={cn(
+                    'rounded-lg px-2 py-1 text-xs font-semibold',
+                    qualityColors[sourceQuality[ev.source_id].evidence_quality] || 'bg-white text-slate-600'
+                  )}
+                >
+                  Quality: {sourceQuality[ev.source_id].evidence_quality}
+                </span>
+              ) : null}
             </div>
 
             <div className="mt-2">
@@ -88,12 +132,14 @@ function EvidenceList({ evidence, sourcesAssessed, mode = 'basic' }) {
               ) : null}
             </div>
 
-            {ev.snippet ? (
-              <div className="mt-2">
-                <p className="text-xs uppercase text-slate-500">Snippet</p>
-                <p className="text-sm text-slate-700">{ev.snippet}</p>
-              </div>
+            {sourceQuality[ev.source_id]?.reasoning ? (
+              <p className="mt-2 text-xs text-slate-600">
+                <span className="font-semibold uppercase text-slate-500">Evidence quality: </span>
+                {sourceQuality[ev.source_id].reasoning}
+              </p>
             ) : null}
+
+            <Snippet key={`${ev.url}-${ev.snippet?.length}`} text={ev.snippet} />
           </div>
         ))}
       </div>
@@ -172,6 +218,13 @@ function EvidenceList({ evidence, sourcesAssessed, mode = 'basic' }) {
               </div>
             )}
 
+            {detail.evidence_quality_reasoning && (
+              <div className="mt-2">
+                <p className="text-xs uppercase text-slate-500">Evidence quality: {detail.evidence_quality}</p>
+                <p className="text-sm text-slate-700">{detail.evidence_quality_reasoning}</p>
+              </div>
+            )}
+
             {keyQuotes.length ? (
               <div className="mt-2 space-y-1">
                 <p className="text-xs uppercase text-slate-500">Key Evidence</p>
@@ -183,12 +236,7 @@ function EvidenceList({ evidence, sourcesAssessed, mode = 'basic' }) {
               </div>
             ) : null}
 
-            {ev.snippet ? (
-              <div className="mt-2">
-                <p className="text-xs uppercase text-slate-500">Snippet</p>
-                <p className="text-sm text-slate-700">{ev.snippet}</p>
-              </div>
-            ) : null}
+            <Snippet key={`${ev.url}-${ev.snippet?.length}`} text={ev.snippet} />
           </div>
         )
       })}
@@ -196,7 +244,7 @@ function EvidenceList({ evidence, sourcesAssessed, mode = 'basic' }) {
   )
 }
 
-function VerdictReasoning({ reasoning }) {
+function VerdictReasoning({ reasoning, method }) {
   if (!reasoning) return null
   return (
     <div className="space-y-2">
@@ -215,7 +263,9 @@ function VerdictReasoning({ reasoning }) {
         </div>
       </div>
       <p className="text-xs text-slate-500">
-        Supporting and refuting weights add up credible sources (0.70+) that address this claim; copies of the same text or page count once. Neutral weight is shown for information only.
+        {method === 'model_guided'
+          ? 'Weights summarize applicable source reputation scores; they do not decide the verdict. The AI judges evidence quality and sufficiency. Copies count once.'
+          : 'Supporting and refuting weights add up credible sources (0.70+) that address this claim; copies of the same text or page count once. Neutral weight is shown for information only.'}
       </p>
       <div className="rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-700">
         <p className="font-semibold text-slate-900">Decision rule</p>
@@ -315,9 +365,36 @@ function ContradictionSection({ data }) {
   )
 }
 
+// Model-led methods expose provenance/consistency checks, not a truth guarantee.
+// "accepted", or the key of the check the AI's proposal failed.
+function VerdictMethodChip({ check, method, notes = [] }) {
+  if (!check) return null
+  const accepted = check === 'accepted'
+  const label = accepted && notes.length
+    ? `Verdict: AI, confidence lowered (${notes.length} ${notes.length === 1 ? 'note' : 'notes'})`
+    : accepted
+    ? 'Verdict: AI, citation checks passed'
+    : method === 'model_guided'
+      ? 'Verdict: assessment could not be validated'
+      : check === 'no_proposal'
+      ? 'Verdict: rule (AI proposed none)'
+      : 'Verdict: rule (AI proposal failed a check)'
+  return (
+    <span
+      className={cn(
+        'rounded-xl px-3 py-1 text-xs font-semibold',
+        accepted && !notes.length ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'
+      )}
+      title={notes.join(' ') || undefined}
+    >
+      {label}
+    </span>
+  )
+}
+
 export function ClaimDetail({ claimResult, mode = 'basic' }) {
   if (!claimResult) return null
-  const { claim, verdict, confidence, justification, key_sources, evidence_list, metacognitive_detail } = claimResult
+  const { claim, verdict, confidence, justification, key_sources, evidence_list, metacognitive_detail, verdict_check } = claimResult
   const isComprehensive = mode === 'comprehensive'
 
   return (
@@ -333,6 +410,11 @@ export function ClaimDetail({ claimResult, mode = 'basic' }) {
           <span className="rounded-xl bg-slate-50 px-3 py-1 text-xs font-semibold uppercase text-slate-600">
             Mode: {mode}
           </span>
+          <VerdictMethodChip
+            check={verdict_check}
+            method={claimResult.verdict_method}
+            notes={claimResult.verdict_notes || []}
+          />
         </div>
         <CardTitle className="text-xl leading-tight">{claim}</CardTitle>
         <p className="text-sm text-slate-600">{justification}</p>
@@ -344,7 +426,12 @@ export function ClaimDetail({ claimResult, mode = 'basic' }) {
           </div>
         )}
         <KeySources sources={key_sources} />
-        <EvidenceList evidence={evidence_list} sourcesAssessed={metacognitive_detail?.sources_assessed} mode={mode} />
+        <EvidenceList
+          evidence={evidence_list}
+          sourcesAssessed={metacognitive_detail?.sources_assessed}
+          sourceQuality={claimResult.source_quality || {}}
+          mode={mode}
+        />
         {isComprehensive && metacognitive_detail?.contradiction_detection ? (
           <div className="space-y-2">
             <h4 className="text-sm font-semibold text-slate-800">Contradiction analysis</h4>
@@ -352,7 +439,7 @@ export function ClaimDetail({ claimResult, mode = 'basic' }) {
           </div>
         ) : null}
         {isComprehensive && metacognitive_detail?.verdict_reasoning && (
-          <VerdictReasoning reasoning={metacognitive_detail.verdict_reasoning} />
+          <VerdictReasoning reasoning={metacognitive_detail.verdict_reasoning} method={claimResult.verdict_method} />
         )}
         {isComprehensive && metacognitive_detail?.search_queries && (
           <SearchQueries queries={metacognitive_detail.search_queries} />

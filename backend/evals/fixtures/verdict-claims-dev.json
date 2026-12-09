@@ -1,0 +1,110 @@
+[
+ {
+  "id": "d01",
+  "claim": "Neutrinos travel faster than the speed of light.",
+  "truth": "false",
+  "truth_reason": "The 2011 OPERA result came from a loose fibre-optic cable and was withdrawn; later measurements found no faster-than-light neutrinos."
+ },
+ {
+  "id": "d02",
+  "claim": "Spending more than three hours per day on social media directly causes depression in teenagers.",
+  "truth": "unresolved",
+  "truth_reason": "Studies find associations; a direct causal effect at that threshold is not established."
+ },
+ {
+  "id": "d03",
+  "claim": "Several studies have identified associations between social media use and symptoms of depression and anxiety among adolescents.",
+  "truth": "true",
+  "truth_reason": "Many observational studies and reviews report such associations."
+ },
+ {
+  "id": "d04",
+  "claim": "The relationship between social media use and depression and anxiety among adolescents may depend on factors such as the type of content consumed, individual vulnerability and patterns of social media use.",
+  "truth": "unresolved",
+  "truth_reason": "Reviews discuss these moderators, but the evidence for each is mixed."
+ },
+ {
+  "id": "d05",
+  "claim": "The World Health Organization declared smallpox eradicated in 1980.",
+  "truth": "true",
+  "truth_reason": "The World Health Assembly declared eradication in May 1980."
+ },
+ {
+  "id": "d06",
+  "claim": "Taking vitamin C regularly prevents the common cold.",
+  "truth": "false",
+  "truth_reason": "Cochrane reviews find no reduction in cold incidence in the general population."
+ },
+ {
+  "id": "d07",
+  "claim": "The Great Wall of China is visible from the Moon with the naked eye.",
+  "truth": "false",
+  "truth_reason": "It is far too narrow to be seen from the Moon."
+ },
+ {
+  "id": "d08",
+  "claim": "Light from the Sun takes about eight minutes to reach Earth.",
+  "truth": "true",
+  "truth_reason": "About 8 minutes 20 seconds on average."
+ },
+ {
+  "id": "d09",
+  "claim": "Bitcoin was created by Elon Musk.",
+  "truth": "false",
+  "truth_reason": "Bitcoin was created by the pseudonymous Satoshi Nakamoto."
+ },
+ {
+  "id": "d10",
+  "claim": "The Eiffel Tower was completed in 1889.",
+  "truth": "true",
+  "truth_reason": "Completed in March 1889 for the World's Fair."
+ },
+ {
+  "id": "d11",
+  "claim": "Humans use only 10 percent of their brains.",
+  "truth": "false",
+  "truth_reason": "Imaging shows activity throughout the brain."
+ },
+ {
+  "id": "d12",
+  "claim": "The MMR vaccine causes autism.",
+  "truth": "false",
+  "truth_reason": "Large studies find no link; the 1998 Wakefield paper was retracted."
+ },
+ {
+  "id": "d13",
+  "claim": "Mount Everest is the highest mountain on Earth above sea level.",
+  "truth": "true",
+  "truth_reason": "8,849 m above sea level."
+ },
+ {
+  "id": "d14",
+  "claim": "Wombats produce cube-shaped droppings.",
+  "truth": "true",
+  "truth_reason": "Studied and confirmed; the cubes form in the intestine."
+ },
+ {
+  "id": "d15",
+  "claim": "The Helsinki Central Library Oodi opened in December 2018.",
+  "truth": "true",
+  "truth_reason": "Opened on 5 December 2018."
+ },
+ {
+  "id": "d16",
+  "claim": "Hanko is the southernmost town in mainland Finland.",
+  "truth": "true",
+  "truth_reason": "Hanko is described as Finland's southernmost town."
+ },
+ {
+  "id": "d17",
+  "claim": "Goldfish have a memory span of only three seconds.",
+  "truth": "false",
+  "truth_reason": "Experiments show goldfish remember for months."
+ },
+ {
+  "id": "d18",
+  "claim": "Moderate red wine consumption reduces the risk of heart disease.",
+  "truth": "unresolved",
+  "truth_reason": "Observational associations; confounding and recent studies question a protective effect."
+ }
+]

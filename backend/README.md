@@ -72,9 +72,34 @@ Settings are stored in `app/config/settings.json` and can be modified via the Se
 **Verification Scope (per mode):**
 - `max_claims_to_verify_per_run`: Maximum claims per verification request
 - `max_claims_to_extract`: Maximum claims to extract from text
-- `max_web_sources`: Maximum Tavily web search results per claim (1-5)
-- `max_wikipedia_sources`: Maximum Wikipedia results per claim (1-5)
-- `max_fact_check_sources`: Maximum Google Fact Check results per claim (1-5)
+- `max_web_sources`: Maximum Tavily web search results per claim (1-10)
+- `max_wikipedia_sources`: Maximum Wikipedia results per claim (1-10)
+- `max_fact_check_sources`: Maximum Google Fact Check results per claim (1-10)
+- `wikipedia_enabled`: Search the Wikipedia API (default true). When false, Wikipedia is not
+  searched and its search status is `disabled` (not a failure); Wikipedia pages found by the
+  web search are still used, with the same 0.80 score
+
+**Wikipedia page choice:** extraction also returns, for each claim, `wikipedia_query`: the title
+of the Wikipedia article most likely to cover its subject (`/api/extract` returns it, and
+`/api/verify` accepts it as `wikipedia_queries`, a map from claim text to title). Wikipedia is
+searched for that title and for the claim's key words. The suggested article (an exact title
+match, or Wikipedia's top result for the title, which follows redirects) comes first; any other
+page is kept only if its title and short description share at least two different words with the
+claim. Pages that are not about the claim are dropped even if fewer than the limit remain.
+
+**Web result copies:** Tavily is asked for twice `max_web_sources` (at most 20). A result whose
+excerpt is the same text as an earlier one, ignoring case, punctuation and markup but not the sign or
+comparison in front of a number ("+25%" is not "-25%"), or a shorter cut of it (the same article on another site), is dropped, and the next result takes its place; the fuller
+copy is kept. A version that starts the same way but goes on differently (a correction or an update)
+is kept. A result with no text besides its title, or with raw data (JSON) as its text, is dropped
+the same way; text that starts with a markdown link or a citation mark ("[1]") is kept. No model
+call is involved.
+
+**Title of the text:** when the text starts with a short title line (at most 12 words, not ending
+like a sentence), the title is given to the model with each claim. A claim that shares no word
+with the title ("Some trials have reported reductions in burnout" under "Four-day working week")
+is searched on the web and in fact checks as "title: claim". Wikimedia refuses requests whose User-Agent has no URL or contact address; set
+`WIKIPEDIA_USER_AGENT` to name your own contact.
 - `low_priority_max`: Lower-priority cutoff (0.0-1.0, default 0.5). Claims whose worthiness score is at or below it are listed as lower priority and not pre-selected for verification
 
 **Performance/Cost Controls:**
@@ -161,9 +186,9 @@ INPUT TEXT → claim_extractor agent → ClaimList
 **Process:**
 1. Receives raw input text
 2. Identifies verifiable, falsifiable claims
-3. Skips opinions, recommendations, unattributed forecasts, general possibilities, definitions, pure arithmetic and logical tautologies. Well-known facts about the real world are still extracted, with a low verification priority
+3. Skips opinions, recommendations, unattributed forecasts, general possibilities, definitions, pure arithmetic and logical tautologies. Well-known facts about the real world are still extracted, with a low verification priority. Two kinds of forecast are extracted, with a high priority: a forecast presented as following from a fact or source in the text ("This means that…"), and a forecast stated without exception ("every", "all", "never", "eliminate")
 4. **Splits compound claims** (e.g., "Tower is 330m tall and attracts 7M visitors" → 2 claims)
-5. Returns `ClaimList` with extracted claims
+5. Returns `ClaimList` with extracted claims. `/api/extract` also returns `skipped`: the sentences no claim came from, worked out in code from each claim's `source_sentence` (`unchecked_sentences` in `metacheck_service.py`), not by the model. A sentence counts as covered when most of its words, and all its numbers and names, appear in a claim's source sentence, and both are negated or neither, so a parallel sentence about another country or figure, or with the opposite polarity, is still listed. Asking the model to report its skips made it skip hedged claims more often. The claim list in the app shows them, collapsed, as "Not extracted as claims"; they are never pre-selected, but the user can tick any of them to verify it as written
 
 ### Step 2: Parallel Orchestrator Per Claim
 
@@ -192,14 +217,119 @@ For each claim (max 5 parallel):
 
 **Verdict Synthesis:**
 
-The orchestrator applies `VERDICT_CRITERIA` to determine verdict:
+The model judges each retrieved source by ID (does it apply to the claim, and
+which side does it take). Links, snippets and credibility scores always come
+from the evidence record, never from the model. The verdict is set in
+`app/core/verdict.py` by one of three methods, chosen with
+`performance_cost_controls.verdict_method` (Settings page → "Verdict method"):
 
-| Verdict | Criteria |
-|---------|----------|
-| `SUPPORTED` | Multiple credible sources (≥0.7) confirm; no contradictions |
-| `REFUTED` | Credible sources (≥0.7) explicitly contradict |
-| `INSUFFICIENT_INFORMATION` | <2 sources OR all sources <0.7 credibility |
-| `CONFLICTING_EVIDENCE` | Credible sources on BOTH sides disagree |
+`build_verification_agent` gives the same `metacognitive_orchestrator` both the
+source-assessment policy and the selected verdict policy in its agent instructions.
+The user message contains only the claim and never has to override conflicting
+agent instructions. Guided mode uses `VerdictAssessment`, whose verdict, confidence
+and explanation are required and non-null. The same agent assigns source stances;
+search clients/domain classification code provide source types and reputation scores.
+Numerical contradictions can refute a quantitative assertion; missing evidence for
+a causal assertion must not be confused with a contradictory finding.
+
+**`model_guided` (default): evidence-guided AI verdict.** The model weighs the retrieved
+evidence in the existing assessment call. Reputation scores and the number of
+sources are guidance, not eligibility gates. A directly relevant technical
+source need not be discarded because its host was unlisted. Literal repetition
+of a claim is unnecessary: direct logical consequences and counterexamples
+count, while correlation and untested hypotheses do not establish causation.
+Code requires retrieved, applicable, matching-stance citations with verified
+quoted passages. Opposing evidence must be explicitly considered; copies of a
+work do not create independent corroboration or disagreement. These checks
+establish provenance and internal consistency, not semantic truth. Confidence
+is the model's evidence-quality estimate, not a calibrated probability. Source
+counts and weights describe applicable evidence and do not vote on the verdict.
+The model separately records each source's stance and `evidence_quality` /
+`evidence_quality_reasoning`. These judgments explain authority, methods and
+limitations without changing the configured reputation score. A low score is
+not a veto, and a high score does not prove a particular excerpt is adequate.
+Fact-check polarity is interpreted against the reviewed statement, including
+negation; the raw publisher rating cannot automatically override that assessment.
+Citation checks establish provenance and consistency, not factual correctness.
+
+**`model_checked` (legacy): AI verdict with a credibility threshold.** In the same call,
+the model also returns `proposed_verdict`, `cited_source_ids`, optional
+`superseded_sources` and a short `verdict_reasoning`. `check_model_verdict`
+accepts the proposal only if all of these hold:
+
+- every cited source was retrieved, and every quote it relies on appears in that source;
+- SUPPORTED/REFUTED: at least one cited credible source (≥0.70) that applies to
+  the claim takes that side and has a quote found in its own text, no cited
+  source takes the other side, and no credible applicable source takes the
+  other side unless the model marked it as superseded. A superseded source must
+  be corrected by a cited credible source on the verdict's side, from a separate
+  work, whose quote reports the withdrawal, error or failed replication; the
+  justification names every source set aside this way;
+- CONFLICTING_EVIDENCE: cited credible sources on both sides, from separate
+  works, with a verified quote on each side.
+
+An INSUFFICIENT_INFORMATION proposal must account for sources the model itself
+judged applicable and side-taking. It lists these in `insufficiency_source_ids`
+and explains the missing evidence in `insufficiency_reason`. This flags an
+abstention that overlooks its own source judgments without automatically forcing
+a definite verdict. Genuine evidentiary limitations can still justify abstention.
+
+Verification is **single-pass**: the agent calls the existing evidence tool once
+and then returns its final assessment. There are no follow-up searches, repair
+agents or second assessments. The SDK run is limited to the evidence-tool turn
+and the final answer; repeated evidence-tool requests cannot trigger additional
+provider searches. Old extra-pass settings are ignored when loading older files
+and are no longer exposed in the API or settings form.
+
+The verdict policy favors SUPPORTED/REFUTED when usable, relevant evidence
+clearly establishes a direction. Limited but usable evidence should lower
+confidence and appear in the explanation. INSUFFICIENT_INFORMATION requires a
+concrete inability to decide, such as no relevant information, ambiguous evidence,
+a missing decisive part of the assertion, or only unreliable assertions. Scarcity,
+secondary reporting or a low host score alone are not reasons to abstain.
+Substantive unresolved disagreement remains CONFLICTING_EVIDENCE. Source quality
+and scope still matter: uncertainty does not authorize a guess from background
+knowledge or turn an unsupported assertion into a verified fact.
+
+For guided mode, a proposal that fails citation/integrity validation (an unknown
+source ID, a quote not found in its source, a citation that does not apply or
+takes the other side) becomes INSUFFICIENT_INFORMATION with confidence 0 and a
+validation explanation, without a retry. Softer inconsistencies keep the model's
+verdict: its confidence is multiplied by 0.75 for each kind found, and each is
+listed in `verdict_notes` and appended to the justification. They are: an
+applicable source the model labelled as taking the other side that is not in
+`opposing_sources_considered`; an INSUFFICIENT_INFORMATION verdict without a
+reason or without listing the side-taking sources; and a SUPPORTED/REFUTED
+verdict whose decisive sources are all rated `unknown` or `unreliable`. No source-count rule substitutes a factual verdict. Legacy
+`model_checked` retains its strict fallback for reproducibility. Invalid extra
+quotations are filtered; only citations with verified passages are presented as decisive. An unmatched
+additional quotation is filtered without rejecting a verdict that retains
+verified backing (on both sides for CONFLICTING_EVIDENCE). Unknown source IDs
+and incompatible source stances still fail validation.
+
+`verdict_check` is `"accepted"` or a failed check's key, and is `None` for legacy
+rule mode. Exports also record `verdict_method`, `proposed_verdict` and
+`verification_seconds`; `decisive_source_ids` identifies the retained citations.
+`source_quality` gives the model's evidence-quality rating and reason for each
+applicable source by `source_id`, in both modes; comprehensive source
+assessments also expose them. Supporting/refuting weights are informational in guided
+mode and cannot settle a disagreement. Basic and comprehensive modes share the
+same verdict policy; their source limits and presentation can differ.
+
+**`rule` (legacy): code only.** The model is not asked for a verdict. Only applicable
+sources with credibility ≥0.70 and a supports/refutes stance count:
+
+| Verdict | Rule |
+|---------|------|
+| `SUPPORTED` / `REFUTED` | Two independent credible sources (separate works) on that side, or one fact-check, and none on the other side |
+| `CONFLICTING_EVIDENCE` | Credible sources on both sides |
+| `INSUFFICIENT_INFORMATION` | Anything else |
+
+Measure a method with `python -m evals.verdicts score <fixture> --method rule|model_checked|model_guided`.
+Replay uses only saved initial sources and never performs new searches. It
+records one model run per claim, elapsed verification time (`seconds`), model-run
+time (`model_seconds`), tokens and the final public result. Batches respect the
+mode's claim limit so queue time does not distort per-claim timing.
 
 **Concurrency Model:**
 ```python

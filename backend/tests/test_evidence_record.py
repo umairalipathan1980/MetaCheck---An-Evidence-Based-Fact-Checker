@@ -94,16 +94,18 @@ def test_web_and_wikipedia_excerpts_are_cleaned(monkeypatch):
         return httpx.Response(200, json=body, request=httpx.Request("POST", url))
 
     async def fake_pages(self, query, limit=5):
-        return [{"title": "Venus"}]
+        return [{"title": "Venus", "description": "Second planet, with a very high surface temperature"}]
 
-    async def fake_summary(self, title):
-        return {"extract": "Venus is hot. " * 80, "content_urls": {"desktop": {"page": "https://en.wikipedia.org/wiki/Venus"}}}
+    async def fake_text(self, title):
+        return "It is hot. " * 80
 
     monkeypatch.setattr(clients.httpx.AsyncClient, "post", fake_post)
+    monkeypatch.setattr(clients.WikipediaClient, "get_page_text_async", fake_text)
     monkeypatch.setattr(clients.WikipediaClient, "search_pages_async", fake_pages)
-    monkeypatch.setattr(clients.WikipediaClient, "get_summary_async", fake_summary)
     (web,), _ = asyncio.run(clients.TavilyClient().search_async("claim"))
-    (wiki,), _ = asyncio.run(clients.WikipediaClient().search_for_claim_async("claim"))
+    # The claim must share a word with the page title, or the page is not about it.
+    # No paragraph matches the claim, so the excerpt is the (capped) introduction.
+    (wiki,), _ = asyncio.run(clients.WikipediaClient().search_for_claim_async("Venus temperature"))
 
     assert web.snippet.startswith("Fact sentence here.") and 600 <= len(web.snippet) <= 701
     assert 600 <= len(wiki.snippet) <= 701
@@ -387,3 +389,117 @@ def test_page_key():
     assert page_key(mobile) == page_key(encoded) == page_key(english)
     assert page_key(finnish) != page_key(english)
     assert page_key(alias) != page_key(target)  # equal titles are not enough
+
+
+def test_copies_of_one_text_count_once_and_extra_results_take_their_place(monkeypatch):
+    # The same article on several language versions of one site must not fill every slot
+    monkeypatch.setenv("TAVILY_API_KEY", "test")
+    article = "Heating systems such as soil cables or hot water radiators can provide consistent warmth. " * 3
+    results = [{"title": "Guide", "url": f"https://plants.example.{tld}/{lang}/guide", "content": article, "score": 0.9}
+               for tld, lang in (("com", "en"), ("eu", "lv"), ("eu", "pt"))]
+    results += [{"title": f"Other {i}", "url": f"https://other{i}.example.org/a", "score": 0.5,
+                 "content": f"Independent report number {i} on greenhouse heating in winter."} for i in range(3)]
+    sent = {}
+
+    async def fake_post(self, url, json=None, **_):
+        sent.update(json)
+        return httpx.Response(200, json={"results": results}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(clients.httpx.AsyncClient, "post", fake_post)
+    evidence, status = asyncio.run(clients.TavilyClient().search_async("claim", max_results=3))
+    assert sent["max_results"] == 6  # twice the wanted number, to replace copies
+    assert [e.url for e in evidence] == ["https://plants.example.com/en/guide",
+                                         "https://other0.example.org/a", "https://other1.example.org/a"]
+    assert status.results_count == 3
+
+
+def test_copies_that_differ_only_in_markup_count_once(monkeypatch):
+    # One page found twice (a tracking parameter on the URL); the raw texts differ in a
+    # heading line and link markup, but the excerpts shown to the model are identical
+    monkeypatch.setenv("TAVILY_API_KEY", "test")
+    body = "The Apollo programme landed twelve astronauts on the Moon between 1969 and 1972. " * 3
+    linked = body.replace("Apollo programme", "[Apollo programme](https://nasa.example.gov/apollo)", 1)
+    results = [
+        {"title": "Apollo", "url": "https://nasa.example.gov/apollo", "content": body, "score": 0.9},
+        {"title": "Apollo", "url": "https://nasa.example.gov/apollo?adb_sid=x1",
+         "content": "# Apollo\n" + linked, "score": 0.8},
+        {"title": "Other", "url": "https://other.example.org/a", "score": 0.5,
+         "content": "An independent history of crewed lunar landings."},
+    ]
+
+    async def fake_post(self, url, json=None, **_):
+        return httpx.Response(200, json={"results": results}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(clients.httpx.AsyncClient, "post", fake_post)
+    evidence, _ = asyncio.run(clients.TavilyClient().search_async("claim", max_results=3))
+    assert [e.url for e in evidence] == ["https://nasa.example.gov/apollo", "https://other.example.org/a"]
+
+
+def _tavily(monkeypatch, results):
+    monkeypatch.setenv("TAVILY_API_KEY", "test")
+
+    async def fake_post(self, url, json=None, **_):
+        return httpx.Response(200, json={"results": results}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(clients.httpx.AsyncClient, "post", fake_post)
+    evidence, _ = asyncio.run(clients.TavilyClient().search_async("claim", max_results=len(results)))
+    return [e.url for e in evidence]
+
+
+OPENING = ("The ministry published its annual report on regional air quality, covering 42 monitoring "
+           "stations across the country and comparing pollutant levels with five years of measurements. ") * 2
+
+
+def test_a_version_with_a_different_ending_is_kept(monkeypatch):
+    # An original report and its correction share a long opening but reach opposite conclusions
+    results = [
+        {"title": "Report", "url": "https://a.example.org/report", "score": 0.9,
+         "content": OPENING + "Pollution fell by 12% overall."},
+        {"title": "Report (corrected)", "url": "https://b.example.org/report", "score": 0.8,
+         "content": OPENING + "Correction: pollution rose by 12% overall."},
+    ]
+    assert _tavily(monkeypatch, results) == ["https://a.example.org/report", "https://b.example.org/report"]
+
+
+SIGNED = ("The regional statistics office reported on Tuesday that, compared with the same quarter last year, "
+          "household energy use in the northern districts changed by {}25% after the new tariffs.")
+
+
+def test_excerpts_differing_only_in_a_sign_are_both_kept(monkeypatch):
+    for plus, minus in (("+", "−"), ("+", "-"), ("<", ">"), ("≤ ", "≥ ")):
+        results = [
+            {"title": "Up", "url": "https://a.example.org/up", "score": 0.9, "content": SIGNED.format(plus)},
+            {"title": "Down", "url": "https://b.example.org/down", "score": 0.8, "content": SIGNED.format(minus)},
+        ]
+        assert _tavily(monkeypatch, results) == ["https://a.example.org/up", "https://b.example.org/down"]
+
+
+def test_minus_sign_styles_and_hyphenated_words_still_match_as_copies():
+    text = ("Household energy use in the four-day pilot districts changed by {}25% after the new tariffs "
+            "were introduced this year, the regional statistics office said.")
+    assert clients.is_copy(text.format("−"), text.format("-"))
+    assert clients.is_copy(text.format("-"), text.format("-").replace("four-day", "four day"))
+
+
+def test_a_shorter_cut_of_the_same_text_counts_once(monkeypatch):
+    full = OPENING + "Pollution fell by 12% overall."
+    results = [
+        {"title": "Report", "url": "https://a.example.org/report", "score": 0.9, "content": full},
+        {"title": "Report", "url": "https://mirror.example.net/report", "score": 0.8, "content": full[:250]},
+    ]
+    assert _tavily(monkeypatch, results) == ["https://a.example.org/report"]
+    # Found the other way round, the fuller copy replaces the cut one in its place
+    assert _tavily(monkeypatch, results[::-1]) == ["https://a.example.org/report"]
+
+
+def test_web_candidates_never_exceed_tavilys_limit(monkeypatch):
+    monkeypatch.setenv("TAVILY_API_KEY", "test")
+    sent = {}
+
+    async def fake_post(self, url, json=None, **_):
+        sent.update(json)
+        return httpx.Response(200, json={"results": []}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(clients.httpx.AsyncClient, "post", fake_post)
+    asyncio.run(clients.TavilyClient().search_async("claim", max_results=10))
+    assert sent["max_results"] == 20
