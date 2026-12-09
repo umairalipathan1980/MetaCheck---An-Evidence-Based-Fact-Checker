@@ -409,15 +409,26 @@ class VerdictAssessment(ClaimAssessment):
     verdict_reasoning: str = Field(min_length=1)
 
 
+class ClaimPair(BaseModel):
+    """A student's claim and the AI-verified claim it was compared with (0-based)."""
+    student: int = Field(ge=0)
+    ai: int = Field(ge=0)
+
+
+class ClaimFeedback(BaseModel):
+    """Feedback on one compared pair, numbered as shown to the student (1-based)."""
+    student_claim: int
+    ai_claim: int
+    feedback: str
+
+
 class ComparisonAnalysis(BaseModel):
-    """Analysis comparing student claims with AI-extracted claims"""
-    overall_summary: str  # High-level summary of agreement/disagreement
-    strengths: List[str]  # What the student did well
-    areas_for_improvement: List[str]  # What could be improved
-    key_insights: List[str]  # Important insights from the comparison
-    claim_by_claim_feedback: List[str]  # Detailed feedback for each claim pair
-    learning_opportunities: List[str]  # Specific learning suggestions
-    encouragement: str  # Positive, encouraging closing message
+    """Feedback comparing a student's assessment with the AI's"""
+    overall_summary: str  # Agreement on the compared claims and the main pattern
+    strengths: List[str]  # What the student did well, with claim numbers
+    claim_feedback: List[ClaimFeedback]  # One entry per compared pair
+    unmatched_feedback: List[str]  # Claims only one side assessed
+    areas_for_improvement: List[str]  # Most useful next steps
 
 
 # Rebuild models with forward references

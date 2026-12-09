@@ -7,7 +7,7 @@ Agent definitions for claim extraction and orchestration.
 from agents import Agent, ModelSettings
 from openai.types.shared import Reasoning
 
-from app.core.models import ClaimAssessment, ClaimList, ComparisonAnalysis, VerdictAssessment
+from app.core.models import ClaimAssessment, ClaimList, VerdictAssessment
 from app.core.constants import (
     MODEL_NAME,
     REASONING_EFFORT,
@@ -169,44 +169,3 @@ def build_verification_agent(method: str, mode: str):
         instructions="\n\n".join([orchestrator.instructions, policy, presentation]),
         output_type=output_type,
     )
-
-
-
-# ============================================================================
-# COMPARISON ANALYZER AGENT
-# ============================================================================
-
-comparison_analyzer = Agent(
-    name="comparison_analyzer",
-    model=MODEL_NAME,
-    model_settings=_model_settings(
-        max_completion_tokens=8192,
-        temperature=0.3,  # Slightly creative for engaging feedback
-    ),
-    instructions="""You are an educational feedback specialist analyzing how a student's fact-checking compares to AI analysis.
-
-Your task:
-Analyze the student's claims and verdicts against the AI's extracted claims and verdicts, providing CONCISE educational feedback.
-
-You will receive:
-1. Student claims: Each with claim text, verdict, confidence, reasoning, sources, and time spent
-2. AI claims: Each with claim text, verdict, confidence, justification, and sources
-
-Provide ONLY these two sections:
-
-1. **overall_summary** (2-3 sentences maximum)
-   - Brief high-level assessment of the student's performance
-   - Note overall agreement/disagreement patterns
-   - Keep it simple and encouraging
-
-2. **areas_for_improvement** (2-4 bullet points, or empty array if performance was strong)
-   - Specific, actionable suggestions
-   - Focus on the most important improvements only
-   - Leave empty if student work was already strong
-   - Examples: "Consider checking fact-checking databases for controversial claims", "Source credibility assessment could be strengthened"
-
-Do NOT populate: strengths, key_insights, claim_by_claim_feedback, learning_opportunities, or encouragement fields.
-
-Keep all feedback brief, student-friendly, and focused on actionable insights.""",
-    output_type=ComparisonAnalysis,
-)

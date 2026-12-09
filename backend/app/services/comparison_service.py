@@ -1,150 +1,170 @@
 """
 Comparison Analysis Service
 
-Service for analyzing student claims versus AI-extracted claims.
+Feedback on a student's assessment compared with the AI's. Claims are paired
+in the app by wording (claimMatching.js), so the feedback, the agreement
+figures and the side-by-side view all use the same pairs.
 """
 
 import json
 import os
+from typing import Optional
+
 from openai import AsyncOpenAI
 
-from app.core.models import ComparisonAnalysis
 from app.core.constants import MODEL_NAME, REASONING_EFFORT
+from app.core.models import ComparisonAnalysis
+
+# Key sources sent per AI claim; the justification already names the decisive ones
+AI_SOURCES_SHOWN = 6
+
+SYSTEM_PROMPT = """You give feedback to a student who fact-checked claims before an AI fact-checker checked them. Help the student improve their own fact-checking; do not just restate the AI's results.
+
+Fill these fields:
+- overall_summary: 2-3 sentences. State the verdict agreement using the figures given, then the most important pattern in the student's work.
+- strengths: up to 3 specific things the student did well, naming claim numbers. Empty if none stand out.
+- claim_feedback: one entry for every compared pair, using its claim numbers. In 2-3 sentences: whether the student's reasoning supports their verdict for the right reason; evidence the AI used that the student missed, or evidence the student found that the AI did not, naming the source; and whether the student's confidence fits the evidence they cite. When the verdicts differ, say which side the cited evidence favours. The AI can be wrong, so do not assume it is right.
+- unmatched_feedback: one short note for each claim only one side checked. For a student claim, say whether the verdict and reasoning are sound on their own terms. For an AI claim, say briefly whether it was worth checking.
+- areas_for_improvement: up to 3 concrete next steps, each tied to a claim number. Empty if the work was strong.
+
+Base every statement on the data given. Do not invent sources or findings. Address the student as "you". Be direct and encouraging."""
 
 
-async def run_comparison_analysis(student_claims: list, ai_result) -> ComparisonAnalysis:
+def _get(obj, key, default=None):
+    if isinstance(obj, dict):
+        return obj.get(key, default)
+    return getattr(obj, key, default)
+
+
+def _norm(text) -> str:
+    return " ".join(str(text or "").casefold().split())
+
+
+def _ai_claims(ai_result) -> list:
+    return list(_get(ai_result, "claim_results", []) or [])
+
+
+def valid_pairs(pairs, n_student: int, n_ai: int, student_claims=None, ai_claims=None) -> list[tuple[int, int]]:
+    """In-range, one-to-one (student, ai) index pairs in the order given. Without
+    pairs from the app, claims with identical wording are paired."""
+    if pairs is None:
+        ai_by_text = {}
+        for j, c in enumerate(ai_claims or []):
+            ai_by_text.setdefault(_norm(_get(c, "claim")), j)
+        pairs = [{"student": i, "ai": ai_by_text[_norm(_get(c, "claim"))]}
+                 for i, c in enumerate(student_claims or []) if _norm(_get(c, "claim")) in ai_by_text]
+    kept, used_s, used_a = [], set(), set()
+    for p in pairs:
+        s, a = _get(p, "student"), _get(p, "ai")
+        if not (isinstance(s, int) and isinstance(a, int)) or not (0 <= s < n_student and 0 <= a < n_ai):
+            continue
+        if s in used_s or a in used_a:
+            continue
+        used_s.add(s)
+        used_a.add(a)
+        kept.append((s, a))
+    return kept
+
+
+def _student_view(claim) -> dict:
+    return {
+        "claim": _get(claim, "claim"),
+        "verdict": _get(claim, "verdict"),
+        "confidence": _get(claim, "confidence"),
+        "reasoning": _get(claim, "reasoning"),
+        "sources": _get(claim, "keySources", []) or [],
+        "sources_checked": _get(claim, "sourcesCount"),
+        "minutes_spent": _get(claim, "timeSpent"),
+    }
+
+
+def _ai_view(claim) -> dict:
+    view = {
+        "claim": _get(claim, "claim"),
+        "verdict": _get(claim, "verdict"),
+        "confidence": _get(claim, "confidence"),
+        "justification": _get(claim, "justification"),
+        "sources": (_get(claim, "key_sources", []) or [])[:AI_SOURCES_SHOWN],
+    }
+    notes = _get(claim, "verdict_notes", []) or []
+    if notes:
+        view["notes"] = notes
+    return view
+
+
+def build_prompt(student_claims: list, ai_result, pairs: list[tuple[int, int]]) -> tuple[str, str]:
+    """System and user prompts; claims are numbered from 1 as on the Compare page."""
+    ai_claims = _ai_claims(ai_result)
+    agreements = sum(_get(student_claims[s], "verdict") == _get(ai_claims[a], "verdict") for s, a in pairs)
+    paired_s = {s for s, _ in pairs}
+    paired_a = {a for _, a in pairs}
+
+    sections = [f"The student assessed {len(student_claims)} claims; the AI verified {len(ai_claims)}. "
+                f"Verdict agreement: {agreements} of {len(pairs)} compared claims."]
+    if pairs:
+        blocks = [f"Pair: student claim {s + 1} / AI claim {a + 1}\n"
+                  f"Student: {json.dumps(_student_view(student_claims[s]), ensure_ascii=False)}\n"
+                  f"AI: {json.dumps(_ai_view(ai_claims[a]), ensure_ascii=False)}" for s, a in pairs]
+        sections.append("COMPARED CLAIMS\n" + "\n\n".join(blocks))
+    only_student = [f"Student claim {i + 1}: {json.dumps(_student_view(c), ensure_ascii=False)}"
+                    for i, c in enumerate(student_claims) if i not in paired_s]
+    if only_student:
+        sections.append("ONLY IN THE STUDENT'S ASSESSMENT\n" + "\n".join(only_student))
+    only_ai = [f"AI claim {j + 1}: {json.dumps(_ai_view(c), ensure_ascii=False)}"
+               for j, c in enumerate(ai_claims) if j not in paired_a]
+    if only_ai:
+        sections.append("ONLY IN THE AI ANALYSIS\n" + "\n".join(only_ai))
+    return SYSTEM_PROMPT, "\n\n".join(sections)
+
+
+def keep_compared(analysis: ComparisonAnalysis, pairs: list[tuple[int, int]]) -> ComparisonAnalysis:
+    """Drop claim feedback on pairs that were not compared."""
+    numbered = {(s + 1, a + 1) for s, a in pairs}
+    analysis.claim_feedback = [f for f in analysis.claim_feedback if (f.student_claim, f.ai_claim) in numbered]
+    return analysis
+
+
+def fallback_analysis(message: str, hint: str = "") -> ComparisonAnalysis:
+    return ComparisonAnalysis(overall_summary=message, strengths=[], claim_feedback=[],
+                              unmatched_feedback=[], areas_for_improvement=[hint] if hint else [])
+
+
+async def run_comparison_analysis(student_claims: list, ai_result, pairs: Optional[list] = None) -> ComparisonAnalysis:
     """
-    Run comparison analysis between student claims and AI results.
+    Feedback on the student's assessment compared with the AI result.
 
     Args:
-        student_claims: List of student claim dictionaries
+        student_claims: The student's assessed claims
         ai_result: FinalAssessment from AI verification
-
-    Returns:
-        ComparisonAnalysis with feedback and insights
+        pairs: (student, ai) 0-based index pairs from the app; None pairs identical wording only
     """
-    # Format student claims for the agent
-    student_data = []
-    for i, claim in enumerate(student_claims):
-        student_data.append({
-            "index": i + 1,
-            "claim": claim.claim if hasattr(claim, 'claim') else claim.get('claim'),
-            "verdict": claim.verdict if hasattr(claim, 'verdict') else claim.get('verdict'),
-            "confidence": claim.confidence if hasattr(claim, 'confidence') else claim.get('confidence'),
-            "reasoning": claim.reasoning if hasattr(claim, 'reasoning') else claim.get('reasoning'),
-            "sources_count": claim.sourcesCount if hasattr(claim, 'sourcesCount') else claim.get('sourcesCount'),
-            "time_spent": claim.timeSpent if hasattr(claim, 'timeSpent') else claim.get('timeSpent'),
-            "key_sources": claim.keySources if hasattr(claim, 'keySources') else claim.get('keySources', []),
-        })
+    ai_claims = _ai_claims(ai_result)
+    compared = valid_pairs(pairs, len(student_claims), len(ai_claims), student_claims, ai_claims)
 
-    # Format AI claims for the agent
-    ai_data = []
-    ai_claims = ai_result.claim_results if hasattr(ai_result, 'claim_results') else ai_result.get('claim_results', [])
-    for i, claim in enumerate(ai_claims):
-        ai_data.append({
-            "index": i + 1,
-            "claim": claim.claim if hasattr(claim, 'claim') else claim.get('claim'),
-            "verdict": claim.verdict if hasattr(claim, 'verdict') else claim.get('verdict'),
-            "confidence": claim.confidence if hasattr(claim, 'confidence') else claim.get('confidence'),
-            "justification": claim.justification if hasattr(claim, 'justification') else claim.get('justification'),
-            "key_sources": claim.key_sources if hasattr(claim, 'key_sources') else claim.get('key_sources', []),
-            "sources_count": len(claim.key_sources) if hasattr(claim, 'key_sources') else len(claim.get('key_sources', [])),
-        })
-
-    # Build prompt for direct LLM call
-    system_prompt = """You are an educational feedback specialist analyzing how a student's fact-checking compares to AI analysis.
-
-Analyze the student's claims and verdicts against the AI's extracted claims and verdicts, providing CONCISE educational feedback.
-
-Provide ONLY these two sections:
-
-1. **overall_summary** 
-   - Brief high-level assessment of the student's performance
-   - Note overall agreement/disagreement patterns
-   - Keep it simple and encouraging
-
-2. **areas_for_improvement** (or empty array if performance was strong)
-   - Specific, actionable suggestions
-   - Focus on the most important improvements only
-   - Leave empty if student work was already strong
-
-Do NOT populate: strengths, key_insights, claim_by_claim_feedback, learning_opportunities, or encouragement fields.
-
-Keep all feedback brief, student-friendly, and focused on actionable insights."""
-
-    user_prompt = f"""Analyze the following comparison between student claims and AI-extracted claims:
-
-**STUDENT CLAIMS ({len(student_data)} total):**
-{json.dumps(student_data, indent=2)}
-
-**AI-EXTRACTED CLAIMS ({len(ai_data)} total):**
-{json.dumps(ai_data, indent=2)}
-
-Provide your analysis following the format specified."""
-
-    # Initialize OpenAI client
     api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
-        # Fallback if API key missing
-        return ComparisonAnalysis(
-            overall_summary="Unable to generate comparison analysis: API key not configured.",
-            strengths=[],
-            areas_for_improvement=["Please configure OPENAI_API_KEY environment variable."],
-            key_insights=[],
-            claim_by_claim_feedback=[],
-            learning_opportunities=[],
-            encouragement=""
-        )
+        return fallback_analysis("Unable to generate comparison analysis: API key not configured.",
+                                 "Please configure OPENAI_API_KEY environment variable.")
 
-    client = AsyncOpenAI(api_key=api_key)
+    system_prompt, user_prompt = build_prompt(student_claims, ai_result, compared)
+    api_params = {
+        "model": MODEL_NAME,
+        "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": user_prompt}],
+        "response_format": ComparisonAnalysis,
+    }
+    # Reasoning models count reasoning tokens against the completion limit
+    if MODEL_NAME.startswith(("gpt-5", "gpt-6")):
+        api_params["max_completion_tokens"] = 6000
+    else:
+        api_params["max_tokens"] = 3000
+        api_params["temperature"] = 0.3
+    if REASONING_EFFORT:
+        api_params["reasoning_effort"] = REASONING_EFFORT
 
     try:
-        # Prepare API call parameters
-        api_params = {
-            "model": MODEL_NAME,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt}
-            ],
-            "response_format": ComparisonAnalysis,
-        }
-
-        # Use correct token parameter based on model family
-        if MODEL_NAME.startswith(("gpt-5", "gpt-6")):
-            api_params["max_completion_tokens"] = 2048
-        else:
-            api_params["max_tokens"] = 2048
-            api_params["temperature"] = 0.3
-
-        if REASONING_EFFORT:
-            api_params["reasoning_effort"] = REASONING_EFFORT
-
-        # Make direct API call with structured output
-        response = await client.beta.chat.completions.parse(**api_params)
-
-        # Extract the parsed response
+        response = await AsyncOpenAI(api_key=api_key).beta.chat.completions.parse(**api_params)
         if response.choices and response.choices[0].message.parsed:
-            return response.choices[0].message.parsed
-
-        # Fallback if parsing fails
-        return ComparisonAnalysis(
-            overall_summary="Unable to parse comparison analysis response.",
-            strengths=[],
-            areas_for_improvement=["Please try again."],
-            key_insights=[],
-            claim_by_claim_feedback=[],
-            learning_opportunities=[],
-            encouragement=""
-        )
-
+            return keep_compared(response.choices[0].message.parsed, compared)
+        return fallback_analysis("Unable to parse comparison analysis response.", "Please try again.")
     except Exception as exc:
-        # Fallback on any error
-        return ComparisonAnalysis(
-            overall_summary=f"Unable to generate comparison analysis: {str(exc)}",
-            strengths=[],
-            areas_for_improvement=["Please try again later."],
-            key_insights=[],
-            claim_by_claim_feedback=[],
-            learning_opportunities=[],
-            encouragement=""
-        )
+        return fallback_analysis(f"Unable to generate comparison analysis: {exc}", "Please try again later.")

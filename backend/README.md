@@ -29,7 +29,7 @@ app/core/
 | `/api/config/domain-categories` | GET | Domain credibility taxonomy (from `app/config/config.json`) |
 | `/api/extract` | POST | Extract claims from text (no verification), returns claims with worthiness scores |
 | `/api/verify` | POST | Fact-check text or selected claims, returns `FinalAssessment` |
-| `/api/compare` | POST | Compare student claims with AI results, returns concise feedback (single LLM call) |
+| `/api/compare` | POST | Compare student claims with AI results (paired as sent in `pairs`), returns summary, strengths, per-claim and unmatched-claim feedback, and next steps (single LLM call) |
 | `/api/settings/tool` | GET | Get current tool settings (verification scope, performance controls) |
 | `/api/settings/tool` | PUT | Update tool settings with automatic backend reload |
 | `/api/settings/reload` | POST | Manually reload backend modules after settings change |
