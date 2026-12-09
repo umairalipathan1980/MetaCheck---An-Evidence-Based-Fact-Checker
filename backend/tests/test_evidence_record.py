@@ -435,6 +435,43 @@ def test_copies_that_differ_only_in_markup_count_once(monkeypatch):
     assert [e.url for e in evidence] == ["https://nasa.example.gov/apollo", "https://other.example.org/a"]
 
 
+def _tavily(monkeypatch, results):
+    monkeypatch.setenv("TAVILY_API_KEY", "test")
+
+    async def fake_post(self, url, json=None, **_):
+        return httpx.Response(200, json={"results": results}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(clients.httpx.AsyncClient, "post", fake_post)
+    evidence, _ = asyncio.run(clients.TavilyClient().search_async("claim", max_results=len(results)))
+    return [e.url for e in evidence]
+
+
+OPENING = ("The ministry published its annual report on regional air quality, covering 42 monitoring "
+           "stations across the country and comparing pollutant levels with five years of measurements. ") * 2
+
+
+def test_a_version_with_a_different_ending_is_kept(monkeypatch):
+    # An original report and its correction share a long opening but reach opposite conclusions
+    results = [
+        {"title": "Report", "url": "https://a.example.org/report", "score": 0.9,
+         "content": OPENING + "Pollution fell by 12% overall."},
+        {"title": "Report (corrected)", "url": "https://b.example.org/report", "score": 0.8,
+         "content": OPENING + "Correction: pollution rose by 12% overall."},
+    ]
+    assert _tavily(monkeypatch, results) == ["https://a.example.org/report", "https://b.example.org/report"]
+
+
+def test_a_shorter_cut_of_the_same_text_counts_once(monkeypatch):
+    full = OPENING + "Pollution fell by 12% overall."
+    results = [
+        {"title": "Report", "url": "https://a.example.org/report", "score": 0.9, "content": full},
+        {"title": "Report", "url": "https://mirror.example.net/report", "score": 0.8, "content": full[:250]},
+    ]
+    assert _tavily(monkeypatch, results) == ["https://a.example.org/report"]
+    # Found the other way round, the fuller copy replaces the cut one in its place
+    assert _tavily(monkeypatch, results[::-1]) == ["https://a.example.org/report"]
+
+
 def test_web_candidates_never_exceed_tavilys_limit(monkeypatch):
     monkeypatch.setenv("TAVILY_API_KEY", "test")
     sent = {}

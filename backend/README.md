@@ -88,10 +88,12 @@ page is kept only if its title and short description share at least two differen
 claim. Pages that are not about the claim are dropped even if fewer than the limit remain.
 
 **Web result copies:** Tavily is asked for twice `max_web_sources` (at most 20). A result whose
-excerpt starts with the same text as an earlier one (the same article on another site or language
-version) is dropped, and the next result takes its place. A result with no text besides its title,
-or with raw data (JSON) as its text, is dropped the same way. No model call is
-involved.
+excerpt is the same text as an earlier one, ignoring case, punctuation and markup, or a shorter cut of
+it (the same article on another site), is dropped, and the next result takes its place; the fuller
+copy is kept. A version that starts the same way but goes on differently (a correction or an update)
+is kept. A result with no text besides its title, or with raw data (JSON) as its text, is dropped
+the same way; text that starts with a markdown link or a citation mark ("[1]") is kept. No model
+call is involved.
 
 **Title of the text:** when the text starts with a short title line (at most 12 words, not ending
 like a sentence), the title is given to the model with each claim. A claim that shares no word
@@ -186,7 +188,7 @@ INPUT TEXT → claim_extractor agent → ClaimList
 2. Identifies verifiable, falsifiable claims
 3. Skips opinions, recommendations, unattributed forecasts, general possibilities, definitions, pure arithmetic and logical tautologies. Well-known facts about the real world are still extracted, with a low verification priority. Two kinds of forecast are extracted, with a high priority: a forecast presented as following from a fact or source in the text ("This means that…"), and a forecast stated without exception ("every", "all", "never", "eliminate")
 4. **Splits compound claims** (e.g., "Tower is 330m tall and attracts 7M visitors" → 2 claims)
-5. Returns `ClaimList` with extracted claims. `/api/extract` also returns `skipped`: the sentences no claim came from, worked out in code from each claim's `source_sentence` (`unchecked_sentences` in `metacheck_service.py`), not by the model. Asking the model to report its skips made it skip hedged claims more often. The claim list in the app shows them, collapsed, as "Not extracted as claims"; they are never pre-selected, but the user can tick any of them to verify it as written
+5. Returns `ClaimList` with extracted claims. `/api/extract` also returns `skipped`: the sentences no claim came from, worked out in code from each claim's `source_sentence` (`unchecked_sentences` in `metacheck_service.py`), not by the model. A sentence counts as covered when most of its words, and all its numbers, names and negations, appear in a claim's source sentence, so a parallel sentence about another country or figure is still listed. Asking the model to report its skips made it skip hedged claims more often. The claim list in the app shows them, collapsed, as "Not extracted as claims"; they are never pre-selected, but the user can tick any of them to verify it as written
 
 ### Step 2: Parallel Orchestrator Per Claim
 

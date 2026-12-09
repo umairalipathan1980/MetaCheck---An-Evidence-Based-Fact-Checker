@@ -761,20 +761,21 @@ class WikipediaClient:
 # sites or language versions of one site with the same text.
 WEB_CANDIDATES_PER_RESULT = 2
 WEB_CANDIDATES_MAX = 20
-# Leading characters of an excerpt compared to recognize a copy; shorter
-# excerpts ("Read more...") are no evidence of copying (as in evidence._same_text)
-COPY_KEY_CHARS = 300
+# Excerpts shorter than this ("Read more...") are no evidence of copying
 COPY_MIN_CHARS = 120
 
 
 _TITLE_LABEL = re.compile(r"^\s*title\s*:\s*", re.IGNORECASE)
+# An object, or a list of objects, strings or numbers: raw data, not prose
+_DATA_START = re.compile(r'^(\{|\[\s*[\{\["\d-])')
 
 
 def has_own_text(content: str, title: str) -> bool:
     """False for a web result whose content is only its title or raw data (JSON),
-    which gives the model nothing to judge."""
-    text = (content or "").strip()
-    if text[:1] in "{[":
+    which gives the model nothing to judge. Markdown links and citation marks
+    ("[1]") are removed first, so prose that starts with them is kept."""
+    text = clean_excerpt(content, limit=len(content or ""))
+    if _DATA_START.match(text):
         return False
     rest = _TITLE_LABEL.sub("", text)
     if title and rest.casefold().startswith(title.strip().casefold()):
@@ -782,12 +783,17 @@ def has_own_text(content: str, title: str) -> bool:
     return bool(re.search(r"\w", rest))
 
 
-def copy_key(text: str) -> str:
-    """The start of an excerpt without case, punctuation or spacing differences;
-    two results with the same key are copies of one text. Empty for an excerpt
-    too short to tell."""
-    key = " ".join(re.sub(r"[^\w\s]", " ", (text or "").casefold()).split())
-    return key[:COPY_KEY_CHARS] if len(key) >= COPY_MIN_CHARS else ""
+def _copy_text(text: str) -> str:
+    return " ".join(re.sub(r"[^\w\s]", " ", (text or "").casefold()).split())
+
+
+def is_copy(a: str, b: str) -> bool:
+    """Two excerpts are copies of one text when, without case, punctuation or
+    spacing differences, they are the same or one contains the other in full
+    (a shorter cut). A version that goes on differently, such as a correction
+    or an update, is not a copy, even if it starts the same way."""
+    shorter, longer = sorted((_copy_text(a), _copy_text(b)), key=len)
+    return len(shorter) >= COPY_MIN_CHARS and shorter in longer
 
 
 class TavilyClient:
@@ -846,7 +852,6 @@ class TavilyClient:
 
             evidence_list = []
             results = data.get("results", [])
-            seen_texts = set()
 
             for result in results:
                 if len(evidence_list) == max_results:
@@ -874,12 +879,12 @@ class TavilyClient:
                         "credibility_score": 0.8,
                         "source_name": f"Wikipedia: {title}",
                     })
-                # Compare the cleaned excerpt: raw texts of one page can differ only in markup
-                key = copy_key(evidence.snippet)
-                if key and key in seen_texts:
-                    continue  # a copy of a text already kept (another site or language version)
-                seen_texts.add(key)
-                evidence_list.append(evidence)
+                # Compare the cleaned excerpts: raw texts of one page can differ only in markup
+                kept = next((i for i, e in enumerate(evidence_list) if is_copy(e.snippet, evidence.snippet)), None)
+                if kept is None:
+                    evidence_list.append(evidence)
+                elif len(evidence.snippet) > len(evidence_list[kept].snippet):
+                    evidence_list[kept] = evidence  # the fuller copy of the same text replaces the cut one
 
             if evidence_list:
                 status = SearchStatus(

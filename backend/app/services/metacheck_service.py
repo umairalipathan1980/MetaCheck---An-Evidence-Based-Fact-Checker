@@ -19,6 +19,7 @@ try:
     from app.core.agents import claim_extractor
     from app.core.tool_settings import DEFAULT_LOW_PRIORITY_MAX, load_tool_settings
     from app.core.workflow import text_title
+    from app.core.clients import _QUERY_STOPWORDS
 
     # Ensure forward references are resolved for FastAPI schema generation
     FinalAssessment.model_rebuild()
@@ -43,8 +44,24 @@ _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 COVERED_SHARE = 0.75  # share of a sentence's words found in a claim's source sentence
 
 
+_NOT = re.compile(r"n['’]t\b", re.IGNORECASE)  # "didn't" -> "did not"
+_NEGATIONS = frozenset({"not", "no", "never", "none", "nor", "neither", "cannot", "without"})
+
+
 def _words(text: str) -> list[str]:
-    return re.findall(r"\w+", (text or "").casefold())
+    return re.findall(r"\w+", _NOT.sub(" not", text or "").casefold())
+
+
+def _key_words(sentence: str) -> set[str]:
+    """Words whose difference makes it another statement: numbers, names and
+    negations ("Norway joined in 1995" is not "Finland joined in 1995")."""
+    keys = set()
+    for word in re.findall(r"\w+", _NOT.sub(" not", sentence)):
+        low = word.casefold()
+        if (any(ch.isdigit() for ch in word) or low in _NEGATIONS
+                or (len(word) > 1 and word[0].isupper() and low not in _QUERY_STOPWORDS)):
+            keys.add(low)
+    return keys
 
 
 def unchecked_sentences(text: str, claims: list) -> list[str]:
@@ -53,8 +70,10 @@ def unchecked_sentences(text: str, claims: list) -> list[str]:
     Decided in code from each claim's source_sentence, not by the model. A sentence
     counts as covered when its words appear, almost all, in a claim's source sentence
     (or in the claim itself), so small copying differences and splits at
-    abbreviations do not list a sentence that was extracted. A line break also ends a
-    sentence, and the text's title line is not a statement, so it is not listed.
+    abbreviations do not list a sentence that was extracted. Its numbers, names and
+    negations must all be in that source sentence too, so a parallel sentence about
+    another country, year or figure, or its negation, is still listed. A line break
+    also ends a sentence, and the text's title line is not a statement, so it is not listed.
     """
     sources = [set(_words(getattr(c, "source_sentence", "") or "")) | set(_words(c.text)) for c in claims]
     lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
@@ -65,7 +84,9 @@ def unchecked_sentences(text: str, claims: list) -> list[str]:
         words = _words(sentence)
         if not words:
             continue
-        if not any(sum(w in source for w in words) >= COVERED_SHARE * len(words) for source in sources):
+        keys = _key_words(sentence)
+        if not any(sum(w in source for w in words) >= COVERED_SHARE * len(words) and keys <= source
+                   for source in sources):
             unchecked.append(sentence.strip())
     return unchecked
 

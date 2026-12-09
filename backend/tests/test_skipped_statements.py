@@ -80,6 +80,29 @@ def test_lines_without_a_sentence_end_are_separate_sentences():
     assert unchecked_sentences("One line\nTwo line\nThree.", []) == ["Two line", "Three."]
 
 
+def test_a_parallel_sentence_about_another_name_is_listed():
+    text = "Finland joined the EU in 1995. Norway joined the EU in 1995."
+    claims = [claim("Finland joined the EU in 1995.", "Finland joined the EU in 1995.")]
+    assert unchecked_sentences(text, claims) == ["Norway joined the EU in 1995."]
+
+
+def test_a_parallel_sentence_with_another_number_is_listed():
+    text = "Exports from the region rose by 5% in 2020. Exports from the region rose by 7% in 2021."
+    claims = [claim("Exports from the region rose by 5% in 2020.", "Exports from the region rose by 5% in 2020.")]
+    assert unchecked_sentences(text, claims) == ["Exports from the region rose by 7% in 2021."]
+
+
+def test_a_negated_sentence_is_listed():
+    text = ("The new policy did reduce emissions in the city last year. "
+            "The new policy did not reduce emissions in the city last year.")
+    claims = [claim("The new policy reduced emissions in the city last year.",
+                    "The new policy did reduce emissions in the city last year.")]
+    assert unchecked_sentences(text, claims) == ["The new policy did not reduce emissions in the city last year."]
+    contracted = "The new policy did reduce emissions in the city. The new policy didn't reduce emissions in the city."
+    claims = [claim("The new policy reduced emissions in the city.", "The new policy did reduce emissions in the city.")]
+    assert unchecked_sentences(contracted, claims) == ["The new policy didn't reduce emissions in the city."]
+
+
 def test_no_claims_lists_every_sentence():
     assert unchecked_sentences("Prices will fall. The park is lovely.", []) == ["Prices will fall.", "The park is lovely."]
 

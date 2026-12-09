@@ -123,3 +123,15 @@ def test_web_results_without_text_of_their_own_are_dropped(monkeypatch):
     evidence, status = asyncio.run(clients.TavilyClient().search_async("claim", max_results=5))
     assert [e.url for e in evidence] == ["https://d.example.org/4", "https://e.example.org/5"]
     assert status.results_count == 2
+
+
+def test_text_starting_with_markdown_or_a_citation_mark_is_kept():
+    assert clients.has_own_text("[Read the study](https://x.example.org) The trial found no improvement.", "T")
+    assert clients.has_own_text("[1] The trial found no improvement.", "T")
+    assert clients.has_own_text("[Editor's note] The trial found no improvement.", "T")
+
+
+def test_raw_json_data_is_dropped_even_when_cut_short():
+    assert not clients.has_own_text('{"location": {"name": "Global"}, "current": {"temp_c": 29.7', "T")
+    assert not clients.has_own_text('[{"id": 1, "value": 3.5}, {"id": 2', "T")
+    assert not clients.has_own_text('["alpha", "beta"]', "T")
